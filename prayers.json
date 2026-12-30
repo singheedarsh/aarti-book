@@ -1,862 +1,967 @@
 {
   "prayers": [
-  {
-    "id": "jai-ganesh-deva",
-    "title": "Jai Ganesh Deva",
-    "deity": "Lord Ganesha",
-    "category": "Aarti",
-    "lyrics": [
-      "Jai Ganesh, jai Ganesh, jai Ganesh deva\nMata jaki Parvati, pita Mahadeva",
-      "Ek dant dayavant, char bhuja dhari\nMathe par tilak sohe, muse ki savari",
-      "Andhan ko aankh det, kodhin ko kaya\nBanjhan ko putra det, nirdhan ko maya",
-      "Pan chadhe, phool chadhe, aur chadhe meva\nLadduan ka bhog lage, sant kare seva",
-      "Jai Ganesh, jai Ganesh, jai Ganesh deva\nMata jaki Parvati, pita Mahadeva"
-    ],
-    "pronunciations": [
-      {
-        "word": "Dayavant",
-        "guide": "Duh-yuh-vunt"
-      },
-      {
-        "word": "Banjhan",
-        "guide": "Bun-jhun"
-      },
-      {
-        "word": "Mahadeva",
-        "guide": "Muh-haa-day-vuh"
-      },
-      {
-        "word": "Mathe",
-        "guide": "Maa-thay"
-      },
-      {
-        "word": "Tilak",
-        "guide": "Ti-luhk"
-      },
-      {
-        "word": "Sohe",
-        "guide": "So-hay"
-      },
-      {
-        "word": "Muse",
-        "guide": "Moo-say"
-      },
-      {
-        "word": "Savari",
-        "guide": "Suh-vaa-ree"
-      },
-      {
-        "word": "Bhuja",
-        "guide": "Bhoo-jaa"
-      },
-      {
-        "word": "Dhari",
-        "guide": "Dhaa-ree"
-      },
-      {
-        "word": "Andhan",
-        "guide": "Uhn-dhuhn"
-      },
-      {
-        "word": "Kodhin",
-        "guide": "Ko-dhin"
-      },
-      {
-        "word": "Kaya",
-        "guide": "Kaa-yaa"
-      },
-      {
-        "word": "Putra",
-        "guide": "Poot-ruh"
-      },
-      {
-        "word": "Nirdhan",
-        "guide": "Nir-dhuhn"
-      },
-      {
-        "word": "Maya",
-        "guide": "Maa-yaa"
-      },
-      {
-        "word": "Chadhe",
-        "guide": "Chuh-dhay"
-      },
-      {
-        "word": "Ladduan",
-        "guide": "Luhd-doo-uhn"
-      },
-      {
-        "word": "Bhog",
-        "guide": "Bhog"
-      },
-      {
-        "word": "Seva",
-        "guide": "Say-vaa"
-      },
-      {
-        "word": "Jaki",
-        "guide": "Jaa-kee"
-      }
-    ],
-    "meaning": "A joyful praise of Ganesha, asking the remover of obstacles to bless all people and accepting the loving offerings of devotees."
-  },
-  {
-    "id": "om-jai-jagdish-hare",
-    "title": "Om Jai Jagdish Hare",
-    "deity": "Lord Vishnu",
-    "category": "Aarti",
-    "lyrics": [
-      "Om jai Jagdish hare, swami jai Jagdish hare\nBhakt janon ke sankat, kshan mein door kare",
-      "Jo dhyave phal pave, dukh binse man ka\nSukh sampatti ghar aave, kasht mite tan ka",
-      "Mat pita tum mere, sharan gahoon kiski\nTum bin aur na dooja, aas karoon jiski",
-      "Tum poorn Paramatma, tum Antaryami\nParabrahma Parameshwar, tum sabke swami",
-      "Tum karuna ke sagar, tum palankarta\nMain moorakh khal kami, kripa karo bharta",
-      "Tum ho ek agochar, sabke pranpati\nKis vidhi miloon dayamay, tumko main kumati",
-      "Deen bandhu dukh harta, tum rakshak mere\nApne hast uthao, dwaar pada tere",
-      "Vishay vikar mitao, paap haro deva\nShraddha bhakti badhao, santan ki seva",
-      "Om jai Jagdish hare, swami jai Jagdish hare\nBhakt janon ke sankat, kshan mein door kare"
-    ],
-    "pronunciations": [
-      {
-        "word": "Jagdish",
-        "guide": "Jug-deesh"
-      },
-      {
-        "word": "Antaryami",
-        "guide": "Un-tur-yaa-mee"
-      },
-      {
-        "word": "Agochar",
-        "guide": "Uh-go-chur"
-      },
-      {
-        "word": "Dayamay",
-        "guide": "Duh-yuh-muy"
-      },
-      {
-        "word": "Bhakt",
-        "guide": "Bhuk-t"
-      },
-      {
-        "word": "Janon",
-        "guide": "Juh-non"
-      },
-      {
-        "word": "Sankat",
-        "guide": "Suhn-kuht"
-      },
-      {
-        "word": "Kshan",
-        "guide": "Kshuhn"
-      },
-      {
-        "word": "Dhyave",
-        "guide": "Dhyaa-vay"
-      },
-      {
-        "word": "Sampatti",
-        "guide": "Suhm-put-tee"
-      },
-      {
-        "word": "Sharan",
-        "guide": "Shuh-ruhn"
-      },
-      {
-        "word": "Poorn",
-        "guide": "Poorn"
-      },
-      {
-        "word": "Karuna",
-        "guide": "Kuh-roo-naa"
-      },
-      {
-        "word": "Palankarta",
-        "guide": "Paa-luhn-kur-taa"
-      }
-    ],
-    "meaning": "A prayer to the all-pervading Lord for relief from suffering, compassion, inner strength, and steadfast devotion."
-  },
-  {
-    "id": "hanuman-chalisa",
-    "title": "Hanuman Chalisa",
-    "deity": "Lord Hanuman",
-    "category": "Chalisa",
-    "lyrics": [
-      "॥ Doha ॥\nShri Guru charan saroj raj, nij manu mukuru sudhari\nBarnau Raghubar bimal jasu, jo dayaku phal chari\n\nBuddhiheen tanu janike, sumirau Pavan-Kumar\nBal buddhi vidya dehu mohi, harahu kalesh vikaar",
-      "॥ Chaupai 1 ॥\nJai Hanuman gyan gun sagar\nJai Kapis tihun lok ujagar",
-      "॥ Chaupai 2 ॥\nRam doot atulit bal dhama\nAnjani-putra Pavan sut nama",
-      "॥ Chaupai 3 ॥\nMahabir Bikram Bajrangi\nKumati nivar sumati ke sangi",
-      "॥ Chaupai 4 ॥\nKanchan varan viraj subesa\nKanan kundal kunchit kesa",
-      "॥ Chaupai 5 ॥\nHath vajra aur dhwaja biraje\nKandhe moonj janeu saje",
-      "॥ Chaupai 6 ॥\nShankar suvan Kesari nandan\nTej pratap maha jag vandan",
-      "॥ Chaupai 7 ॥\nVidyavan guni ati chatur\nRam kaj karibe ko aatur",
-      "॥ Chaupai 8 ॥\nPrabhu charitra sunibe ko rasiya\nRam Lakhan Sita man basiya",
-      "॥ Chaupai 9 ॥\nSukshma roop dhari Siyahin dikhava\nVikat roop dhari Lank jarava",
-      "॥ Chaupai 10 ॥\nBhim roop dhari asur sanhare\nRamchandra ke kaj sanvare",
-      "॥ Chaupai 11 ॥\nLaye Sanjivan Lakhan jiyaye\nShri Raghubir harashi ur laye",
-      "॥ Chaupai 12 ॥\nRaghupati kinhi bahut badai\nTum mama priya Bharat-hi-sam bhai",
-      "॥ Chaupai 13 ॥\nSahas badan tumharo jas gaave\nAs kahi Shripati kanth lagaave",
-      "॥ Chaupai 14 ॥\nSankadik Brahmadi Muneesa\nNarad Sarad sahit Aheesa",
-      "॥ Chaupai 15 ॥\nJam Kuber Digpal jahan te\nKabi kobid kahi sake kahan te",
-      "॥ Chaupai 16 ॥\nTum upkar Sugreevahin keenha\nRam milaye rajpad deenha",
-      "॥ Chaupai 17 ॥\nTumharo mantra Vibhishan maana\nLankeshwar bhaye sab jag jaana",
-      "॥ Chaupai 18 ॥\nYug sahasra yojan par Bhanu\nLeelyo tahi madhur phal janu",
-      "॥ Chaupai 19 ॥\nPrabhu mudrika meli mukh mahee\nJaladhi langhi gaye achraj nahee",
-      "॥ Chaupai 20 ॥\nDurgam kaj jagat ke jete\nSugam anugrah tumhare tete",
-      "॥ Chaupai 21 ॥\nRam duware tum rakhvare\nHot na agya binu paisare",
-      "॥ Chaupai 22 ॥\nSab sukh lahai tumhari sarna\nTum rakshak kahu ko darna",
-      "॥ Chaupai 23 ॥\nAapan tej samharo aapai\nTeenon lok hank te kanpai",
-      "॥ Chaupai 24 ॥\nBhoot pisaach nikat nahin aavai\nMahabir jab naam sunavai",
-      "॥ Chaupai 25 ॥\nNase rog hare sab peera\nJapat nirantar Hanumat beera",
-      "॥ Chaupai 26 ॥\nSankat te Hanuman chhudavai\nMan kram vachan dhyan jo lavai",
-      "॥ Chaupai 27 ॥\nSab par Ram tapasvee raja\nTin ke kaj sakal tum saja",
-      "॥ Chaupai 28 ॥\nAur manorath jo koi lavai\nSoi amit jeevan phal pavai",
-      "॥ Chaupai 29 ॥\nCharon yug partap tumhara\nHai parsiddh jagat ujiyara",
-      "॥ Chaupai 30 ॥\nSadhu sant ke tum rakhvare\nAsur nikandan Ram dulare",
-      "॥ Chaupai 31 ॥\nAshta siddhi nav nidhi ke data\nAs var deen Janaki mata",
-      "॥ Chaupai 32 ॥\nRam rasayan tumhare pasa\nSada raho Raghupati ke dasa",
-      "॥ Chaupai 33 ॥\nTumhare bhajan Ram ko pavai\nJanam janam ke dukh bisravai",
-      "॥ Chaupai 34 ॥\nAnt kaal Raghubar pur jai\nJahan janma Hari-bhakt kahai",
-      "॥ Chaupai 35 ॥\nAur devta chit na dharai\nHanumat sei sarva sukh karai",
-      "॥ Chaupai 36 ॥\nSankat kate mite sab peera\nJo sumirai Hanumat balbeera",
-      "॥ Chaupai 37 ॥\nJai jai jai Hanuman Gosai\nKripa karahu Gurudev ki nai",
-      "॥ Chaupai 38 ॥\nJo sat bar path kar koi\nChhootahi bandi maha sukh hoi",
-      "॥ Chaupai 39 ॥\nJo yah padhe Hanuman Chalisa\nHoye siddhi sakhi Gaurisa",
-      "॥ Chaupai 40 ॥\nTulsidas sada Hari chera\nKeejai Nath hriday mah dera",
-      "॥ Doha ॥\nPavan tanay sankat haran, mangal murti roop\nRam Lakhan Sita sahit, hriday basahu sur bhoop"
-    ],
-    "pronunciations": [
-      {
-        "word": "Raghubar",
-        "guide": "Ruh-ghu-bur"
-      },
-      {
-        "word": "Buddhiheen",
-        "guide": "Bud-dhee-heen"
-      },
-      {
-        "word": "Kapis",
-        "guide": "Kuh-pees"
-      },
-      {
-        "word": "Sanjivan",
-        "guide": "Sun-jee-vun"
-      },
-      {
-        "word": "Anugrah",
-        "guide": "Uh-noo-gruh"
-      },
-      {
-        "word": "Siddhi",
-        "guide": "Sid-dhee"
-      },
-      {
-        "word": "Pavan tanay",
-        "guide": "Puh-vun tuh-nay"
-      },
-      {
-        "word": "Charan",
-        "guide": "Chuh-ruhn"
-      },
-      {
-        "word": "Saroj",
-        "guide": "Suh-roj"
-      },
-      {
-        "word": "Mukuru",
-        "guide": "Moo-koo-roo"
-      },
-      {
-        "word": "Bimal",
-        "guide": "Bi-muhl"
-      },
-      {
-        "word": "Atulit",
-        "guide": "Uh-too-lit"
-      },
-      {
-        "word": "Bajrangi",
-        "guide": "Buh-juh-rung-ee"
-      },
-      {
-        "word": "Kumati",
-        "guide": "Koo-muh-tee"
-      },
-      {
-        "word": "Kanchan",
-        "guide": "Kuhn-chuhn"
-      },
-      {
-        "word": "Viraj",
-        "guide": "Vi-raaj"
-      },
-      {
-        "word": "Kunchit",
-        "guide": "Koon-chit"
-      },
-      {
-        "word": "Vidyavan",
-        "guide": "Vid-yaa-vuhn"
-      },
-      {
-        "word": "Charitra",
-        "guide": "Chuh-rit-ruh"
-      },
-      {
-        "word": "Siyahin",
-        "guide": "See-yaa-heen"
-      },
-      {
-        "word": "Sanjivan",
-        "guide": "Suhn-jee-vuhn"
-      },
-      {
-        "word": "Sahas",
-        "guide": "Suh-huhs"
-      },
-      {
-        "word": "Sugreevahin",
-        "guide": "Soo-gree-vuh-heen"
-      },
-      {
-        "word": "Vibhishan",
-        "guide": "Vi-bhee-shuhn"
-      },
-      {
-        "word": "Mudrika",
-        "guide": "Moo-dri-kaa"
-      },
-      {
-        "word": "Durgam",
-        "guide": "Door-guhm"
-      },
-      {
-        "word": "Anugrah",
-        "guide": "Uh-noo-gruh"
-      },
-      {
-        "word": "Rakshak",
-        "guide": "Ruk-shuhk"
-      },
-      {
-        "word": "Samharo",
-        "guide": "Suhm-haa-ro"
-      },
-      {
-        "word": "Nirantar",
-        "guide": "Nir-uhn-tur"
-      },
-      {
-        "word": "Tapasvee",
-        "guide": "Tuh-puhs-vee"
-      },
-      {
-        "word": "Manorath",
-        "guide": "Muh-no-ruth"
-      },
-      {
-        "word": "Ashta",
-        "guide": "Ush-taa"
-      },
-      {
-        "word": "Rasayan",
-        "guide": "Ruh-saa-yuhn"
-      },
-      {
-        "word": "Ant",
-        "guide": "Uhnt"
-      },
-      {
-        "word": "Hriday",
-        "guide": "Hri-day"
-      }
-    ],
-    "meaning": "Tulsidas's forty-verse hymn celebrates Hanuman's strength, wisdom, courage, humility, and unwavering service to Rama, and seeks his protection and grace."
-  },
-  {
-    "id": "twameva-mata",
-    "title": "Twameva Mata",
-    "deity": "The Divine",
-    "category": "Mantra & Shloka",
-    "lyrics": [
-      "Twameva mata cha pita twameva\nTwameva bandhush cha sakha twameva",
-      "Twameva vidya dravinam twameva\nTwameva sarvam mama deva deva"
-    ],
-    "pronunciations": [
-      {
-        "word": "Twameva",
-        "guide": "Twa-may-vuh"
-      },
-      {
-        "word": "Dravinam",
-        "guide": "Druh-vi-num"
-      },
-      {
-        "word": "Bandhush",
-        "guide": "Bun-dhoosh"
-      },
-      {
-        "word": "Sakha",
-        "guide": "Suh-khaa"
-      },
-      {
-        "word": "Vidya",
-        "guide": "Vid-yaa"
-      },
-      {
-        "word": "Dravinam",
-        "guide": "Druh-vi-num"
-      },
-      {
-        "word": "Sarvam",
-        "guide": "Sur-vuhm"
-      }
-    ],
-    "meaning": "A loving surrender: the Divine is seen as one's mother, father, friend, teacher, wealth, and everything."
-  },
-  {
-    "id": "vakratunda-mahakaya",
-    "title": "Vakratunda Mahakaya",
-    "deity": "Lord Ganesha",
-    "category": "Mantra & Shloka",
-    "lyrics": [
-      "Vakratunda mahakaya, suryakoti samaprabha\nNirvighnam kuru me deva, sarva karyeshu sarvada"
-    ],
-    "pronunciations": [
-      {
-        "word": "Vakratunda",
-        "guide": "Vuk-ruh-toon-duh"
-      },
-      {
-        "word": "Mahakaya",
-        "guide": "Muh-haa-kaa-yuh"
-      },
-      {
-        "word": "Suryakoti",
-        "guide": "Soor-yuh-ko-tee"
-      },
-      {
-        "word": "Nirvighnam",
-        "guide": "Neer-vig-nuhm"
-      },
-      {
-        "word": "Surya",
-        "guide": "Soor-yuh"
-      },
-      {
-        "word": "Samaprabha",
-        "guide": "Suh-muh-pra-bhaa"
-      },
-      {
-        "word": "Karyeshu",
-        "guide": "Kaar-yay-shoo"
-      },
-      {
-        "word": "Sarvada",
-        "guide": "Sur-vuh-daa"
-      }
-    ],
-    "meaning": "A prayer to Ganesha, radiant as millions of suns, asking that every undertaking be free of obstacles."
-  },
-  {
-    "id": "guru-brahma",
-    "title": "Guru Brahma",
-    "deity": "The Guru",
-    "category": "Mantra & Shloka",
-    "lyrics": [
-      "Gurur Brahma, Gurur Vishnu, Gurur Devo Maheshwarah\nGuruh sakshat Parabrahma, tasmai Shri Gurave namah"
-    ],
-    "pronunciations": [
-      {
-        "word": "Maheshwarah",
-        "guide": "Muh-haysh-wuh-ruh"
-      },
-      {
-        "word": "Sakshat",
-        "guide": "Suk-shaat"
-      },
-      {
-        "word": "Parabrahma",
-        "guide": "Puh-ruh-bruh-muh"
-      },
-      {
-        "word": "Tasmai",
-        "guide": "Tus-muy"
-      },
-      {
-        "word": "Vishnu",
-        "guide": "Vish-noo"
-      },
-      {
-        "word": "Devo",
-        "guide": "Day-vo"
-      },
-      {
-        "word": "Guruh",
-        "guide": "Goo-roo"
-      },
-      {
-        "word": "Namah",
-        "guide": "Nuh-muh"
-      }
-    ],
-    "meaning": "A reverence to the teacher as a guide who embodies creation, preservation, transformation, and the highest truth."
-  },
-  {
-    "id": "gayatri-mantra",
-    "title": "Gayatri Mantra",
-    "deity": "Savitr (the Divine Sun)",
-    "category": "Mantra & Shloka",
-    "lyrics": [
-      "Om bhur bhuvah swah\nTat savitur varenyam\nBhargo devasya dheemahi\nDhiyo yo nah prachodayat"
-    ],
-    "pronunciations": [
-      {
-        "word": "Savitur",
-        "guide": "Suh-vi-toor"
-      },
-      {
-        "word": "Varenyam",
-        "guide": "Vuh-ray-nyum"
-      },
-      {
-        "word": "Dheemahi",
-        "guide": "Dhee-muh-hee"
-      },
-      {
-        "word": "Prachodayat",
-        "guide": "Pruh-cho-duh-yaat"
-      },
-      {
-        "word": "Bhuvah",
-        "guide": "Bhoo-vuh"
-      },
-      {
-        "word": "Savitur",
-        "guide": "Suh-vi-toor"
-      },
-      {
-        "word": "Bhargo",
-        "guide": "Bhur-go"
-      },
-      {
-        "word": "Devasya",
-        "guide": "Day-vuhs-yuh"
-      },
-      {
-        "word": "Dhiyo",
-        "guide": "Dhee-yo"
-      }
-    ],
-    "meaning": "A Vedic prayer meditating on the radiant divine light and asking it to inspire and illuminate our understanding."
-  },
-  {
-    "id": "om-jai-shiv-omkara",
-    "title": "Om Jai Shiv Omkara",
-    "deity": "Lord Shiva",
-    "category": "Aarti",
-    "lyrics": [
-      "Om jai Shiv Omkara, swami jai Shiv Omkara\nBrahma Vishnu Sadashiv, ardhangi dhara",
-      "Ekanan chaturanan panchanan raje\nHansanan Garudasan Vrishvahan saje",
-      "Do bhuj char chaturbhuj dashabhuj te sohe\nTeenon roop nirakhte tribhuvan jan mohe",
-      "Akshay mala vanmala, mundmala dhari\nTripurari Kansari, kar mala dhari",
-      "Om jai Shiv Omkara, swami jai Shiv Omkara"
-    ],
-    "pronunciations": [
-      { "word": "Omkara", "guide": "Om-kaa-raa" },
-      { "word": "Sadashiv", "guide": "Suh-daa-shiv" },
-      { "word": "Ardhangi", "guide": "Uhr-dhaang-ee" },
-      { "word": "Ekanan", "guide": "Ay-kaa-nuhn" },
-      { "word": "Chaturanan", "guide": "Chuh-too-raa-nuhn" },
-      { "word": "Panchanan", "guide": "Pun-chaa-nuhn" },
-      { "word": "Vrishvahan", "guide": "Vrish-vuh-huhn" },
-      { "word": "Tribhuvan", "guide": "Tri-bhoo-vuhn" },
-      { "word": "Tripurari", "guide": "Tri-poo-raa-ree" }
-    ],
-    "meaning": "A traditional song of praise to Shiva, celebrating his many forms and his place in the whole universe."
-  },
-  {
-    "id": "aarti-kunj-bihari-ki",
-    "title": "Aarti Kunj Bihari Ki",
-    "deity": "Lord Krishna",
-    "category": "Aarti",
-    "lyrics": [
-      "Aarti kunj bihari ki, Shri Giridhar Krishna Murari ki",
-      "Gale mein baijanti mala, bajave murali madhur bala\nShravan mein kundal jhalak-ala, Nand ke anand nandlala",
-      "Gagan sam ang kanti kali, Radhika chamak rahi aali\nLatan mein thadhe Banmali, bhramar si alakon wali",
-      "Chandra si jhalak mukh upar, kundal ki jhalak ati sundar\nMori mukut ki chhavi nyari, chamak rahi mukta mani hari",
-      "Aarti kunj bihari ki, Shri Giridhar Krishna Murari ki"
-    ],
-    "pronunciations": [
-      { "word": "Bihari", "guide": "Bi-haa-ree" },
-      { "word": "Giridhar", "guide": "Gi-ri-dhur" },
-      { "word": "Murari", "guide": "Moo-raa-ree" },
-      { "word": "Baijanti", "guide": "Bay-juhn-tee" },
-      { "word": "Murali", "guide": "Moo-ruh-lee" },
-      { "word": "Shravan", "guide": "Shruh-vuhn" },
-      { "word": "Jhalak", "guide": "Juh-luhk" },
-      { "word": "Nandlala", "guide": "Nuhn-dh-laa-laa" },
-      { "word": "Radhika", "guide": "Raa-dhi-kaa" },
-      { "word": "Banmali", "guide": "Buhn-maa-lee" },
-      { "word": "Alakon", "guide": "Uh-luh-kon" },
-      { "word": "Nyari", "guide": "Nyaa-ree" }
-    ],
-    "meaning": "A loving description of Krishna's beauty, music, ornaments, and joyful presence with Radha."
-  },
-  {
-    "id": "aarti-keeje-hanuman-lala-ki",
-    "title": "Aarti Keeje Hanuman Lala Ki",
-    "deity": "Lord Hanuman",
-    "category": "Aarti",
-    "lyrics": [
-      "Aarti keeje Hanuman lala ki\nDusht dalan Raghunath kala ki",
-      "Jake bal se girivar kanpe\nRog dosh jake nikat na jhanke",
-      "Anjani putra maha baldayi\nSantan ke prabhu sada sahayi",
-      "De beera Raghunath pathaye\nLanka jari Siya sudhi laye",
-      "Aarti keeje Hanuman lala ki\nDusht dalan Raghunath kala ki"
-    ],
-    "pronunciations": [
-      { "word": "Keeje", "guide": "Kee-jay" },
-      { "word": "Dalan", "guide": "Duh-luhn" },
-      { "word": "Raghunath", "guide": "Ruh-ghoo-naath" },
-      { "word": "Girivar", "guide": "Gi-ri-vur" },
-      { "word": "Jhanke", "guide": "Jhaank-ay" },
-      { "word": "Anjani", "guide": "Uhn-juh-nee" },
-      { "word": "Baldayi", "guide": "Buhl-daa-yee" },
-      { "word": "Sahayi", "guide": "Suh-haa-yee" },
-      { "word": "Pathaye", "guide": "Puh-thaa-yay" },
-      { "word": "Sudhi", "guide": "Soo-dhee" }
-    ],
-    "meaning": "A praise of Hanuman's strength and kindness, remembering how he helped Rama and found Sita."
-  },
-  {
-    "id": "ambe-tu-hai-jagdambe-kali",
-    "title": "Ambe Tu Hai Jagdambe Kali",
-    "deity": "Goddess Durga",
-    "category": "Aarti",
-    "lyrics": [
-      "Ambe tu hai Jagdambe Kali, jai Durge khappar wali\nTere hi gun gaven Bharati, o maiya hum sab utaren teri aarti",
-      "Tere bhakt janon par mata, bheed padi hai bhari\nDanav dal par toot pado maa, karke singh sawari",
-      "Sau sau singhon se balshali, hai Ashtabhuja wali\nDushton ko pal mein sanhare, jag jan ki rakhwali",
-      "Ambe tu hai Jagdambe Kali, jai Durge khappar wali"
-    ],
-    "pronunciations": [
-      { "word": "Jagdambe", "guide": "Jug-duhm-bay" },
-      { "word": "Khappar", "guide": "Khuhp-pur" },
-      { "word": "Bharati", "guide": "Bhaa-ruh-tee" },
-      { "word": "Utaren", "guide": "Oo-taa-rayn" },
-      { "word": "Danav", "guide": "Daa-nuhv" },
-      { "word": "Sawari", "guide": "Suh-vaa-ree" },
-      { "word": "Balshali", "guide": "Buhl-shaa-lee" },
-      { "word": "Ashtabhuja", "guide": "Ush-taa-bhoo-jaa" },
-      { "word": "Sanhare", "guide": "Suhn-haa-ray" },
-      { "word": "Rakhwali", "guide": "Rukh-vaa-lee" }
-    ],
-    "meaning": "A prayer to Goddess Durga as a brave and caring protector who gives courage and guards the world."
-  },
-  {
-    "id": "sukh-karta-dukh-harta",
-    "title": "Sukh Karta Dukh Harta",
-    "deity": "Lord Ganesha",
-    "category": "Aarti",
-    "lyrics": [
-      "Sukh karta dukh harta, varta vighnachi\nNurvi purvi prem krupa jayachi",
-      "Sarvangi sundar, uti shendurachi\nKanthi jhalke mal, mukta phalanchi",
-      "Jai dev jai dev, jai mangal murti\nDarshan matre man kamana purti",
-      "Ratna khachit phara, tuj gaurikumara\nChandanachi uti, kumkum kesara",
-      "Jai dev jai dev, jai mangal murti\nDarshan matre man kamana purti"
-    ],
-    "pronunciations": [
-      { "word": "Karta", "guide": "Kur-taa" },
-      { "word": "Harta", "guide": "Hur-taa" },
-      { "word": "Varta", "guide": "Vur-taa" },
-      { "word": "Vighnachi", "guide": "Vig-nuh-chee" },
-      { "word": "Nurvi", "guide": "Noor-vee" },
-      { "word": "Krupa", "guide": "Kroo-paa" },
-      { "word": "Sarvangi", "guide": "Sur-vaang-ee" },
-      { "word": "Shendurachi", "guide": "Shayn-doo-raa-chee" },
-      { "word": "Jhalke", "guide": "Jhul-kay" },
-      { "word": "Darshan", "guide": "Dur-shuhn" },
-      { "word": "Kamana", "guide": "Kuh-muh-naa" },
-      { "word": "Gaurikumara", "guide": "Gow-ree-koo-maa-raa" }
-    ],
-    "meaning": "A Marathi aarti praising Ganesha as the giver of joy and remover of sorrow and obstacles."
-  },
-  {
-    "id": "jai-santoshi-mata",
-    "title": "Jai Santoshi Mata",
-    "deity": "Santoshi Mata",
-    "category": "Aarti",
-    "lyrics": [
-      "Jai Santoshi Mata, maiya jai Santoshi Mata\nApne sevak jan ko sukh sampatti data",
-      "Sundar cheer sunahari, maa dharan keenho\nHeera panna damke, tan shringar leeno",
-      "Geru lal chhata chhavi, badan kamal sohe\nMand hansat karunamayi, tribhuvan man mohe",
-      "Jai Santoshi Mata, maiya jai Santoshi Mata"
-    ],
-    "pronunciations": [
-      { "word": "Santoshi", "guide": "Suhn-to-shee" },
-      { "word": "Sevak", "guide": "Say-vuhk" },
-      { "word": "Sampatti", "guide": "Suhm-put-tee" },
-      { "word": "Dharan", "guide": "Dhuh-ruhn" },
-      { "word": "Keenho", "guide": "Kee-no" },
-      { "word": "Damke", "guide": "Duhm-kay" },
-      { "word": "Shringar", "guide": "Shri-ngaar" },
-      { "word": "Karunamayi", "guide": "Kuh-roo-naa-muh-yee" },
-      { "word": "Tribhuvan", "guide": "Tri-bhoo-vuhn" }
-    ],
-    "meaning": "A devotional song to Santoshi Mata, asking for contentment, well-being, and blessings for her devotees."
-  },
-  {
-    "id": "om-jai-lakshmi-mata",
-    "title": "Om Jai Lakshmi Mata",
-    "deity": "Goddess Lakshmi",
-    "category": "Aarti",
-    "lyrics": [
-      "Om jai Lakshmi Mata, maiya jai Lakshmi Mata\nTumko nishdin sevat, Hari Vishnu vidhata",
-      "Uma Rama Brahmani, tum hi Jag Mata\nSurya chandrama dhyavat, Narad rishi gata",
-      "Durga roop niranjani, sukh sampatti data\nJo koi tumko dhyavat, riddhi siddhi dhan pata",
-      "Om jai Lakshmi Mata, maiya jai Lakshmi Mata"
-    ],
-    "pronunciations": [
-      { "word": "Lakshmi", "guide": "Luk-shmee" },
-      { "word": "Nishdin", "guide": "Nish-din" },
-      { "word": "Sevat", "guide": "Say-vuht" },
-      { "word": "Vidhata", "guide": "Vi-dhaa-taa" },
-      { "word": "Brahmani", "guide": "Bruh-maa-nee" },
-      { "word": "Dhyavat", "guide": "Dhyaa-vuht" },
-      { "word": "Niranjani", "guide": "Ni-ruhn-juh-nee" },
-      { "word": "Riddhi", "guide": "Rid-dhee" },
-      { "word": "Siddhi", "guide": "Sid-dhee" }
-    ],
-    "meaning": "A prayer to Lakshmi, the goddess of abundance, wisdom, and well-being, asking for blessings and contentment."
-  },
-  {
-    "id": "asato-ma-sadgamaya",
-    "title": "Asato Ma Sadgamaya",
-    "deity": "The Divine",
-    "category": "Mantra & Shloka",
-    "lyrics": [
-      "Asato ma sadgamaya\nTamaso ma jyotirgamaya\nMrityor ma amritam gamaya\nOm shanti shanti shanti"
-    ],
-    "pronunciations": [
-      { "word": "Asato", "guide": "Uh-suh-to" },
-      { "word": "Sadgamaya", "guide": "Sud-guh-muh-yuh" },
-      { "word": "Tamaso", "guide": "Tuh-muh-so" },
-      { "word": "Jyotirgamaya", "guide": "Jyo-tir-guh-muh-yuh" },
-      { "word": "Mrityor", "guide": "Mri-tyor" },
-      { "word": "Amritam", "guide": "Uh-mri-tuhm" }
-    ],
-    "meaning": "A peace prayer asking to move from untruth to truth, darkness to light, and fear of death toward lasting peace."
-  },
-  {
-    "id": "om-tryambakam-yajamahe",
-    "title": "Om Tryambakam Yajamahe",
-    "deity": "Lord Shiva",
-    "category": "Mantra & Shloka",
-    "lyrics": [
-      "Om tryambakam yajamahe sugandhim pushtivardhanam\nUrvarukam iva bandhanan mrityor mukshiya maamritat"
-    ],
-    "pronunciations": [
-      { "word": "Tryambakam", "guide": "Try-uhm-buh-kuhm" },
-      { "word": "Yajamahe", "guide": "Yuh-jaa-muh-hay" },
-      { "word": "Sugandhim", "guide": "Soo-guhn-dhim" },
-      { "word": "Pushtivardhanam", "guide": "Poosh-ti-vur-dhuh-nuhm" },
-      { "word": "Urvarukam", "guide": "Oor-vuh-roo-kuhm" },
-      { "word": "Bandhanan", "guide": "Buhn-dhuh-naan" },
-      { "word": "Mrityor", "guide": "Mri-tyor" },
-      { "word": "Mukshiya", "guide": "Mook-shi-yaa" },
-      { "word": "Maamritat", "guide": "Maa-mri-taat" }
-    ],
-    "meaning": "An ancient prayer to Shiva for strength, well-being, and freedom from fear, using the image of a ripe fruit released from its vine."
-  },
-  {
-    "id": "sarve-bhavantu-sukhinah",
-    "title": "Sarve Bhavantu Sukhinah",
-    "deity": "The Divine",
-    "category": "Mantra & Shloka",
-    "lyrics": [
-      "Sarve bhavantu sukhinah, sarve santu niramayah\nSarve bhadrani pashyantu, ma kashchid duhkha bhag bhavet\nOm shanti shanti shanti"
-    ],
-    "pronunciations": [
-      { "word": "Sarve", "guide": "Sur-vay" },
-      { "word": "Bhavantu", "guide": "Bhaa-vuhn-too" },
-      { "word": "Sukhinah", "guide": "Soo-khi-nuh" },
-      { "word": "Santu", "guide": "Suhn-too" },
-      { "word": "Niramayah", "guide": "Ni-raa-muh-yuh" },
-      { "word": "Bhadrani", "guide": "Bhu-draa-nee" },
-      { "word": "Pashyantu", "guide": "Puh-shyuhn-too" },
-      { "word": "Kashchid", "guide": "Kush-chid" },
-      { "word": "Duhkha", "guide": "Dookh-uh" },
-      { "word": "Bhag", "guide": "Bhug" }
-    ],
-    "meaning": "A wish for every person to be happy, healthy, safe, and free from suffering."
-  },
-  {
-    "id": "shuklam-baradharam-vishnum",
-    "title": "Shuklam Baradharam Vishnum",
-    "deity": "Lord Ganesha",
-    "category": "Mantra & Shloka",
-    "lyrics": [
-      "Shuklam baradharam Vishnum, shashivarnam chaturbhujam\nPrasanna vadanam dhyayet, sarva vighnopa shantaye"
-    ],
-    "pronunciations": [
-      { "word": "Shuklam", "guide": "Shook-luhm" },
-      { "word": "Baradharam", "guide": "Buh-raa-dhuh-ruhm" },
-      { "word": "Shashivarnam", "guide": "Shuh-shi-vur-nuhm" },
-      { "word": "Chaturbhujam", "guide": "Chuh-toor-bhoo-juhm" },
-      { "word": "Prasanna", "guide": "Pruh-suhn-nuh" },
-      { "word": "Vadanam", "guide": "Vuh-duh-nuhm" },
-      { "word": "Dhyayet", "guide": "Dhyaa-yayt" },
-      { "word": "Vighnopa", "guide": "Vig-no-paa" },
-      { "word": "Shantaye", "guide": "Shuhn-taa-yay" }
-    ],
-    "meaning": "A traditional opening prayer asking Ganesha to calm the mind and remove obstacles before a new task."
-  },
-  {
-    "id": "karagre-vasate-lakshmi",
-    "title": "Karagre Vasate Lakshmi",
-    "deity": "Goddess Lakshmi",
-    "category": "Mantra & Shloka",
-    "lyrics": [
-      "Karagre vasate Lakshmi, karamadhye Saraswati\nKaramule tu Govinda, prabhate kara darshanam"
-    ],
-    "pronunciations": [
-      { "word": "Karagre", "guide": "Kuh-raa-gray" },
-      { "word": "Vasate", "guide": "Vuh-suh-tay" },
-      { "word": "Karamadhye", "guide": "Kuh-ruh-maadh-yay" },
-      { "word": "Saraswati", "guide": "Suh-ruh-svuh-tee" },
-      { "word": "Karamule", "guide": "Kuh-ruh-moo-lay" },
-      { "word": "Govinda", "guide": "Go-vin-duh" },
-      { "word": "Prabhate", "guide": "Pruh-bhaa-tay" },
-      { "word": "Darshanam", "guide": "Dur-shuh-nuhm" }
-    ],
-    "meaning": "A morning verse honoring Lakshmi, Saraswati, and Govinda, and reminding us to begin the day with gratitude and care."
-  }
+    {
+      "id": "jai-ganesh-deva",
+      "title": "Jai Ganesh Deva",
+      "deity": "Lord Ganesha",
+      "category": "Aarti",
+      "lyrics": [
+        "Jai Ganesh, jai Ganesh, jai Ganesh deva\nMata jaki Parvati, pita Mahadeva",
+        "Ek dant dayavant, char bhuja dhari\nMathe par tilak sohe, muse ki savari",
+        "Andhan ko aankh det, kodhin ko kaya\nBanjhan ko putra det, nirdhan ko maya",
+        "Pan chadhe, phool chadhe, aur chadhe meva\nLadduan ka bhog lage, sant kare seva",
+        "Jai Ganesh, jai Ganesh, jai Ganesh deva\nMata jaki Parvati, pita Mahadeva"
+      ],
+      "pronunciations": [
+        { "word": "Dayavant", "guide": "Duh-yuh-vunt" },
+        { "word": "Banjhan", "guide": "Bun-jhun" },
+        { "word": "Mahadeva", "guide": "Muh-haa-day-vuh" },
+        { "word": "Mathe", "guide": "Maa-thay" },
+        { "word": "Tilak", "guide": "Ti-luhk" },
+        { "word": "Sohe", "guide": "So-hay" },
+        { "word": "Muse", "guide": "Moo-say" },
+        { "word": "Savari", "guide": "Suh-vaa-ree" },
+        { "word": "Bhuja", "guide": "Bhoo-jaa" },
+        { "word": "Dhari", "guide": "Dhaa-ree" },
+        { "word": "Andhan", "guide": "Uhn-dhuhn" },
+        { "word": "Kodhin", "guide": "Ko-dhin" },
+        { "word": "Kaya", "guide": "Kaa-yaa" },
+        { "word": "Putra", "guide": "Poot-ruh" },
+        { "word": "Nirdhan", "guide": "Nir-dhuhn" },
+        { "word": "Maya", "guide": "Maa-yaa" },
+        { "word": "Chadhe", "guide": "Chuh-dhay" },
+        { "word": "Ladduan", "guide": "Luhd-doo-uhn" },
+        { "word": "Bhog", "guide": "Bhog" },
+        { "word": "Seva", "guide": "Say-vaa" },
+        { "word": "Jaki", "guide": "Jaa-kee" }
+      ],
+      "meaning": "A joyful praise of Ganesha, asking the remover of obstacles to bless all people and accepting the loving offerings of devotees."
+    },
+    {
+      "id": "om-jai-jagdish-hare",
+      "title": "Om Jai Jagdish Hare",
+      "deity": "Lord Vishnu",
+      "category": "Aarti",
+      "lyrics": [
+        "Om jai Jagdish hare, swami jai Jagdish hare\nBhakt janon ke sankat, kshan mein door kare",
+        "Jo dhyave phal pave, dukh binse man ka\nSukh sampatti ghar aave, kasht mite tan ka",
+        "Mat pita tum mere, sharan gahoon kiski\nTum bin aur na dooja, aas karoon jiski",
+        "Tum poorn Paramatma, tum Antaryami\nParabrahma Parameshwar, tum sabke swami",
+        "Tum karuna ke sagar, tum palankarta\nMain moorakh khal kami, kripa karo bharta",
+        "Tum ho ek agochar, sabke pranpati\nKis vidhi miloon dayamay, tumko main kumati",
+        "Deen bandhu dukh harta, tum rakshak mere\nApne hast uthao, dwaar pada tere",
+        "Vishay vikar mitao, paap haro deva\nShraddha bhakti badhao, santan ki seva",
+        "Om jai Jagdish hare, swami jai Jagdish hare\nBhakt janon ke sankat, kshan mein door kare"
+      ],
+      "pronunciations": [
+        { "word": "Jagdish", "guide": "Jug-deesh" },
+        { "word": "Antaryami", "guide": "Un-tur-yaa-mee" },
+        { "word": "Agochar", "guide": "Uh-go-chur" },
+        { "word": "Dayamay", "guide": "Duh-yuh-muy" },
+        { "word": "Bhakt", "guide": "Bhuk-t" },
+        { "word": "Janon", "guide": "Juh-non" },
+        { "word": "Sankat", "guide": "Suhn-kuht" },
+        { "word": "Kshan", "guide": "Kshuhn" },
+        { "word": "Dhyave", "guide": "Dhyaa-vay" },
+        { "word": "Sampatti", "guide": "Suhm-put-tee" },
+        { "word": "Sharan", "guide": "Shuh-ruhn" },
+        { "word": "Poorn", "guide": "Poorn" },
+        { "word": "Karuna", "guide": "Kuh-roo-naa" },
+        { "word": "Palankarta", "guide": "Paa-luhn-kur-taa" }
+      ],
+      "meaning": "A prayer to the all-pervading Lord for relief from suffering, compassion, inner strength, and steadfast devotion."
+    },
+    {
+      "id": "hanuman-chalisa",
+      "title": "Hanuman Chalisa",
+      "deity": "Lord Hanuman",
+      "category": "Chalisa",
+      "lyrics": [
+        "॥ Doha ॥\nShri Guru charan saroj raj, nij manu mukuru sudhari\nBarnau Raghubar bimal jasu, jo dayaku phal chari\n\nBuddhiheen tanu janike, sumirau Pavan-Kumar\nBal buddhi vidya dehu mohi, harahu kalesh vikaar",
+        "॥ Chaupai 1 ॥\nJai Hanuman gyan gun sagar\nJai Kapis tihun lok ujagar",
+        "॥ Chaupai 2 ॥\nRam doot atulit bal dhama\nAnjani-putra Pavan sut nama",
+        "॥ Chaupai 3 ॥\nMahabir Bikram Bajrangi\nKumati nivar sumati ke sangi",
+        "॥ Chaupai 4 ॥\nKanchan varan viraj subesa\nKanan kundal kunchit kesa",
+        "॥ Chaupai 5 ॥\nHath vajra aur dhwaja biraje\nKandhe moonj janeu saje",
+        "॥ Chaupai 6 ॥\nShankar suvan Kesari nandan\nTej pratap maha jag vandan",
+        "॥ Chaupai 7 ॥\nVidyavan guni ati chatur\nRam kaj karibe ko aatur",
+        "॥ Chaupai 8 ॥\nPrabhu charitra sunibe ko rasiya\nRam Lakhan Sita man basiya",
+        "॥ Chaupai 9 ॥\nSukshma roop dhari Siyahin dikhava\nVikat roop dhari Lank jarava",
+        "॥ Chaupai 10 ॥\nBhim roop dhari asur sanhare\nRamchandra ke kaj sanvare",
+        "॥ Chaupai 11 ॥\nLaye Sanjivan Lakhan jiyaye\nShri Raghubir harashi ur laye",
+        "॥ Chaupai 12 ॥\nRaghupati kinhi bahut badai\nTum mama priya Bharat-hi-sam bhai",
+        "॥ Chaupai 13 ॥\nSahas badan tumharo jas gaave\nAs kahi Shripati kanth lagaave",
+        "॥ Chaupai 14 ॥\nSankadik Brahmadi Muneesa\nNarad Sarad sahit Aheesa",
+        "॥ Chaupai 15 ॥\nJam Kuber Digpal jahan te\nKabi kobid kahi sake kahan te",
+        "॥ Chaupai 16 ॥\nTum upkar Sugreevahin keenha\nRam milaye rajpad deenha",
+        "॥ Chaupai 17 ॥\nTumharo mantra Vibhishan maana\nLankeshwar bhaye sab jag jaana",
+        "॥ Chaupai 18 ॥\nYug sahasra yojan par Bhanu\nLeelyo tahi madhur phal janu",
+        "॥ Chaupai 19 ॥\nPrabhu mudrika meli mukh mahee\nJaladhi langhi gaye achraj nahee",
+        "॥ Chaupai 20 ॥\nDurgam kaj jagat ke jete\nSugam anugrah tumhare tete",
+        "॥ Chaupai 21 ॥\nRam duware tum rakhvare\nHot na agya binu paisare",
+        "॥ Chaupai 22 ॥\nSab sukh lahai tumhari sarna\nTum rakshak kahu ko darna",
+        "॥ Chaupai 23 ॥\nAapan tej samharo aapai\nTeenon lok hank te kanpai",
+        "॥ Chaupai 24 ॥\nBhoot pisaach nikat nahin aavai\nMahabir jab naam sunavai",
+        "॥ Chaupai 25 ॥\nNase rog hare sab peera\nJapat nirantar Hanumat beera",
+        "॥ Chaupai 26 ॥\nSankat te Hanuman chhudavai\nMan kram vachan dhyan jo lavai",
+        "॥ Chaupai 27 ॥\nSab par Ram tapasvee raja\nTin ke kaj sakal tum saja",
+        "॥ Chaupai 28 ॥\nAur manorath jo koi lavai\nSoi amit jeevan phal pavai",
+        "॥ Chaupai 29 ॥\nCharon yug partap tumhara\nHai parsiddh jagat ujiyara",
+        "॥ Chaupai 30 ॥\nSadhu sant ke tum rakhvare\nAsur nikandan Ram dulare",
+        "॥ Chaupai 31 ॥\nAshta siddhi nav nidhi ke data\nAs var deen Janaki mata",
+        "॥ Chaupai 32 ॥\nRam rasayan tumhare pasa\nSada raho Raghupati ke dasa",
+        "॥ Chaupai 33 ॥\nTumhare bhajan Ram ko pavai\nJanam janam ke dukh bisravai",
+        "॥ Chaupai 34 ॥\nAnt kaal Raghubar pur jai\nJahan janma Hari-bhakt kahai",
+        "॥ Chaupai 35 ॥\nAur devta chit na dharai\nHanumat sei sarva sukh karai",
+        "॥ Chaupai 36 ॥\nSankat kate mite sab peera\nJo sumirai Hanumat balbeera",
+        "॥ Chaupai 37 ॥\nJai jai jai Hanuman Gosai\nKripa karahu Gurudev ki nai",
+        "॥ Chaupai 38 ॥\nJo sat bar path kar koi\nChhootahi bandi maha sukh hoi",
+        "॥ Chaupai 39 ॥\nJo yah padhe Hanuman Chalisa\nHoye siddhi sakhi Gaurisa",
+        "॥ Chaupai 40 ॥\nTulsidas sada Hari chera\nKeejai Nath hriday mah dera",
+        "॥ Doha ॥\nPavan tanay sankat haran, mangal murti roop\nRam Lakhan Sita sahit, hriday basahu sur bhoop"
+      ],
+      "pronunciations": [
+        { "word": "Raghubar", "guide": "Ruh-ghu-bur" },
+        { "word": "Buddhiheen", "guide": "Bud-dhee-heen" },
+        { "word": "Kapis", "guide": "Kuh-pees" },
+        { "word": "Sanjivan", "guide": "Sun-jee-vun" },
+        { "word": "Anugrah", "guide": "Uh-noo-gruh" },
+        { "word": "Siddhi", "guide": "Sid-dhee" },
+        { "word": "Pavan tanay", "guide": "Puh-vun tuh-nay" },
+        { "word": "Charan", "guide": "Chuh-ruhn" },
+        { "word": "Saroj", "guide": "Suh-roj" },
+        { "word": "Mukuru", "guide": "Moo-koo-roo" },
+        { "word": "Bimal", "guide": "Bi-muhl" },
+        { "word": "Atulit", "guide": "Uh-too-lit" },
+        { "word": "Bajrangi", "guide": "Buh-juh-rung-ee" },
+        { "word": "Kumati", "guide": "Koo-muh-tee" },
+        { "word": "Kanchan", "guide": "Kuhn-chuhn" },
+        { "word": "Viraj", "guide": "Vi-raaj" },
+        { "word": "Kunchit", "guide": "Koon-chit" },
+        { "word": "Vidyavan", "guide": "Vid-yaa-vuhn" },
+        { "word": "Charitra", "guide": "Chuh-rit-ruh" },
+        { "word": "Siyahin", "guide": "See-yaa-heen" },
+        { "word": "Sahas", "guide": "Suh-huhs" },
+        { "word": "Sugreevahin", "guide": "Soo-gree-vuh-heen" },
+        { "word": "Vibhishan", "guide": "Vi-bhee-shuhn" },
+        { "word": "Mudrika", "guide": "Moo-dri-kaa" },
+        { "word": "Durgam", "guide": "Door-guhm" },
+        { "word": "Rakshak", "guide": "Ruk-shuhk" },
+        { "word": "Samharo", "guide": "Suhm-haa-ro" },
+        { "word": "Nirantar", "guide": "Nir-uhn-tur" },
+        { "word": "Tapasvee", "guide": "Tuh-puhs-vee" },
+        { "word": "Manorath", "guide": "Muh-no-ruth" },
+        { "word": "Ashta", "guide": "Ush-taa" },
+        { "word": "Rasayan", "guide": "Ruh-saa-yuhn" },
+        { "word": "Ant", "guide": "Uhnt" },
+        { "word": "Hriday", "guide": "Hri-day" }
+      ],
+      "meaning": "Tulsidas's forty-verse hymn celebrates Hanuman's strength, wisdom, courage, humility, and unwavering service to Rama, and seeks his protection and grace."
+    },
+    {
+      "id": "twameva-mata",
+      "title": "Twameva Mata",
+      "deity": "The Divine",
+      "category": "Mantra & Shloka",
+      "lyrics": [
+        "Twameva mata cha pita twameva\nTwameva bandhush cha sakha twameva",
+        "Twameva vidya dravinam twameva\nTwameva sarvam mama deva deva"
+      ],
+      "pronunciations": [
+        { "word": "Twameva", "guide": "Twa-may-vuh" },
+        { "word": "Dravinam", "guide": "Druh-vi-num" },
+        { "word": "Bandhush", "guide": "Bun-dhoosh" },
+        { "word": "Sakha", "guide": "Suh-khaa" },
+        { "word": "Vidya", "guide": "Vid-yaa" },
+        { "word": "Sarvam", "guide": "Sur-vuhm" }
+      ],
+      "meaning": "A loving surrender: the Divine is seen as one's mother, father, friend, teacher, wealth, and everything."
+    },
+    {
+      "id": "vakratunda-mahakaya",
+      "title": "Vakratunda Mahakaya",
+      "deity": "Lord Ganesha",
+      "category": "Mantra & Shloka",
+      "lyrics": [
+        "Vakratunda mahakaya, suryakoti samaprabha\nNirvighnam kuru me deva, sarva karyeshu sarvada"
+      ],
+      "pronunciations": [
+        { "word": "Vakratunda", "guide": "Vuk-ruh-toon-duh" },
+        { "word": "Mahakaya", "guide": "Muh-haa-kaa-yuh" },
+        { "word": "Suryakoti", "guide": "Soor-yuh-ko-tee" },
+        { "word": "Nirvighnam", "guide": "Neer-vig-nuhm" },
+        { "word": "Surya", "guide": "Soor-yuh" },
+        { "word": "Samaprabha", "guide": "Suh-muh-pra-bhaa" },
+        { "word": "Karyeshu", "guide": "Kaar-yay-shoo" },
+        { "word": "Sarvada", "guide": "Sur-vuh-daa" }
+      ],
+      "meaning": "A prayer to Ganesha, radiant as millions of suns, asking that every undertaking be free of obstacles."
+    },
+    {
+      "id": "guru-brahma",
+      "title": "Guru Brahma",
+      "deity": "The Guru",
+      "category": "Mantra & Shloka",
+      "lyrics": [
+        "Gurur Brahma, Gurur Vishnu, Gurur Devo Maheshwarah\nGuruh sakshat Parabrahma, tasmai Shri Gurave namah"
+      ],
+      "pronunciations": [
+        { "word": "Maheshwarah", "guide": "Muh-haysh-wuh-ruh" },
+        { "word": "Sakshat", "guide": "Suk-shaat" },
+        { "word": "Parabrahma", "guide": "Puh-ruh-bruh-muh" },
+        { "word": "Tasmai", "guide": "Tus-muy" },
+        { "word": "Vishnu", "guide": "Vish-noo" },
+        { "word": "Devo", "guide": "Day-vo" },
+        { "word": "Guruh", "guide": "Goo-roo" },
+        { "word": "Namah", "guide": "Nuh-muh" }
+      ],
+      "meaning": "A reverence to the teacher as a guide who embodies creation, preservation, transformation, and the highest truth."
+    },
+    {
+      "id": "gayatri-mantra",
+      "title": "Gayatri Mantra",
+      "deity": "Savitr (the Divine Sun)",
+      "category": "Mantra & Shloka",
+      "lyrics": [
+        "Om bhur bhuvah swah\nTat savitur varenyam\nBhargo devasya dheemahi\nDhiyo yo nah prachodayat"
+      ],
+      "pronunciations": [
+        { "word": "Savitur", "guide": "Suh-vi-toor" },
+        { "word": "Varenyam", "guide": "Vuh-ray-nyum" },
+        { "word": "Dheemahi", "guide": "Dhee-muh-hee" },
+        { "word": "Prachodayat", "guide": "Pruh-cho-duh-yaat" },
+        { "word": "Bhuvah", "guide": "Bhoo-vuh" },
+        { "word": "Bhargo", "guide": "Bhur-go" },
+        { "word": "Devasya", "guide": "Day-vuhs-yuh" },
+        { "word": "Dhiyo", "guide": "Dhee-yo" }
+      ],
+      "meaning": "A Vedic prayer meditating on the radiant divine light and asking it to inspire and illuminate our understanding."
+    },
+    {
+      "id": "om-jai-shiv-omkara",
+      "title": "Om Jai Shiv Omkara",
+      "deity": "Lord Shiva",
+      "category": "Aarti",
+      "lyrics": [
+        "Om jai Shiv Omkara, swami jai Shiv Omkara\nBrahma Vishnu Sadashiv, ardhangi dhara",
+        "Ekanan chaturanan panchanan raje\nHansanan Garudasan Vrishvahan saje",
+        "Do bhuj char chaturbhuj dashabhuj te sohe\nTeenon roop nirakhte tribhuvan jan mohe",
+        "Akshay mala vanmala, mundmala dhari\nTripurari Kansari, kar mala dhari",
+        "Om jai Shiv Omkara, swami jai Shiv Omkara"
+      ],
+      "pronunciations": [
+        { "word": "Omkara", "guide": "Om-kaa-raa" },
+        { "word": "Sadashiv", "guide": "Suh-daa-shiv" },
+        { "word": "Ardhangi", "guide": "Uhr-dhaang-ee" },
+        { "word": "Ekanan", "guide": "Ay-kaa-nuhn" },
+        { "word": "Chaturanan", "guide": "Chuh-too-raa-nuhn" },
+        { "word": "Panchanan", "guide": "Pun-chaa-nuhn" },
+        { "word": "Vrishvahan", "guide": "Vrish-vuh-huhn" },
+        { "word": "Tribhuvan", "guide": "Tri-bhoo-vuhn" },
+        { "word": "Tripurari", "guide": "Tri-poo-raa-ree" }
+      ],
+      "meaning": "A traditional song of praise to Shiva, celebrating his many forms and his place in the whole universe."
+    },
+    {
+      "id": "aarti-kunj-bihari-ki",
+      "title": "Aarti Kunj Bihari Ki",
+      "deity": "Lord Krishna",
+      "category": "Aarti",
+      "lyrics": [
+        "Aarti kunj bihari ki, Shri Giridhar Krishna Murari ki",
+        "Gale mein baijanti mala, bajave murali madhur bala\nShravan mein kundal jhalak-ala, Nand ke anand nandlala",
+        "Gagan sam ang kanti kali, Radhika chamak rahi aali\nLatan mein thadhe Banmali, bhramar si alakon wali",
+        "Chandra si jhalak mukh upar, kundal ki jhalak ati sundar\nMori mukut ki chhavi nyari, chamak rahi mukta mani hari",
+        "Aarti kunj bihari ki, Shri Giridhar Krishna Murari ki"
+      ],
+      "pronunciations": [
+        { "word": "Bihari", "guide": "Bi-haa-ree" },
+        { "word": "Giridhar", "guide": "Gi-ri-dhur" },
+        { "word": "Murari", "guide": "Moo-raa-ree" },
+        { "word": "Baijanti", "guide": "Bay-juhn-tee" },
+        { "word": "Murali", "guide": "Moo-ruh-lee" },
+        { "word": "Shravan", "guide": "Shruh-vuhn" },
+        { "word": "Jhalak", "guide": "Juh-luhk" },
+        { "word": "Nandlala", "guide": "Nuhn-dh-laa-laa" },
+        { "word": "Radhika", "guide": "Raa-dhi-kaa" },
+        { "word": "Banmali", "guide": "Buhn-maa-lee" },
+        { "word": "Alakon", "guide": "Uh-luh-kon" },
+        { "word": "Nyari", "guide": "Nyaa-ree" }
+      ],
+      "meaning": "A loving description of Krishna's beauty, music, ornaments, and joyful presence with Radha."
+    },
+    {
+      "id": "aarti-keeje-hanuman-lala-ki",
+      "title": "Aarti Keeje Hanuman Lala Ki",
+      "deity": "Lord Hanuman",
+      "category": "Aarti",
+      "lyrics": [
+        "Aarti keeje Hanuman lala ki\nDusht dalan Raghunath kala ki",
+        "Jake bal se girivar kanpe\nRog dosh jake nikat na jhanke",
+        "Anjani putra maha baldayi\nSantan ke prabhu sada sahayi",
+        "De beera Raghunath pathaye\nLanka jari Siya sudhi laye",
+        "Aarti keeje Hanuman lala ki\nDusht dalan Raghunath kala ki"
+      ],
+      "pronunciations": [
+        { "word": "Keeje", "guide": "Kee-jay" },
+        { "word": "Dalan", "guide": "Duh-luhn" },
+        { "word": "Raghunath", "guide": "Ruh-ghoo-naath" },
+        { "word": "Girivar", "guide": "Gi-ri-vur" },
+        { "word": "Jhanke", "guide": "Jhaank-ay" },
+        { "word": "Anjani", "guide": "Uhn-juh-nee" },
+        { "word": "Baldayi", "guide": "Buhl-daa-yee" },
+        { "word": "Sahayi", "guide": "Suh-haa-yee" },
+        { "word": "Pathaye", "guide": "Puh-thaa-yay" },
+        { "word": "Sudhi", "guide": "Soo-dhee" }
+      ],
+      "meaning": "A praise of Hanuman's strength and kindness, remembering how he helped Rama and found Sita."
+    },
+    {
+      "id": "ambe-tu-hai-jagdambe-kali",
+      "title": "Ambe Tu Hai Jagdambe Kali",
+      "deity": "Goddess Durga",
+      "category": "Aarti",
+      "lyrics": [
+        "Ambe tu hai Jagdambe Kali, jai Durge khappar wali\nTere hi gun gaven Bharati, o maiya hum sab utaren teri aarti",
+        "Tere bhakt janon par mata, bheed padi hai bhari\nDanav dal par toot pado maa, karke singh sawari",
+        "Sau sau singhon se balshali, hai Ashtabhuja wali\nDushton ko pal mein sanhare, jag jan ki rakhwali",
+        "Ambe tu hai Jagdambe Kali, jai Durge khappar wali"
+      ],
+      "pronunciations": [
+        { "word": "Jagdambe", "guide": "Jug-duhm-bay" },
+        { "word": "Khappar", "guide": "Khuhp-pur" },
+        { "word": "Bharati", "guide": "Bhaa-ruh-tee" },
+        { "word": "Utaren", "guide": "Oo-taa-rayn" },
+        { "word": "Danav", "guide": "Daa-nuhv" },
+        { "word": "Sawari", "guide": "Suh-vaa-ree" },
+        { "word": "Balshali", "guide": "Buhl-shaa-lee" },
+        { "word": "Ashtabhuja", "guide": "Ush-taa-bhoo-jaa" },
+        { "word": "Sanhare", "guide": "Suhn-haa-ray" },
+        { "word": "Rakhwali", "guide": "Rukh-vaa-lee" }
+      ],
+      "meaning": "A prayer to Goddess Durga as a brave and caring protector who gives courage and guards the world."
+    },
+    {
+      "id": "sukh-karta-dukh-harta",
+      "title": "Sukh Karta Dukh Harta",
+      "deity": "Lord Ganesha",
+      "category": "Aarti",
+      "lyrics": [
+        "Sukh karta dukh harta, varta vighnachi\nNurvi purvi prem krupa jayachi",
+        "Sarvangi sundar, uti shendurachi\nKanthi jhalke mal, mukta phalanchi",
+        "Jai dev jai dev, jai mangal murti\nDarshan matre man kamana purti",
+        "Ratna khachit phara, tuj gaurikumara\nChandanachi uti, kumkum kesara",
+        "Jai dev jai dev, jai mangal murti\nDarshan matre man kamana purti"
+      ],
+      "pronunciations": [
+        { "word": "Karta", "guide": "Kur-taa" },
+        { "word": "Harta", "guide": "Hur-taa" },
+        { "word": "Varta", "guide": "Vur-taa" },
+        { "word": "Vighnachi", "guide": "Vig-nuh-chee" },
+        { "word": "Nurvi", "guide": "Noor-vee" },
+        { "word": "Krupa", "guide": "Kroo-paa" },
+        { "word": "Sarvangi", "guide": "Sur-vaang-ee" },
+        { "word": "Shendurachi", "guide": "Shayn-doo-raa-chee" },
+        { "word": "Jhalke", "guide": "Jhul-kay" },
+        { "word": "Darshan", "guide": "Dur-shuhn" },
+        { "word": "Kamana", "guide": "Kuh-muh-naa" },
+        { "word": "Gaurikumara", "guide": "Gow-ree-koo-maa-raa" }
+      ],
+      "meaning": "A Marathi aarti praising Ganesha as the giver of joy and remover of sorrow and obstacles."
+    },
+    {
+      "id": "jai-santoshi-mata",
+      "title": "Jai Santoshi Mata",
+      "deity": "Santoshi Mata",
+      "category": "Aarti",
+      "lyrics": [
+        "Jai Santoshi Mata, maiya jai Santoshi Mata\nApne sevak jan ko sukh sampatti data",
+        "Sundar cheer sunahari, maa dharan keenho\nHeera panna damke, tan shringar leeno",
+        "Geru lal chhata chhavi, badan kamal sohe\nMand hansat karunamayi, tribhuvan man mohe",
+        "Jai Santoshi Mata, maiya jai Santoshi Mata"
+      ],
+      "pronunciations": [
+        { "word": "Santoshi", "guide": "Suhn-to-shee" },
+        { "word": "Sevak", "guide": "Say-vuhk" },
+        { "word": "Sampatti", "guide": "Suhm-put-tee" },
+        { "word": "Dharan", "guide": "Dhuh-ruhn" },
+        { "word": "Keenho", "guide": "Kee-no" },
+        { "word": "Damke", "guide": "Duhm-kay" },
+        { "word": "Shringar", "guide": "Shri-ngaar" },
+        { "word": "Karunamayi", "guide": "Kuh-roo-naa-muh-yee" },
+        { "word": "Tribhuvan", "guide": "Tri-bhoo-vuhn" }
+      ],
+      "meaning": "A devotional song to Santoshi Mata, asking for contentment, well-being, and blessings for her devotees."
+    },
+    {
+      "id": "om-jai-lakshmi-mata",
+      "title": "Om Jai Lakshmi Mata",
+      "deity": "Goddess Lakshmi",
+      "category": "Aarti",
+      "lyrics": [
+        "Om jai Lakshmi Mata, maiya jai Lakshmi Mata\nTumko nishdin sevat, Hari Vishnu vidhata",
+        "Uma Rama Brahmani, tum hi Jag Mata\nSurya chandrama dhyavat, Narad rishi gata",
+        "Durga roop niranjani, sukh sampatti data\nJo koi tumko dhyavat, riddhi siddhi dhan pata",
+        "Om jai Lakshmi Mata, maiya jai Lakshmi Mata"
+      ],
+      "pronunciations": [
+        { "word": "Lakshmi", "guide": "Luk-shmee" },
+        { "word": "Nishdin", "guide": "Nish-din" },
+        { "word": "Sevat", "guide": "Say-vuht" },
+        { "word": "Vidhata", "guide": "Vi-dhaa-taa" },
+        { "word": "Brahmani", "guide": "Bruh-maa-nee" },
+        { "word": "Dhyavat", "guide": "Dhyaa-vuht" },
+        { "word": "Niranjani", "guide": "Ni-ruhn-juh-nee" },
+        { "word": "Riddhi", "guide": "Rid-dhee" },
+        { "word": "Siddhi", "guide": "Sid-dhee" }
+      ],
+      "meaning": "A prayer to Lakshmi, the goddess of abundance, wisdom, and well-being, asking for blessings and contentment."
+    },
+    {
+      "id": "asato-ma-sadgamaya",
+      "title": "Asato Ma Sadgamaya",
+      "deity": "The Divine",
+      "category": "Mantra & Shloka",
+      "lyrics": [
+        "Asato ma sadgamaya\nTamaso ma jyotirgamaya\nMrityor ma amritam gamaya\nOm shanti shanti shanti"
+      ],
+      "pronunciations": [
+        { "word": "Asato", "guide": "Uh-suh-to" },
+        { "word": "Sadgamaya", "guide": "Sud-guh-muh-yuh" },
+        { "word": "Tamaso", "guide": "Tuh-muh-so" },
+        { "word": "Jyotirgamaya", "guide": "Jyo-tir-guh-muh-yuh" },
+        { "word": "Mrityor", "guide": "Mri-tyor" },
+        { "word": "Amritam", "guide": "Uh-mri-tuhm" }
+      ],
+      "meaning": "A peace prayer asking to move from untruth to truth, darkness to light, and fear of death toward lasting peace."
+    },
+    {
+      "id": "om-tryambakam-yajamahe",
+      "title": "Om Tryambakam Yajamahe",
+      "deity": "Lord Shiva",
+      "category": "Mantra & Shloka",
+      "lyrics": [
+        "Om tryambakam yajamahe sugandhim pushtivardhanam\nUrvarukam iva bandhanan mrityor mukshiya maamritat"
+      ],
+      "pronunciations": [
+        { "word": "Tryambakam", "guide": "Try-uhm-buh-kuhm" },
+        { "word": "Yajamahe", "guide": "Yuh-jaa-muh-hay" },
+        { "word": "Sugandhim", "guide": "Soo-guhn-dhim" },
+        { "word": "Pushtivardhanam", "guide": "Poosh-ti-vur-dhuh-nuhm" },
+        { "word": "Urvarukam", "guide": "Oor-vuh-roo-kuhm" },
+        { "word": "Bandhanan", "guide": "Buhn-dhuh-naan" },
+        { "word": "Mrityor", "guide": "Mri-tyor" },
+        { "word": "Mukshiya", "guide": "Mook-shi-yaa" },
+        { "word": "Maamritat", "guide": "Maa-mri-taat" }
+      ],
+      "meaning": "An ancient prayer to Shiva for strength, well-being, and freedom from fear, using the image of a ripe fruit released from its vine."
+    },
+    {
+      "id": "sarve-bhavantu-sukhinah",
+      "title": "Sarve Bhavantu Sukhinah",
+      "deity": "The Divine",
+      "category": "Mantra & Shloka",
+      "lyrics": [
+        "Sarve bhavantu sukhinah, sarve santu niramayah\nSarve bhadrani pashyantu, ma kashchid duhkha bhag bhavet\nOm shanti shanti shanti"
+      ],
+      "pronunciations": [
+        { "word": "Sarve", "guide": "Sur-vay" },
+        { "word": "Bhavantu", "guide": "Bhaa-vuhn-too" },
+        { "word": "Sukhinah", "guide": "Soo-khi-nuh" },
+        { "word": "Santu", "guide": "Suhn-too" },
+        { "word": "Niramayah", "guide": "Ni-raa-muh-yuh" },
+        { "word": "Bhadrani", "guide": "Bhu-draa-nee" },
+        { "word": "Pashyantu", "guide": "Puh-shyuhn-too" },
+        { "word": "Kashchid", "guide": "Kush-chid" },
+        { "word": "Duhkha", "guide": "Dookh-uh" },
+        { "word": "Bhag", "guide": "Bhug" }
+      ],
+      "meaning": "A wish for every person to be happy, healthy, safe, and free from suffering."
+    },
+    {
+      "id": "shuklam-baradharam-vishnum",
+      "title": "Shuklam Baradharam Vishnum",
+      "deity": "Lord Ganesha",
+      "category": "Mantra & Shloka",
+      "lyrics": [
+        "Shuklam baradharam Vishnum, shashivarnam chaturbhujam\nPrasanna vadanam dhyayet, sarva vighnopa shantaye"
+      ],
+      "pronunciations": [
+        { "word": "Shuklam", "guide": "Shook-luhm" },
+        { "word": "Baradharam", "guide": "Buh-raa-dhuh-ruhm" },
+        { "word": "Shashivarnam", "guide": "Shuh-shi-vur-nuhm" },
+        { "word": "Chaturbhujam", "guide": "Chuh-toor-bhoo-juhm" },
+        { "word": "Prasanna", "guide": "Pruh-suhn-nuh" },
+        { "word": "Vadanam", "guide": "Vuh-duh-nuhm" },
+        { "word": "Dhyayet", "guide": "Dhyaa-yayt" },
+        { "word": "Vighnopa", "guide": "Vig-no-paa" },
+        { "word": "Shantaye", "guide": "Shuhn-taa-yay" }
+      ],
+      "meaning": "A traditional opening prayer asking Ganesha to calm the mind and remove obstacles before a new task."
+    },
+    {
+      "id": "karagre-vasate-lakshmi",
+      "title": "Karagre Vasate Lakshmi",
+      "deity": "Goddess Lakshmi",
+      "category": "Mantra & Shloka",
+      "lyrics": [
+        "Karagre vasate Lakshmi, karamadhye Saraswati\nKaramule tu Govinda, prabhate kara darshanam"
+      ],
+      "pronunciations": [
+        { "word": "Karagre", "guide": "Kuh-raa-gray" },
+        { "word": "Vasate", "guide": "Vuh-suh-tay" },
+        { "word": "Karamadhye", "guide": "Kuh-ruh-maadh-yay" },
+        { "word": "Saraswati", "guide": "Suh-ruh-svuh-tee" },
+        { "word": "Karamule", "guide": "Kuh-ruh-moo-lay" },
+        { "word": "Govinda", "guide": "Go-vin-duh" },
+        { "word": "Prabhate", "guide": "Pruh-bhaa-tay" },
+        { "word": "Darshanam", "guide": "Dur-shuh-nuhm" }
+      ],
+      "meaning": "A morning verse honoring Lakshmi, Saraswati, and Govinda, and reminding us to begin the day with gratitude and care."
+    },
+    {
+      "id": "saraswati-vandana",
+      "title": "Saraswati Vandana",
+      "deity": "Goddess Saraswati",
+      "category": "Mantra & Shloka",
+      "lyrics": [
+        "Ya kundendu tusharahara dhavala ya shubhra vastravrita\nYa veena varadanda manditakara ya shweta padmasana",
+        "Ya brahmachyuta shankara prabhritibhir devaih sada vandita\nSa mam patu Saraswati bhagavati nihshesha jadyapaha",
+        "Shuklam brahmavichara sara paramam adyam jagadvyapinim\nVeena pustaka dharinim abhayadam jadyandhakarapaham",
+        "Haste sphatika malikam vidadhatim padmasane sansthitam\nVande tam parameshwarim bhagavatim buddhipradam sharadam"
+      ],
+      "pronunciations": [
+        { "word": "Kundendu", "guide": "Koon-dayn-doo" },
+        { "word": "Tusharahara", "guide": "Too-shuh-raa-haa-raa" },
+        { "word": "Dhavala", "guide": "Dhuh-vuh-laa" },
+        { "word": "Vastravrita", "guide": "Vuhs-truh-vri-taa" },
+        { "word": "Veena", "guide": "Vee-naa" },
+        { "word": "Padmasana", "guide": "Puhd-maa-suh-naa" },
+        { "word": "Bhagavati", "guide": "Bhuh-guh-vuh-tee" },
+        { "word": "Nihshesha", "guide": "Nih-shay-shaa" },
+        { "word": "Jadyapaha", "guide": "Juhd-yaa-puh-haa" },
+        { "word": "Jagadvyapinim", "guide": "Juh-guhd-vyaa-pi-nim" },
+        { "word": "Buddhipradam", "guide": "Bood-dhi-pruh-duhm" },
+        { "word": "Sharadam", "guide": "Shaa-ruh-duhm" }
+      ],
+      "meaning": "A prayer to Goddess Saraswati for clear thought, wisdom, learning, and the removal of dullness."
+    },
+    {
+      "id": "shri-ramachandra-kripalu",
+      "title": "Shri Ramachandra Kripalu Bhajamana",
+      "deity": "Lord Rama",
+      "category": "Aarti",
+      "lyrics": [
+        "Shri Ramachandra kripalu bhajamana, harana bhavabhaya darunam\nNavakanja lochana kanja mukha, kara kanja pada kanjarunam",
+        "Kandarpa aganita amita chhavi, nava neela neerada sundaram\nPatapeeta manahu tadita ruchi shuchi, naumi Janaka sutavaram",
+        "Bhaju deenabandhu dinesha danava, daitya vansha nikandanam\nRaghunanda ananda kanda koshala, chanda Dasharatha nandanam",
+        "Sira mukuta kundala tilaka charu, udaru anga vibhushanam\nAjanubhuja shara chapa dhara, sangrama jita kharadushanam",
+        "Iti vadati Tulsidas Shankara, shesha muni mana ranjanam\nMama hridaya kanja nivasa kuru, kamadi khala dala ganjanam",
+        "Manu jahi racheu milihi so baru, sahaja sundara sanvaro\nKaruna nidhana sujana seelu, sanehu janat ravaro",
+        "Ehi bhanti Gauri aseesa suni Siya, sahita hiya harashit ali\nTulsi bhavanihi pooji puni-puni, mudita mana mandira chali",
+        "Soi jani Gauri anukula Siya, hiya harashu na jai kahi\nManjula mangala moola bama, anga pharakana lage"
+      ],
+      "pronunciations": [
+        { "word": "Ramachandra", "guide": "Raa-muh-chuhn-druh" },
+        { "word": "Kripalu", "guide": "Kri-paa-loo" },
+        { "word": "Bhajamana", "guide": "Bhuh-juh-muh-naa" },
+        { "word": "Bhavabhaya", "guide": "Bhuh-vuh-bhuh-yuh" },
+        { "word": "Navakanja", "guide": "Nuh-vuh-kuhn-juh" },
+        { "word": "Lochana", "guide": "Lo-chuh-naa" },
+        { "word": "Kandarpa", "guide": "Kuhn-duhr-puh" },
+        { "word": "Neerada", "guide": "Nee-ruh-daa" },
+        { "word": "Patapeeta", "guide": "Puh-taa-pee-taa" },
+        { "word": "Deenabandhu", "guide": "Dee-nuh-buhn-dhoo" },
+        { "word": "Nikandanam", "guide": "Ni-kuhn-duh-nuhm" },
+        { "word": "Dasharatha", "guide": "Duh-shuh-ruh-thaa" },
+        { "word": "Vibhushanam", "guide": "Vi-bhoo-shuh-nuhm" },
+        { "word": "Hriday", "guide": "Hri-day" }
+      ],
+      "meaning": "Tulsidas's beloved hymn praising the grace, beauty, and compassion of Lord Rama."
+    },
+    {
+      "id": "mangal-bhavan-amangal-hari",
+      "title": "Shri Ram Stuti (Mangal Bhavan)",
+      "deity": "Lord Rama",
+      "category": "Mantra & Shloka",
+      "lyrics": [
+        "Mangal bhavan amangal hari,\nDrabahu su Dasharath ajir bihari.\nRam Siya Ram Siya Ram jai jai ram,\nRam Siya Ram Siya Ram jai jai ram.",
+        "Hoihai soi jo Ram rachi rakha,\nKo kari tark badhavai shakha.\nRam Siya Ram Siya Ram jai jai ram,\nRam Siya Ram Siya Ram jai jai ram.",
+        "Hari anant Hari katha ananta,\nKahahin sunahin bahuvidhi sab santa.\nRam Siya Ram Siya Ram jai jai ram,\nRam Siya Ram Siya Ram jai jai ram."
+      ],
+      "pronunciations": [
+        { "word": "Mangal", "guide": "Muhn-guhl" },
+        { "word": "Amangal", "guide": "Uh-muhn-guhl" },
+        { "word": "Drabahu", "guide": "Druh-buh-hoo" },
+        { "word": "Ajir", "guide": "Uh-jeer" },
+        { "word": "Hoihai", "guide": "Hoy-hai" },
+        { "word": "Badhavai", "guide": "Buh-dhaa-vai" },
+        { "word": "Shakha", "guide": "Shaa-khaa" },
+        { "word": "Anant", "guide": "Uh-nuhnt" },
+        { "word": "Bahuvidhi", "guide": "Buh-hoo-vi-dhi" }
+      ],
+      "meaning": "A short Ramchaupai reminding us that Rama brings auspiciousness and that trust in the divine calms overthinking."
+    },
+    {
+      "id": "mahalakshmi-ashtakam",
+      "title": "Mahalakshmi Ashtakam (Opening Verses)",
+      "deity": "Goddess Lakshmi",
+      "category": "Mantra & Shloka",
+      "lyrics": [
+        "Namastestu Mahamaye Shree Pithe sura poojite,\nShankha chakra gada haste Mahalakshmi namostute.",
+        "Namaste Garudarudhe Kolasura bhayankari,\nSarva papa hare Devi Mahalakshmi namostute.",
+        "Sarvajne sarvavarade sarva dushta bhayankari,\nSarva duhkha hare Devi Mahalakshmi namostute.",
+        "Siddhi buddhi prade Devi bhukti mukti pradayini,\nMantra murte sada Devi Mahalakshmi namostute."
+      ],
+      "pronunciations": [
+        { "word": "Namastestu", "guide": "Nuh-muhs-tays-too" },
+        { "word": "Mahamaye", "guide": "Muh-haa-maa-yay" },
+        { "word": "Poojite", "guide": "Poo-ji-tay" },
+        { "word": "Shankha", "guide": "Shuhn-khaa" },
+        { "word": "Garudarudhe", "guide": "Guh-roo-daa-roo-dhay" },
+        { "word": "Bhayankari", "guide": "Bhuh-yuhn-kuh-ree" },
+        { "word": "Sarvajne", "guide": "Sur-vuhg-nay" },
+        { "word": "Sarvavarade", "guide": "Sur-vuh-vuh-ruh-day" },
+        { "word": "Pradayini", "guide": "Pruh-daa-yi-nee" },
+        { "word": "Namostute", "guide": "Nuh-mos-too-tay" }
+      ],
+      "meaning": "Opening verses honoring Goddess Mahalakshmi for wisdom, inner peace, protection, and true prosperity."
+    },
+    {
+      "id": "shiv-tandav-stotram",
+      "title": "Shiv Tandav Stotram (Selected Verses)",
+      "deity": "Lord Shiva",
+      "category": "Mantra & Shloka",
+      "lyrics": [
+        "Jatatavi galajjala pravaha pavitasthale,\nGaleavalambya lambitam bhujanga tunga malikam.",
+        "Damad damad damad dama ninada vadamarvayam,\nChakara chandatandavam tanotu nah Shivah Shivam.",
+        "Jata kataha sambhrama bhramannilimpanirjhari,\nVilolavichi vallari virajamana murdhani.",
+        "Dhagadhagadhagajjwalal lalata patta pavake,\nKishora chandrashekhare ratih pratikshanam mama.",
+        "Dharadharendra nandini vilasa bandhu bandhura,\nSphurad diganta santati pramodamana manase.",
+        "Kripa kataksha dhorani niruddha durdharapadi,\nKvachid digambare mano vinodametu vastuni."
+      ],
+      "pronunciations": [
+        { "word": "Jatatavi", "guide": "Juh-taa-tuh-vee" },
+        { "word": "Pavitasthale", "guide": "Puh-vi-taa-stuh-lay" },
+        { "word": "Bhujanga", "guide": "Bhoo-juhn-guh" },
+        { "word": "Ninada", "guide": "Ni-naa-daa" },
+        { "word": "Tandavam", "guide": "Taan-duh-vuhm" },
+        { "word": "Murdhani", "guide": "Moor-dhuh-nee" },
+        { "word": "Chandrashekhare", "guide": "Chuhn-druh-shay-khuh-ray" },
+        { "word": "Kataksha", "guide": "Kuh-tuhk-shaa" },
+        { "word": "Digambare", "guide": "Di-guhm-buh-ray" }
+      ],
+      "meaning": "Rhythmic verses celebrating the cosmic energy, power, and grace of Lord Shiva."
+    },
+    {
+      "id": "lingashtakam",
+      "title": "Lingashtakam (Selected Verses)",
+      "deity": "Lord Shiva",
+      "category": "Mantra & Shloka",
+      "lyrics": [
+        "Brahma Murari surarchita lingam,\nNirmala bhashita shobhita lingam.\nJanmaja dukkha vinashaka lingam,\nTat pranamami Sada Shiva lingam.",
+        "Devamuni pravarchita lingam,\nKamadaham karunakara lingam.\nRavana darpa vinashana lingam,\nTat pranamami Sada Shiva lingam.",
+        "Sarva sugandhi sulepita lingam,\nBuddhi vivardhana karana lingam.\nSiddha surasura vandita lingam,\nTat pranamami Sada Shiva lingam."
+      ],
+      "pronunciations": [
+        { "word": "Surarchita", "guide": "Soo-ruhr-chi-taa" },
+        { "word": "Lingam", "guide": "Lin-guhm" },
+        { "word": "Bhashita", "guide": "Bhaa-shi-taa" },
+        { "word": "Vinashaka", "guide": "Vi-naa-shuh-kaa" },
+        { "word": "Pranamami", "guide": "Pruh-nuh-maa-mee" },
+        { "word": "Karunakara", "guide": "Kuh-roo-naa-kuh-raa" },
+        { "word": "Sulepita", "guide": "Soo-lay-pi-taa" },
+        { "word": "Vivardhana", "guide": "Vi-vuhr-dhuh-naa" },
+        { "word": "Surasura", "guide": "Soo-ruh-soo-raa" }
+      ],
+      "meaning": "A reverent hymn bowing to the Shiva Linga as a symbol of compassion, clarity, and renewal."
+    },
+    {
+      "id": "achyutam-keshavam",
+      "title": "Achyutam Keshavam",
+      "deity": "Lord Krishna",
+      "category": "Aarti",
+      "lyrics": [
+        "Achyutam Keshavam Krishna Damodaram,\nRama Narayanam Janaki Vallabham.",
+        "Kaun kehta hai Bhagvan aate nahi,\nTum Meera ke jaise bulate nahi.",
+        "Kaun kehta hai Bhagvan khate nahi,\nBer Shabri ke jaise khilate nahi.",
+        "Kaun kehta hai Bhagvan sote nahi,\nMaa Yashoda ke jaise sulate nahi.",
+        "Kaun kehta hai Bhagvan nachte nahi,\nGopiyon ki tarah tum nachate nahi."
+      ],
+      "pronunciations": [
+        { "word": "Achyutam", "guide": "Uh-chyoo-tuhm" },
+        { "word": "Keshavam", "guide": "Kay-shuh-vuhm" },
+        { "word": "Damodaram", "guide": "Daa-mo-duh-ruhm" },
+        { "word": "Narayanam", "guide": "Naa-raa-yuh-nuhm" },
+        { "word": "Vallabham", "guide": "Vuhl-luh-bhuhm" },
+        { "word": "Bhagvan", "guide": "Bhuhg-vaan" },
+        { "word": "Meera", "guide": "Mee-raa" },
+        { "word": "Shabri", "guide": "Shuh-bree" },
+        { "word": "Yashoda", "guide": "Yuh-sho-daa" }
+      ],
+      "meaning": "A warm, kid-friendly Krishna chant reminding us that sincere love and devotion matter most."
+    },
+    {
+      "id": "govinda-bolo",
+      "title": "Govinda Bolo Hari Gopal Bolo",
+      "deity": "Lord Krishna",
+      "category": "Aarti",
+      "lyrics": [
+        "Govinda bolo Hari Gopal bolo,\nGovinda bolo Hari Gopal bolo.",
+        "Radha Raman Hari Govinda bolo,\nRadha Raman Hari Govinda bolo.",
+        "Banke Bihari Hari Govinda bolo,\nBanke Bihari Hari Govinda bolo."
+      ],
+      "pronunciations": [
+        { "word": "Govinda", "guide": "Go-vin-daa" },
+        { "word": "Gopal", "guide": "Go-paal" },
+        { "word": "Raman", "guide": "Ruh-muhn" },
+        { "word": "Banke", "guide": "Baan-kay" },
+        { "word": "Bihari", "guide": "Bi-haa-ree" }
+      ],
+      "meaning": "A simple, joyful group chant celebrating Krishna's names."
+    },
+    {
+      "id": "hanuman-ashtak",
+      "title": "Hanuman Ashtak (Opening)",
+      "deity": "Lord Hanuman",
+      "category": "Chalisa",
+      "lyrics": [
+        "Bal samay Ravi bhakshi liyo tab,\nTeenahu lok bhayo andhiyaro.",
+        "Tahi so tras bhayo jag ko,\nYah sankat kahu so jat na taro.",
+        "Devan aani kari binati tab,\nChhadi diyo Ravi kasht nivaro.",
+        "Ko nahi janat hai jag mein Kapi,\nSankatmochan nam tiharo."
+      ],
+      "pronunciations": [
+        { "word": "Bhakshi", "guide": "Bhuhk-shee" },
+        { "word": "Teenahu", "guide": "Tee-nuh-hoo" },
+        { "word": "Andhiyaro", "guide": "Uhn-dhi-yaa-ro" },
+        { "word": "Tras", "guide": "Traas" },
+        { "word": "Binati", "guide": "Bi-nuh-tee" },
+        { "word": "Chhadi", "guide": "Chhuh-dee" },
+        { "word": "Nivaro", "guide": "Ni-vaa-ro" },
+        { "word": "Sankatmochan", "guide": "Suhn-kuht-mo-chuhn" }
+      ],
+      "meaning": "Opening verses recalling Hanuman's fearless childhood and his reputation as a helper in trouble."
+    },
+    {
+      "id": "shani-dev-ki-aarti",
+      "title": "Shani Dev Ki Aarti",
+      "deity": "Lord Shani",
+      "category": "Aarti",
+      "lyrics": [
+        "Jai jai Shri Shanidev bhaktan hitkari,\nSuraj ke putra prabhu chhaya mahtari.",
+        "Shyam ang vakra drishti chaturbhuja dhari,\nNeelambar dhar nath Gaj ki aswari.",
+        "Kireet mukut sheesh sahajit dipat hai lilara,\nMuktani ki mala gale shobhat hai Bihari.",
+        "Modak mishthan paan chadhat hain supari,\nLoha til tel udad mahishi ati pyari.",
+        "Dev danuj rishi muni sumirat nar nari,\nVishwanath dharat dhyan sharan hain tumhari."
+      ],
+      "pronunciations": [
+        { "word": "Shanidev", "guide": "Shuh-nee-dayv" },
+        { "word": "Hitkari", "guide": "Hit-kaa-ree" },
+        { "word": "Suraj", "guide": "Soo-ruhj" },
+        { "word": "Mahtari", "guide": "Muh-htaa-ree" },
+        { "word": "Vakra", "guide": "Vuhk-ruh" },
+        { "word": "Drishti", "guide": "Drish-tee" },
+        { "word": "Neelambar", "guide": "Nee-luhm-bur" },
+        { "word": "Kireet", "guide": "Ki-reet" },
+        { "word": "Lilara", "guide": "Li-laa-raa" },
+        { "word": "Mishthan", "guide": "Mish-thaan" },
+        { "word": "Supari", "guide": "Soo-paa-ree" },
+        { "word": "Vishwanath", "guide": "Vish-wuh-naath" }
+      ],
+      "meaning": "A prayer to Shani Dev for discipline, fairness, patience, and steady protection."
+    },
+    {
+      "id": "vishnu-sahasranamam-dhyanam",
+      "title": "Vishnu Sahasranamam Dhyanam",
+      "deity": "Lord Vishnu",
+      "category": "Mantra & Shloka",
+      "lyrics": [
+        "Shantakaram bhujagashayanam padmanabham suresham,\nVishwadharam gaganasadrisham meghavarnam shubhangam.",
+        "Lakshmikantham kamalanayanam yogibhirdhyanagamyam,\nVande Vishnum bhavabhayaharam sarvalokaikanatham."
+      ],
+      "pronunciations": [
+        { "word": "Shantakaram", "guide": "Shaan-taa-kaa-ruhm" },
+        { "word": "Bhujagashayanam", "guide": "Bhoo-juh-guh-shuh-yuh-nuhm" },
+        { "word": "Padmanabham", "guide": "Puhd-muh-naa-bhuhm" },
+        { "word": "Suresham", "guide": "Soo-ray-shuhm" },
+        { "word": "Vishwadharam", "guide": "Vish-wuh-dhaa-ruhm" },
+        { "word": "Meghavarnam", "guide": "May-ghuh-vuhr-nuhm" },
+        { "word": "Lakshmikantham", "guide": "Luhksh-mee-kaan-tuhm" },
+        { "word": "Dhyanagamyam", "guide": "Dhyaa-nuh-guhm-yuhm" },
+        { "word": "Sarvalokaikanatham", "guide": "Sur-vuh-lo-kai-kuh-naa-thuhm" }
+      ],
+      "meaning": "A calm meditation verse picturing Lord Vishnu in peaceful harmony as the supporter of all worlds."
+    },
+    {
+      "id": "annapurna-stotram",
+      "title": "Annapurna Stotram (Opening)",
+      "deity": "Goddess Annapurna",
+      "category": "Mantra & Shloka",
+      "lyrics": [
+        "Nityanandakari varabhayakari saundarya ratnakari,\nNirdhutakhila ghora pavana kari pratyaksha Maheshwari.",
+        "Praleyachala vamsha pavana kari Kashipuradhishwari,\nBhiksham dehi kripavalambanakari Matannapurneshwari."
+      ],
+      "pronunciations": [
+        { "word": "Nityanandakari", "guide": "Nit-yuh-naan-duh-kuh-ree" },
+        { "word": "Saundarya", "guide": "Saun-duhr-yuh" },
+        { "word": "Ratnakari", "guide": "Ruht-naa-kuh-ree" },
+        { "word": "Pratyaksha", "guide": "Pruh-tyuhk-shaa" },
+        { "word": "Praleyachala", "guide": "Pruh-lay-uh-chuh-laa" },
+        { "word": "Bhiksham", "guide": "Bhik-shuhm" },
+        { "word": "Matannapurneshwari", "guide": "Maa-tuhn-nuh-poor-naysh-wuh-ree" }
+      ],
+      "meaning": "A prayer of gratitude to Goddess Annapurna for nourishment, kindness, and abundance."
+    },
+    {
+      "id": "brahmarpanam-bhojan-mantra",
+      "title": "Bhojan Mantra (Brahmarpanam)",
+      "deity": "The Divine",
+      "category": "Mantra & Shloka",
+      "lyrics": [
+        "Om brahmarpanam brahma havir,\nBrahmagnau brahmana hutam.\nBrahmaiva tena gantavyam,\nBrahma karma samadhina.",
+        "Om sahana vavatu,\nSahanau bhunaktu,\nSaha veeryam karavavahai.\nTejasvi navadhitamastu ma vidvishavahai.\nOm shanti shanti shantihi."
+      ],
+      "pronunciations": [
+        { "word": "Brahmarpanam", "guide": "Bruh-muhr-puh-nuhm" },
+        { "word": "Havir", "guide": "Huh-vir" },
+        { "word": "Brahmagnau", "guide": "Bruh-muhg-nau" },
+        { "word": "Hutam", "guide": "Hoo-tuhm" },
+        { "word": "Gantavyam", "guide": "Guhn-tuhv-yuhm" },
+        { "word": "Samadhina", "guide": "Suh-maa-dhi-naa" },
+        { "word": "Vavatu", "guide": "Vaa-vuh-too" },
+        { "word": "Bhunaktu", "guide": "Bhoo-nuhk-too" },
+        { "word": "Karavavahai", "guide": "Kuh-raa-vuh-vuh-hai" },
+        { "word": "Tejasvi", "guide": "Tay-juhs-vee" },
+        { "word": "Vidvishavahai", "guide": "Vid-vi-shuh-vuh-hai" }
+      ],
+      "meaning": "A mindful mealtime prayer recognizing food as a sacred offering and asking for harmony in learning together."
+    },
+    {
+      "id": "akhandamandalakaram",
+      "title": "Guru Stotram (Akhandamandalakaram)",
+      "deity": "The Guru",
+      "category": "Mantra & Shloka",
+      "lyrics": [
+        "Akhanda mandalakaram vyaptam yena characharam,\nTatpadam darshitam yena tasmai Shri Gurave namah.",
+        "Ajnana timirandhasya jnananjana shalakaya,\nChakshurunmilitam yena tasmai Shri Gurave namah.",
+        "Gurur Brahma Gurur Vishnu Gurur Devo Maheshwarah,\nGurur sakshat Parabrahma tasmai Shri Gurave namah."
+      ],
+      "pronunciations": [
+        { "word": "Akhanda", "guide": "Uh-khuhn-daa" },
+        { "word": "Mandalakaram", "guide": "Muhn-duh-laa-kaa-ruhm" },
+        { "word": "Characharam", "guide": "Chuh-ruh-chuh-ruhm" },
+        { "word": "Darshitam", "guide": "Duhr-shi-tuhm" },
+        { "word": "Ajnana", "guide": "Uhg-yaa-naa" },
+        { "word": "Timirandhasya", "guide": "Ti-mi-ruhn-dhuhs-yuh" },
+        { "word": "Shalakaya", "guide": "Shuh-laa-kaa-yaa" },
+        { "word": "Chakshurunmilitam", "guide": "Chuhk-shoo-roon-mi-li-tuhm" }
+      ],
+      "meaning": "A tribute to the teacher who clears ignorance with knowledge and reveals deeper truth."
+    },
+    {
+      "id": "shanti-path",
+      "title": "Shanti Path (Om Dyauh Shantih)",
+      "deity": "The Divine",
+      "category": "Mantra & Shloka",
+      "lyrics": [
+        "Om dyauh shantir antariksham shantih,\nPrithivi shantir apah shantir oshadhayah shantih.",
+        "Vanaspatayah shantir vishvedevah shantir Brahma shantih,\nSarvam shantih shantireva shantih, sa ma shantiredhi.\nOm shanti shanti shantihi."
+      ],
+      "pronunciations": [
+        { "word": "Dyauh", "guide": "Dyauh" },
+        { "word": "Antariksham", "guide": "Uhn-tuh-rik-shuhm" },
+        { "word": "Prithivi", "guide": "Pri-thi-vee" },
+        { "word": "Oshadhayah", "guide": "O-shuh-dhi-yuh" },
+        { "word": "Vanaspatayah", "guide": "Vuh-nuhs-puh-ti-yuh" },
+        { "word": "Vishvedevah", "guide": "Vish-vay-day-vuh" },
+        { "word": "Shantireva", "guide": "Shaan-ti-ray-vaa" },
+        { "word": "Shantiredhi", "guide": "Shaan-ti-ray-dhi" }
+      ],
+      "meaning": "A closing peace invocation asking for balance and harmony across the sky, earth, waters, plants, and all life."
+    }
   ],
   "playlists": [
     {
       "id": "starter-morning-puja",
       "title": "Morning Puja",
       "description": "A gentle start with blessings and morning shlokas.",
-      "prayerIds": ["karagre-vasate-lakshmi", "gayatri-mantra", "vakratunda-mahakaya", "guru-brahma", "twameva-mata"]
+      "prayerIds": [
+        "karagre-vasate-lakshmi",
+        "gayatri-mantra",
+        "vakratunda-mahakaya",
+        "guru-brahma",
+        "twameva-mata"
+      ]
     },
     {
       "id": "starter-evening-aarti",
       "title": "Evening Aarti",
       "description": "Beloved aartis for a peaceful evening.",
-      "prayerIds": ["om-jai-jagdish-hare", "om-jai-shiv-omkara", "om-jai-lakshmi-mata", "jai-ganesh-deva"]
+      "prayerIds": [
+        "om-jai-jagdish-hare",
+        "om-jai-shiv-omkara",
+        "om-jai-lakshmi-mata",
+        "jai-ganesh-deva"
+      ]
     },
     {
       "id": "starter-ganesh-shiva",
       "title": "Ganesh & Shiva",
       "description": "Prayers celebrating Ganesha and Shiva.",
-      "prayerIds": ["jai-ganesh-deva", "vakratunda-mahakaya", "sukh-karta-dukh-harta", "om-jai-shiv-omkara", "om-tryambakam-yajamahe"]
+      "prayerIds": [
+        "jai-ganesh-deva",
+        "vakratunda-mahakaya",
+        "sukh-karta-dukh-harta",
+        "om-jai-shiv-omkara",
+        "om-tryambakam-yajamahe",
+        "lingashtakam",
+        "shiv-tandav-stotram"
+      ]
     },
     {
       "id": "starter-daily-shlokas",
       "title": "Daily Shlokas",
       "description": "Short verses for reflection, peace, and courage.",
-      "prayerIds": ["asato-ma-sadgamaya", "sarve-bhavantu-sukhinah", "shuklam-baradharam-vishnum", "hanuman-chalisa"]
+      "prayerIds": [
+        "asato-ma-sadgamaya",
+        "sarve-bhavantu-sukhinah",
+        "shuklam-baradharam-vishnum",
+        "hanuman-chalisa"
+      ]
+    },
+    {
+      "id": "starter-kids-beginners",
+      "title": "Kids & Beginners",
+      "description": "Short, welcoming chants and prayers for younger readers.",
+      "prayerIds": [
+        "achyutam-keshavam",
+        "govinda-bolo",
+        "brahmarpanam-bhojan-mantra",
+        "saraswati-vandana"
+      ]
+    },
+    {
+      "id": "starter-study-meals",
+      "title": "Study & Meals",
+      "description": "Gurukul prayers for learning, focus, and gratitude.",
+      "prayerIds": [
+        "saraswati-vandana",
+        "akhandamandalakaram",
+        "brahmarpanam-bhojan-mantra",
+        "annapurna-stotram"
+      ]
+    },
+    {
+      "id": "starter-evening-weekly",
+      "title": "Evening & Weekly",
+      "description": "Additional bhajans, stotras, and closing peace chants.",
+      "prayerIds": [
+        "shri-ramachandra-kripalu",
+        "shani-dev-ki-aarti",
+        "lingashtakam",
+        "shanti-path"
+      ]
     }
   ]
 }
