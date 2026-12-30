@@ -1,7 +1,7 @@
 "use strict";
 
-const CACHE_NAME = "aarti-book-shell-v1";
-const CORE_FILES = ["./", "./index.html", "./manifest.json", "./icon-192.svg", "./icon.svg"];
+const CACHE_NAME = "aarti-book-shell-v2";
+const CORE_FILES = ["./", "./index.html", "./prayers.json", "./manifest.json", "./icon-192.svg", "./icon.svg"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -23,6 +23,22 @@ self.addEventListener("fetch", (event) => {
   const request = event.request;
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
+
+  if (url.pathname.endsWith("/prayers.json")) {
+    event.respondWith(
+      fetch(request)
+        .then(async (response) => {
+          if (response.ok) await caches.open(CACHE_NAME).then((cache) => cache.put(request, response.clone()));
+          return response;
+        })
+        .catch(async (error) => {
+          const cached = await caches.match(request);
+          if (cached) return cached;
+          throw error;
+        })
+    );
+    return;
+  }
 
   if (request.mode === "navigate") {
     event.respondWith(

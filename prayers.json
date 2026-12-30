@@ -1,0 +1,256 @@
+[
+  {
+    "id": "jai-ganesh-deva",
+    "title": "Jai Ganesh Deva",
+    "deity": "Lord Ganesha",
+    "category": "Aarti",
+    "lyrics": [
+      "Jai Ganesh, jai Ganesh, jai Ganesh deva\nMata jaki Parvati, pita Mahadeva",
+      "Ek dant dayavant, char bhuja dhari\nMathe par tilak sohe, muse ki savari",
+      "Andhan ko aankh det, kodhin ko kaya\nBanjhan ko putra det, nirdhan ko maya",
+      "Pan chadhe, phool chadhe, aur chadhe meva\nLadduan ka bhog lage, sant kare seva",
+      "Jai Ganesh, jai Ganesh, jai Ganesh deva\nMata jaki Parvati, pita Mahadeva"
+    ],
+    "pronunciations": [
+      {
+        "word": "Dayavant",
+        "guide": "Duh-yuh-vunt"
+      },
+      {
+        "word": "Banjhan",
+        "guide": "Bun-jhun"
+      },
+      {
+        "word": "Mahadeva",
+        "guide": "Muh-haa-day-vuh"
+      }
+    ],
+    "meaning": "A joyful praise of Ganesha, asking the remover of obstacles to bless all people and accepting the loving offerings of devotees."
+  },
+  {
+    "id": "om-jai-jagdish-hare",
+    "title": "Om Jai Jagdish Hare",
+    "deity": "Lord Vishnu",
+    "category": "Aarti",
+    "lyrics": [
+      "Om jai Jagdish hare, swami jai Jagdish hare\nBhakt janon ke sankat, kshan mein door kare",
+      "Jo dhyave phal pave, dukh binse man ka\nSukh sampatti ghar aave, kasht mite tan ka",
+      "Mat pita tum mere, sharan gahoon kiski\nTum bin aur na dooja, aas karoon jiski",
+      "Tum poorn Paramatma, tum Antaryami\nParabrahma Parameshwar, tum sabke swami",
+      "Tum karuna ke sagar, tum palankarta\nMain moorakh khal kami, kripa karo bharta",
+      "Tum ho ek agochar, sabke pranpati\nKis vidhi miloon dayamay, tumko main kumati",
+      "Deen bandhu dukh harta, tum rakshak mere\nApne hast uthao, dwaar pada tere",
+      "Vishay vikar mitao, paap haro deva\nShraddha bhakti badhao, santan ki seva",
+      "Om jai Jagdish hare, swami jai Jagdish hare\nBhakt janon ke sankat, kshan mein door kare"
+    ],
+    "pronunciations": [
+      {
+        "word": "Jagdish",
+        "guide": "Jug-deesh"
+      },
+      {
+        "word": "Antaryami",
+        "guide": "Un-tur-yaa-mee"
+      },
+      {
+        "word": "Agochar",
+        "guide": "Uh-go-chur"
+      },
+      {
+        "word": "Dayamay",
+        "guide": "Duh-yuh-muy"
+      }
+    ],
+    "meaning": "A prayer to the all-pervading Lord for relief from suffering, compassion, inner strength, and steadfast devotion."
+  },
+  {
+    "id": "hanuman-chalisa",
+    "title": "Hanuman Chalisa",
+    "deity": "Lord Hanuman",
+    "category": "Chalisa",
+    "lyrics": [
+      "॥ Doha ॥\nShri Guru charan saroj raj, nij manu mukuru sudhari\nBarnau Raghubar bimal jasu, jo dayaku phal chari\n\nBuddhiheen tanu janike, sumirau Pavan-Kumar\nBal buddhi vidya dehu mohi, harahu kalesh vikaar",
+      "॥ Chaupai 1 ॥\nJai Hanuman gyan gun sagar\nJai Kapis tihun lok ujagar",
+      "॥ Chaupai 2 ॥\nRam doot atulit bal dhama\nAnjani-putra Pavan sut nama",
+      "॥ Chaupai 3 ॥\nMahabir Bikram Bajrangi\nKumati nivar sumati ke sangi",
+      "॥ Chaupai 4 ॥\nKanchan varan viraj subesa\nKanan kundal kunchit kesa",
+      "॥ Chaupai 5 ॥\nHath vajra aur dhwaja biraje\nKandhe moonj janeu saje",
+      "॥ Chaupai 6 ॥\nShankar suvan Kesari nandan\nTej pratap maha jag vandan",
+      "॥ Chaupai 7 ॥\nVidyavan guni ati chatur\nRam kaj karibe ko aatur",
+      "॥ Chaupai 8 ॥\nPrabhu charitra sunibe ko rasiya\nRam Lakhan Sita man basiya",
+      "॥ Chaupai 9 ॥\nSukshma roop dhari Siyahin dikhava\nVikat roop dhari Lank jarava",
+      "॥ Chaupai 10 ॥\nBhim roop dhari asur sanhare\nRamchandra ke kaj sanvare",
+      "॥ Chaupai 11 ॥\nLaye Sanjivan Lakhan jiyaye\nShri Raghubir harashi ur laye",
+      "॥ Chaupai 12 ॥\nRaghupati kinhi bahut badai\nTum mama priya Bharat-hi-sam bhai",
+      "॥ Chaupai 13 ॥\nSahas badan tumharo jas gaave\nAs kahi Shripati kanth lagaave",
+      "॥ Chaupai 14 ॥\nSankadik Brahmadi Muneesa\nNarad Sarad sahit Aheesa",
+      "॥ Chaupai 15 ॥\nJam Kuber Digpal jahan te\nKabi kobid kahi sake kahan te",
+      "॥ Chaupai 16 ॥\nTum upkar Sugreevahin keenha\nRam milaye rajpad deenha",
+      "॥ Chaupai 17 ॥\nTumharo mantra Vibhishan maana\nLankeshwar bhaye sab jag jaana",
+      "॥ Chaupai 18 ॥\nYug sahasra yojan par Bhanu\nLeelyo tahi madhur phal janu",
+      "॥ Chaupai 19 ॥\nPrabhu mudrika meli mukh mahee\nJaladhi langhi gaye achraj nahee",
+      "॥ Chaupai 20 ॥\nDurgam kaj jagat ke jete\nSugam anugrah tumhare tete",
+      "॥ Chaupai 21 ॥\nRam duware tum rakhvare\nHot na agya binu paisare",
+      "॥ Chaupai 22 ॥\nSab sukh lahai tumhari sarna\nTum rakshak kahu ko darna",
+      "॥ Chaupai 23 ॥\nAapan tej samharo aapai\nTeenon lok hank te kanpai",
+      "॥ Chaupai 24 ॥\nBhoot pisaach nikat nahin aavai\nMahabir jab naam sunavai",
+      "॥ Chaupai 25 ॥\nNase rog hare sab peera\nJapat nirantar Hanumat beera",
+      "॥ Chaupai 26 ॥\nSankat te Hanuman chhudavai\nMan kram vachan dhyan jo lavai",
+      "॥ Chaupai 27 ॥\nSab par Ram tapasvee raja\nTin ke kaj sakal tum saja",
+      "॥ Chaupai 28 ॥\nAur manorath jo koi lavai\nSoi amit jeevan phal pavai",
+      "॥ Chaupai 29 ॥\nCharon yug partap tumhara\nHai parsiddh jagat ujiyara",
+      "॥ Chaupai 30 ॥\nSadhu sant ke tum rakhvare\nAsur nikandan Ram dulare",
+      "॥ Chaupai 31 ॥\nAshta siddhi nav nidhi ke data\nAs var deen Janaki mata",
+      "॥ Chaupai 32 ॥\nRam rasayan tumhare pasa\nSada raho Raghupati ke dasa",
+      "॥ Chaupai 33 ॥\nTumhare bhajan Ram ko pavai\nJanam janam ke dukh bisravai",
+      "॥ Chaupai 34 ॥\nAnt kaal Raghubar pur jai\nJahan janma Hari-bhakt kahai",
+      "॥ Chaupai 35 ॥\nAur devta chit na dharai\nHanumat sei sarva sukh karai",
+      "॥ Chaupai 36 ॥\nSankat kate mite sab peera\nJo sumirai Hanumat balbeera",
+      "॥ Chaupai 37 ॥\nJai jai jai Hanuman Gosai\nKripa karahu Gurudev ki nai",
+      "॥ Chaupai 38 ॥\nJo sat bar path kar koi\nChhootahi bandi maha sukh hoi",
+      "॥ Chaupai 39 ॥\nJo yah padhe Hanuman Chalisa\nHoye siddhi sakhi Gaurisa",
+      "॥ Chaupai 40 ॥\nTulsidas sada Hari chera\nKeejai Nath hriday mah dera",
+      "॥ Doha ॥\nPavan tanay sankat haran, mangal murti roop\nRam Lakhan Sita sahit, hriday basahu sur bhoop"
+    ],
+    "pronunciations": [
+      {
+        "word": "Raghubar",
+        "guide": "Ruh-ghu-bur"
+      },
+      {
+        "word": "Buddhiheen",
+        "guide": "Bud-dhee-heen"
+      },
+      {
+        "word": "Kapis",
+        "guide": "Kuh-pees"
+      },
+      {
+        "word": "Sanjivan",
+        "guide": "Sun-jee-vun"
+      },
+      {
+        "word": "Anugrah",
+        "guide": "Uh-noo-gruh"
+      },
+      {
+        "word": "Siddhi",
+        "guide": "Sid-dhee"
+      },
+      {
+        "word": "Pavan tanay",
+        "guide": "Puh-vun tuh-nay"
+      }
+    ],
+    "meaning": "Tulsidas's forty-verse hymn celebrates Hanuman's strength, wisdom, courage, humility, and unwavering service to Rama, and seeks his protection and grace."
+  },
+  {
+    "id": "twameva-mata",
+    "title": "Twameva Mata",
+    "deity": "The Divine",
+    "category": "Mantra & Shloka",
+    "lyrics": [
+      "Twameva mata cha pita twameva\nTwameva bandhush cha sakha twameva",
+      "Twameva vidya dravinam twameva\nTwameva sarvam mama deva deva"
+    ],
+    "pronunciations": [
+      {
+        "word": "Twameva",
+        "guide": "Twa-may-vuh"
+      },
+      {
+        "word": "Dravinam",
+        "guide": "Druh-vi-num"
+      },
+      {
+        "word": "Bandhush",
+        "guide": "Bun-dhoosh"
+      }
+    ],
+    "meaning": "A loving surrender: the Divine is seen as one's mother, father, friend, teacher, wealth, and everything."
+  },
+  {
+    "id": "vakratunda-mahakaya",
+    "title": "Vakratunda Mahakaya",
+    "deity": "Lord Ganesha",
+    "category": "Mantra & Shloka",
+    "lyrics": [
+      "Vakratunda mahakaya, suryakoti samaprabha\nNirvighnam kuru me deva, sarva karyeshu sarvada"
+    ],
+    "pronunciations": [
+      {
+        "word": "Vakratunda",
+        "guide": "Vuk-ruh-toon-duh"
+      },
+      {
+        "word": "Mahakaya",
+        "guide": "Muh-haa-kaa-yuh"
+      },
+      {
+        "word": "Suryakoti",
+        "guide": "Soor-yuh-ko-tee"
+      },
+      {
+        "word": "Nirvighnam",
+        "guide": "Neer-vig-nuhm"
+      }
+    ],
+    "meaning": "A prayer to Ganesha, radiant as millions of suns, asking that every undertaking be free of obstacles."
+  },
+  {
+    "id": "guru-brahma",
+    "title": "Guru Brahma",
+    "deity": "The Guru",
+    "category": "Mantra & Shloka",
+    "lyrics": [
+      "Gurur Brahma, Gurur Vishnu, Gurur Devo Maheshwarah\nGuruh sakshat Parabrahma, tasmai Shri Gurave namah"
+    ],
+    "pronunciations": [
+      {
+        "word": "Maheshwarah",
+        "guide": "Muh-haysh-wuh-ruh"
+      },
+      {
+        "word": "Sakshat",
+        "guide": "Suk-shaat"
+      },
+      {
+        "word": "Parabrahma",
+        "guide": "Puh-ruh-bruh-muh"
+      },
+      {
+        "word": "Tasmai",
+        "guide": "Tus-muy"
+      }
+    ],
+    "meaning": "A reverence to the teacher as a guide who embodies creation, preservation, transformation, and the highest truth."
+  },
+  {
+    "id": "gayatri-mantra",
+    "title": "Gayatri Mantra",
+    "deity": "Savitr (the Divine Sun)",
+    "category": "Mantra & Shloka",
+    "lyrics": [
+      "Om bhur bhuvah swah\nTat savitur varenyam\nBhargo devasya dheemahi\nDhiyo yo nah prachodayat"
+    ],
+    "pronunciations": [
+      {
+        "word": "Savitur",
+        "guide": "Suh-vi-toor"
+      },
+      {
+        "word": "Varenyam",
+        "guide": "Vuh-ray-nyum"
+      },
+      {
+        "word": "Dheemahi",
+        "guide": "Dhee-muh-hee"
+      },
+      {
+        "word": "Prachodayat",
+        "guide": "Pruh-cho-duh-yaat"
+      }
+    ],
+    "meaning": "A Vedic prayer meditating on the radiant divine light and asking it to inspire and illuminate our understanding."
+  }
+]

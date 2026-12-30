@@ -101,11 +101,16 @@
     .reader-head p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
     .reader-actions { display: flex; gap: 3px; }
     .reader-actions .icon-button { width: 44px; height: 44px; border-color: transparent; box-shadow: none; background: transparent; }
-    .reader-tools { max-width: 760px; margin: 9px auto 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .reader-tools { max-width: 760px; margin: 9px auto 0; display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 8px; }
     .font-tools { display: flex; align-items: center; gap: 6px; }
+    .auto-scroll-tools { display: flex; align-items: center; gap: 5px; }
+    .auto-scroll-button, .auto-scroll-speed { min-height: 44px; border: 1px solid rgba(120,100,50,.13); border-radius: 999px; background: var(--surface); cursor: pointer; font-size: 12px; font-weight: 650; }
+    .auto-scroll-button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 11px; }
+    .auto-scroll-button[aria-pressed="true"] { border-color: rgba(201,97,24,.4); color: var(--honey-dark); background: var(--soft); }
+    .auto-scroll-speed { min-width: 54px; padding: 0 10px; color: var(--muted); font-variant-numeric: tabular-nums; }
     .font-button { min-width: 44px; height: 44px; border: 1px solid rgba(120,100,50,.13); background: var(--surface); border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; }
     .font-button:disabled { opacity: .4; cursor: default; }
-    .reader-toggles { display: flex; align-items: center; gap: 12px; }
+    .reader-toggles { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
     .switch-label { display: flex; align-items: center; justify-content: center; min-height: 44px; gap: 6px; font-size: 12px; color: var(--muted); white-space: nowrap; cursor: pointer; }
     .switch-label input { position: absolute; opacity: 0; width: 1px; height: 1px; }
     .switch { width: 34px; height: 20px; border-radius: 999px; background: #ddd8cb; position: relative; transition: background .2s; }
@@ -122,11 +127,15 @@
     .meaning-box.visible { display: block; }
     .meaning-box strong { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .8px; color: #A14E18; margin-bottom: 4px; }
     .lyrics { font-size: 20px; line-height: 1.8; letter-spacing: .01em; padding-bottom: 50vh; }
+    .lyrics.pronunciation-on { line-height: 2.2; }
     .stanza { margin: 0 0 23px; white-space: pre-line; }
     .stanza-label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--honey-dark); font-weight: 700; margin-bottom: 8px; }
     .lyric-line { display: block; width: 100%; padding: 5px 0; margin: 0; border: 0; background: transparent; color: var(--muted); font-size: inherit; line-height: inherit; letter-spacing: inherit; font-weight: 450; text-align: left; opacity: .38; transform: scale(1); transform-origin: left center; transition: opacity .25s ease, transform .25s ease, color .25s ease; cursor: pointer; }
     .lyric-line.active { color: #231B15; font-weight: 650; opacity: 1; transform: scale(1.04); }
     .lyric-line:focus-visible { outline-offset: -2px; border-radius: 5px; }
+    .lyric-line ruby { ruby-position: over; ruby-align: center; }
+    .lyric-line rt { color: #C96118; font-size: .62em; font-style: italic; font-weight: 500; letter-spacing: 0; line-height: 1.05; }
+    .lyric-line.pronouncing { line-height: 2.2; }
     .lyric-section { margin: 0 0 20px; }
     .pronunciation-box { display: none; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 14px; margin: 0 0 20px; }
     .pronunciation-box.visible { display: block; }
@@ -180,8 +189,13 @@
       .sheet { margin-bottom: 18px; border-radius: 26px; }
       .overlay { align-items: center; padding-bottom: 18px; }
     }
+    @media (max-width: 619px) {
+      .reader-tools { grid-template-columns: auto 1fr; }
+      .auto-scroll-tools { justify-self: end; }
+      .reader-toggles { grid-column: 1 / -1; justify-content: space-between; }
+    }
     @media (max-width: 390px) {
-      .reader-toggles { gap: 7px; }
+      .reader-toggles { gap: 5px; }
       .switch-label { gap: 4px; font-size: 11px; }
       .reader-topline { gap: 5px; }
       .reader-head h2 { font-size: 15px; }
@@ -260,7 +274,14 @@
           <button class="font-button" id="fontDown" type="button" aria-label="Decrease text size">A−</button>
           <button class="font-button" id="fontUp" type="button" aria-label="Increase text size">A+</button>
         </div>
+        <div class="auto-scroll-tools">
+          <button class="auto-scroll-button" id="autoScrollButton" type="button" aria-label="Start auto-scroll" aria-pressed="false">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3.2v9.6L13 8 5 3.2Z"/></svg><span>Play</span>
+          </button>
+          <button class="auto-scroll-speed" id="autoScrollSpeed" type="button" aria-label="Auto-scroll speed: 1×">1×</button>
+        </div>
         <div class="reader-toggles">
+          <label class="switch-label"><span>Keep on</span><input id="keepScreenOnToggle" type="checkbox"><span class="switch" aria-hidden="true"></span></label>
           <label class="switch-label"><span>Pronounce</span><input id="pronounceToggle" type="checkbox"><span class="switch" aria-hidden="true"></span></label>
           <label class="switch-label"><span>Meaning</span><input id="meaningToggle" type="checkbox"><span class="switch" aria-hidden="true"></span></label>
         </div>
@@ -332,119 +353,7 @@
   <script>
     (() => {
       "use strict";
-      const STARTERS = [
-        {
-          id: "jai-ganesh-deva", title: "Jai Ganesh Deva", deity: "Lord Ganesha", category: "Aarti",
-          lyrics: [
-            "Jai Ganesh, jai Ganesh, jai Ganesh deva\nMata jaki Parvati, pita Mahadeva",
-            "Ek dant dayavant, char bhuja dhari\nMathe par tilak sohe, muse ki savari",
-            "Andhan ko aankh det, kodhin ko kaya\nBanjhan ko putra det, nirdhan ko maya",
-            "Pan chadhe, phool chadhe, aur chadhe meva\nLadduan ka bhog lage, sant kare seva",
-            "Jai Ganesh, jai Ganesh, jai Ganesh deva\nMata jaki Parvati, pita Mahadeva"
-          ],
-          pronunciations: [{ word: "Dayavant", guide: "Duh-yuh-vunt" }, { word: "Banjhan", guide: "Bun-jhun" }, { word: "Mahadeva", guide: "Muh-haa-day-vuh" }],
-          meaning: "A joyful praise of Ganesha, asking the remover of obstacles to bless all people and accepting the loving offerings of devotees."
-        },
-        {
-          id: "om-jai-jagdish-hare", title: "Om Jai Jagdish Hare", deity: "Lord Vishnu", category: "Aarti",
-          lyrics: [
-            "Om jai Jagdish hare, swami jai Jagdish hare\nBhakt janon ke sankat, kshan mein door kare",
-            "Jo dhyave phal pave, dukh binse man ka\nSukh sampatti ghar aave, kasht mite tan ka",
-            "Mat pita tum mere, sharan gahoon kiski\nTum bin aur na dooja, aas karoon jiski",
-            "Tum poorn Paramatma, tum Antaryami\nParabrahma Parameshwar, tum sabke swami",
-            "Tum karuna ke sagar, tum palankarta\nMain moorakh khal kami, kripa karo bharta",
-            "Tum ho ek agochar, sabke pranpati\nKis vidhi miloon dayamay, tumko main kumati",
-            "Deen bandhu dukh harta, tum rakshak mere\nApne hast uthao, dwaar pada tere",
-            "Vishay vikar mitao, paap haro deva\nShraddha bhakti badhao, santan ki seva",
-            "Om jai Jagdish hare, swami jai Jagdish hare\nBhakt janon ke sankat, kshan mein door kare"
-          ],
-          pronunciations: [{ word: "Jagdish", guide: "Jug-deesh" }, { word: "Antaryami", guide: "Un-tur-yaa-mee" }, { word: "Agochar", guide: "Uh-go-chur" }, { word: "Dayamay", guide: "Duh-yuh-muy" }],
-          meaning: "A prayer to the all-pervading Lord for relief from suffering, compassion, inner strength, and steadfast devotion."
-        },
-        {
-          id: "hanuman-chalisa", title: "Hanuman Chalisa", deity: "Lord Hanuman", category: "Chalisa",
-          lyrics: [
-            "॥ Doha ॥\nShri Guru charan saroj raj, nij manu mukuru sudhari\nBarnau Raghubar bimal jasu, jo dayaku phal chari\n\nBuddhiheen tanu janike, sumirau Pavan-Kumar\nBal buddhi vidya dehu mohi, harahu kalesh vikaar",
-            "॥ Chaupai 1 ॥\nJai Hanuman gyan gun sagar\nJai Kapis tihun lok ujagar",
-            "॥ Chaupai 2 ॥\nRam doot atulit bal dhama\nAnjani-putra Pavan sut nama",
-            "॥ Chaupai 3 ॥\nMahabir Bikram Bajrangi\nKumati nivar sumati ke sangi",
-            "॥ Chaupai 4 ॥\nKanchan varan viraj subesa\nKanan kundal kunchit kesa",
-            "॥ Chaupai 5 ॥\nHath vajra aur dhwaja biraje\nKandhe moonj janeu saje",
-            "॥ Chaupai 6 ॥\nShankar suvan Kesari nandan\nTej pratap maha jag vandan",
-            "॥ Chaupai 7 ॥\nVidyavan guni ati chatur\nRam kaj karibe ko aatur",
-            "॥ Chaupai 8 ॥\nPrabhu charitra sunibe ko rasiya\nRam Lakhan Sita man basiya",
-            "॥ Chaupai 9 ॥\nSukshma roop dhari Siyahin dikhava\nVikat roop dhari Lank jarava",
-            "॥ Chaupai 10 ॥\nBhim roop dhari asur sanhare\nRamchandra ke kaj sanvare",
-            "॥ Chaupai 11 ॥\nLaye Sanjivan Lakhan jiyaye\nShri Raghubir harashi ur laye",
-            "॥ Chaupai 12 ॥\nRaghupati kinhi bahut badai\nTum mama priya Bharat-hi-sam bhai",
-            "॥ Chaupai 13 ॥\nSahas badan tumharo jas gaave\nAs kahi Shripati kanth lagaave",
-            "॥ Chaupai 14 ॥\nSankadik Brahmadi Muneesa\nNarad Sarad sahit Aheesa",
-            "॥ Chaupai 15 ॥\nJam Kuber Digpal jahan te\nKabi kobid kahi sake kahan te",
-            "॥ Chaupai 16 ॥\nTum upkar Sugreevahin keenha\nRam milaye rajpad deenha",
-            "॥ Chaupai 17 ॥\nTumharo mantra Vibhishan maana\nLankeshwar bhaye sab jag jaana",
-            "॥ Chaupai 18 ॥\nYug sahasra yojan par Bhanu\nLeelyo tahi madhur phal janu",
-            "॥ Chaupai 19 ॥\nPrabhu mudrika meli mukh mahee\nJaladhi langhi gaye achraj nahee",
-            "॥ Chaupai 20 ॥\nDurgam kaj jagat ke jete\nSugam anugrah tumhare tete",
-            "॥ Chaupai 21 ॥\nRam duware tum rakhvare\nHot na agya binu paisare",
-            "॥ Chaupai 22 ॥\nSab sukh lahai tumhari sarna\nTum rakshak kahu ko darna",
-            "॥ Chaupai 23 ॥\nAapan tej samharo aapai\nTeenon lok hank te kanpai",
-            "॥ Chaupai 24 ॥\nBhoot pisaach nikat nahin aavai\nMahabir jab naam sunavai",
-            "॥ Chaupai 25 ॥\nNase rog hare sab peera\nJapat nirantar Hanumat beera",
-            "॥ Chaupai 26 ॥\nSankat te Hanuman chhudavai\nMan kram vachan dhyan jo lavai",
-            "॥ Chaupai 27 ॥\nSab par Ram tapasvee raja\nTin ke kaj sakal tum saja",
-            "॥ Chaupai 28 ॥\nAur manorath jo koi lavai\nSoi amit jeevan phal pavai",
-            "॥ Chaupai 29 ॥\nCharon yug partap tumhara\nHai parsiddh jagat ujiyara",
-            "॥ Chaupai 30 ॥\nSadhu sant ke tum rakhvare\nAsur nikandan Ram dulare",
-            "॥ Chaupai 31 ॥\nAshta siddhi nav nidhi ke data\nAs var deen Janaki mata",
-            "॥ Chaupai 32 ॥\nRam rasayan tumhare pasa\nSada raho Raghupati ke dasa",
-            "॥ Chaupai 33 ॥\nTumhare bhajan Ram ko pavai\nJanam janam ke dukh bisravai",
-            "॥ Chaupai 34 ॥\nAnt kaal Raghubar pur jai\nJahan janma Hari-bhakt kahai",
-            "॥ Chaupai 35 ॥\nAur devta chit na dharai\nHanumat sei sarva sukh karai",
-            "॥ Chaupai 36 ॥\nSankat kate mite sab peera\nJo sumirai Hanumat balbeera",
-            "॥ Chaupai 37 ॥\nJai jai jai Hanuman Gosai\nKripa karahu Gurudev ki nai",
-            "॥ Chaupai 38 ॥\nJo sat bar path kar koi\nChhootahi bandi maha sukh hoi",
-            "॥ Chaupai 39 ॥\nJo yah padhe Hanuman Chalisa\nHoye siddhi sakhi Gaurisa",
-            "॥ Chaupai 40 ॥\nTulsidas sada Hari chera\nKeejai Nath hriday mah dera",
-            "॥ Doha ॥\nPavan tanay sankat haran, mangal murti roop\nRam Lakhan Sita sahit, hriday basahu sur bhoop"
-          ],
-          pronunciations: [{ word: "Raghubar", guide: "Ruh-ghu-bur" }, { word: "Buddhiheen", guide: "Bud-dhee-heen" }, { word: "Kapis", guide: "Kuh-pees" }, { word: "Sanjivan", guide: "Sun-jee-vun" }, { word: "Anugrah", guide: "Uh-noo-gruh" }, { word: "Siddhi", guide: "Sid-dhee" }, { word: "Pavan tanay", guide: "Puh-vun tuh-nay" }],
-          meaning: "Tulsidas's forty-verse hymn celebrates Hanuman's strength, wisdom, courage, humility, and unwavering service to Rama, and seeks his protection and grace."
-        },
-        {
-          id: "twameva-mata", title: "Twameva Mata", deity: "The Divine", category: "Mantra & Shloka",
-          lyrics: [
-            "Twameva mata cha pita twameva\nTwameva bandhush cha sakha twameva",
-            "Twameva vidya dravinam twameva\nTwameva sarvam mama deva deva"
-          ],
-          pronunciations: [{ word: "Twameva", guide: "Twa-may-vuh" }, { word: "Dravinam", guide: "Druh-vi-num" }, { word: "Bandhush", guide: "Bun-dhoosh" }],
-          meaning: "A loving surrender: the Divine is seen as one's mother, father, friend, teacher, wealth, and everything."
-        },
-        {
-          id: "vakratunda-mahakaya", title: "Vakratunda Mahakaya", deity: "Lord Ganesha", category: "Mantra & Shloka",
-          lyrics: [
-            "Vakratunda mahakaya, suryakoti samaprabha\nNirvighnam kuru me deva, sarva karyeshu sarvada"
-          ],
-          pronunciations: [{ word: "Vakratunda", guide: "Vuk-ruh-toon-duh" }, { word: "Mahakaya", guide: "Muh-haa-kaa-yuh" }, { word: "Suryakoti", guide: "Soor-yuh-ko-tee" }, { word: "Nirvighnam", guide: "Neer-vig-nuhm" }],
-          meaning: "A prayer to Ganesha, radiant as millions of suns, asking that every undertaking be free of obstacles."
-        },
-        {
-          id: "guru-brahma", title: "Guru Brahma", deity: "The Guru", category: "Mantra & Shloka",
-          lyrics: [
-            "Gurur Brahma, Gurur Vishnu, Gurur Devo Maheshwarah\nGuruh sakshat Parabrahma, tasmai Shri Gurave namah"
-          ],
-          pronunciations: [{ word: "Maheshwarah", guide: "Muh-haysh-wuh-ruh" }, { word: "Sakshat", guide: "Suk-shaat" }, { word: "Parabrahma", guide: "Puh-ruh-bruh-muh" }, { word: "Tasmai", guide: "Tus-muy" }],
-          meaning: "A reverence to the teacher as a guide who embodies creation, preservation, transformation, and the highest truth."
-        },
-        {
-          id: "gayatri-mantra", title: "Gayatri Mantra", deity: "Savitr (the Divine Sun)", category: "Mantra & Shloka",
-          lyrics: [
-            "Om bhur bhuvah swah\nTat savitur varenyam\nBhargo devasya dheemahi\nDhiyo yo nah prachodayat"
-          ],
-          pronunciations: [{ word: "Savitur", guide: "Suh-vi-toor" }, { word: "Varenyam", guide: "Vuh-ray-nyum" }, { word: "Dheemahi", guide: "Dhee-muh-hee" }, { word: "Prachodayat", guide: "Pruh-cho-duh-yaat" }],
-          meaning: "A Vedic prayer meditating on the radiant divine light and asking it to inspire and illuminate our understanding."
-        }
-      ];
-      const STORAGE = { custom: "aartibook.custom.v1", favorites: "aartibook.favorites.v1", font: "aartibook.fontsize.v1" };
+      const STORAGE = { custom: "aartibook.custom.v1", favorites: "aartibook.favorites.v1", font: "aartibook.fontsize.v1", builtin: "aartibook.builtin-prayers.v1" };
       const SESSION = { splash: "aartibook.splash.seen", install: "aartibook.install.dismissed" };
       const categories = ["All", "Aarti", "Chalisa", "Mantra & Shloka", "Favorites"];
       const $ = (id) => document.getElementById(id);
@@ -460,6 +369,8 @@
       let customEntries = readStorage(STORAGE.custom, []);
       if (!Array.isArray(customEntries)) customEntries = [];
       customEntries = customEntries.filter(isValidEntry).map(normalizeEntry);
+      let builtInEntries = readStorage(STORAGE.builtin, []);
+      builtInEntries = isValidPrayerList(builtInEntries) ? builtInEntries.map(normalizeEntry) : [];
       const savedFavorites = readStorage(STORAGE.favorites, []);
       let favorites = new Set((Array.isArray(savedFavorites) ? savedFavorites : []).filter((id) => typeof id === "string"));
       let activeFilter = "All";
@@ -470,6 +381,11 @@
       let deferredInstallPrompt = null;
       let activeLyricLine = null;
       let focusFrame = 0;
+      let autoScrollFrame = 0;
+      let autoScrollTimestamp = 0;
+      let autoScrollPosition = 0;
+      let autoScrollSpeed = 1;
+      let wakeLockSentinel = null;
       let fontSize = Number(readStorage(STORAGE.font, 20));
       if (!Number.isFinite(fontSize)) fontSize = 20;
       fontSize = Math.min(30, Math.max(16, fontSize));
@@ -506,7 +422,75 @@
           lyrics: entry.lyrics.map((line) => line.trim()).filter(Boolean), pronunciations: entry.pronunciations,
           meaning: entry.meaning.trim() };
       }
-      function allEntries() { return STARTERS.concat(customEntries); }
+      function isValidPrayerList(entries) {
+        return Array.isArray(entries) && entries.length > 0 && entries.every(isValidEntry);
+      }
+      function allEntries() {
+        const merged = new Map(builtInEntries.map((entry) => [entry.id, entry]));
+        customEntries.forEach((entry) => merged.set(entry.id, entry));
+        return Array.from(merged.values());
+      }
+      async function loadBuiltInPrayers() {
+        try {
+          const response = await fetch("./prayers.json");
+          if (!response.ok) throw new Error(`Prayer data request failed (${response.status}).`);
+          const prayers = await response.json();
+          if (!isValidPrayerList(prayers)) throw new Error("The built-in prayer data is not valid.");
+          const normalized = prayers.map(normalizeEntry);
+          builtInEntries = normalized;
+          saveStorage(STORAGE.builtin, normalized);
+          renderCards();
+        } catch (error) {
+          console.warn("Could not load built-in prayers.", error);
+          if (!builtInEntries.length) showStatus("Built-in prayers are unavailable. Check your connection and try again.");
+          renderCards();
+        }
+      }
+      const EASY_PRONUNCIATION_WORDS = new Set([
+        "tu", "tum", "hum", "jai", "om", "ki", "ka", "ke", "ko", "me", "se", "par", "aur", "hai", "deva", "mata", "pita"
+      ]);
+      function pronunciationGuides(entry) {
+        return entry.pronunciations
+          .map(({ word, guide }) => ({ word: word.trim(), guide: guide.trim() }))
+          .filter(({ word, guide }) => {
+            const parts = word.toLocaleLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+            return word && guide && parts.some((part) => !EASY_PRONUNCIATION_WORDS.has(part));
+          })
+          .sort((left, right) => right.word.length - left.word.length);
+      }
+      function renderLyricText(line, text, guides, enabled) {
+        line.replaceChildren();
+        line.classList.toggle("pronouncing", enabled && guides.length > 0);
+        if (!enabled || !guides.length) {
+          line.append(document.createTextNode(text));
+          return;
+        }
+        const alternatives = guides.map(({ word }) => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
+        const matcher = new RegExp(`(^|[^A-Za-z0-9])(${alternatives})(?=$|[^A-Za-z0-9])`, "gi");
+        let cursor = 0;
+        for (const match of text.matchAll(matcher)) {
+          const wordStart = match.index + match[1].length;
+          line.append(document.createTextNode(text.slice(cursor, wordStart)));
+          const ruby = document.createElement("ruby");
+          ruby.append(document.createTextNode(match[2]));
+          const pronunciation = guides.find(({ word }) => word.toLocaleLowerCase() === match[2].toLocaleLowerCase());
+          const annotation = document.createElement("rt");
+          annotation.textContent = `/${pronunciation.guide.replace(/^\/+|\/+$/g, "")}/`;
+          ruby.append(annotation);
+          line.append(ruby);
+          cursor = wordStart + match[2].length;
+        }
+        line.append(document.createTextNode(text.slice(cursor)));
+      }
+      function applyPronunciations(enabled) {
+        elements.lyrics.classList.toggle("pronunciation-on", enabled);
+        if (!currentEntry) return;
+        const guides = pronunciationGuides(currentEntry);
+        elements.lyrics.querySelectorAll(".lyric-line").forEach((line) => {
+          renderLyricText(line, line.dataset.rawText || line.textContent, guides, enabled);
+        });
+        scheduleActiveLyricLine();
+      }
       function escapeText(text) {
         return String(text).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
       }
@@ -610,7 +594,8 @@
         const scroller = $("readerScroll");
         if (!first || !scroller.clientHeight) return;
         elements.lyrics.style.paddingTop = "0px";
-        elements.lyrics.style.paddingBottom = `${Math.ceil(scroller.clientHeight / 2)}px`;
+        const trailingContent = elements.readerEdit.hidden ? 0 : elements.readerEdit.offsetHeight + 8;
+        elements.lyrics.style.paddingBottom = `${Math.max(0, Math.ceil(scroller.clientHeight / 2) - trailingContent)}px`;
         const viewport = scroller.getBoundingClientRect();
         const line = first.getBoundingClientRect();
         const gap = viewport.top + viewport.height / 2 - (line.top + line.height / 2);
@@ -625,7 +610,96 @@
         setActiveLyricLine(line);
         scroller.scrollTo({ top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       }
+      function updateAutoScrollButton() {
+        const playing = Boolean(autoScrollFrame);
+        $("autoScrollButton").setAttribute("aria-pressed", String(playing));
+        $("autoScrollButton").setAttribute("aria-label", `${playing ? "Pause" : "Start"} auto-scroll`);
+        $("autoScrollButton").innerHTML = playing
+          ? '<svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg><span>Pause</span>'
+          : '<svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3.2v9.6L13 8 5 3.2Z"/></svg><span>Play</span>';
+      }
+      function stopAutoScroll() {
+        if (autoScrollFrame) cancelAnimationFrame(autoScrollFrame);
+        autoScrollFrame = 0;
+        autoScrollTimestamp = 0;
+        updateAutoScrollButton();
+      }
+      function advanceAutoScroll(timestamp) {
+        if (!elements.reader.classList.contains("open")) {
+          stopAutoScroll();
+          return;
+        }
+        const scroller = $("readerScroll");
+        const maxScroll = scroller.scrollHeight - scroller.clientHeight;
+        if (maxScroll <= scroller.scrollTop + 1) {
+          stopAutoScroll();
+          return;
+        }
+        if (!autoScrollTimestamp) autoScrollTimestamp = timestamp;
+        const elapsed = Math.min(timestamp - autoScrollTimestamp, 100);
+        autoScrollTimestamp = timestamp;
+        autoScrollPosition = Math.min(maxScroll, autoScrollPosition + elapsed * .022 * autoScrollSpeed);
+        scroller.scrollTop = autoScrollPosition;
+        scheduleActiveLyricLine();
+        if (autoScrollPosition >= maxScroll - 1) {
+          stopAutoScroll();
+          return;
+        }
+        autoScrollFrame = requestAnimationFrame(advanceAutoScroll);
+      }
+      function startAutoScroll() {
+        if (autoScrollFrame || !elements.reader.classList.contains("open")) return;
+        const scroller = $("readerScroll");
+        if (scroller.scrollHeight <= scroller.clientHeight || scroller.scrollTop >= scroller.scrollHeight - scroller.clientHeight - 1) {
+          stopAutoScroll();
+          return;
+        }
+        autoScrollPosition = scroller.scrollTop;
+        autoScrollTimestamp = 0;
+        autoScrollFrame = requestAnimationFrame(advanceAutoScroll);
+        updateAutoScrollButton();
+      }
+      function cycleAutoScrollSpeed() {
+        const speeds = [0.5, 1, 1.5];
+        autoScrollSpeed = speeds[(speeds.indexOf(autoScrollSpeed) + 1) % speeds.length];
+        $("autoScrollSpeed").textContent = `${autoScrollSpeed}×`;
+        $("autoScrollSpeed").setAttribute("aria-label", `Auto-scroll speed: ${autoScrollSpeed}×`);
+      }
+      let wakeLockRequest = 0;
+      async function requestWakeLock() {
+        const requestId = ++wakeLockRequest;
+        if (!navigator.wakeLock?.request) {
+          $("keepScreenOnToggle").checked = false;
+          return;
+        }
+        try {
+          const sentinel = await navigator.wakeLock.request("screen");
+          if (requestId !== wakeLockRequest || !elements.reader.classList.contains("open") || !$("keepScreenOnToggle").checked) {
+            await sentinel.release();
+            return;
+          }
+          wakeLockSentinel = sentinel;
+          sentinel.addEventListener("release", () => {
+            if (wakeLockSentinel !== sentinel) return;
+            wakeLockSentinel = null;
+            if (document.visibilityState === "visible") $("keepScreenOnToggle").checked = false;
+          }, { once: true });
+        } catch {
+          $("keepScreenOnToggle").checked = false;
+        }
+      }
+      async function releaseWakeLock() {
+        wakeLockRequest++;
+        const sentinel = wakeLockSentinel;
+        wakeLockSentinel = null;
+        if (sentinel && !sentinel.released) {
+          try { await sentinel.release(); } catch { /* Wake Lock release is best-effort. */ }
+        }
+      }
       function openReader(entry) {
+        stopAutoScroll();
+        $("keepScreenOnToggle").checked = false;
+        releaseWakeLock();
         currentEntry = entry;
         elements.readerTitle.textContent = entry.title;
         elements.readerBarTitle.textContent = entry.title;
@@ -637,9 +711,11 @@
         $("meaningToggle").disabled = !entry.meaning;
         elements.pronunciation.classList.remove("visible");
         $("pronounceToggle").checked = false;
-        $("pronounceToggle").disabled = entry.pronunciations.length === 0;
+        const guides = pronunciationGuides(entry);
+        $("pronounceToggle").disabled = guides.length === 0;
+        elements.lyrics.classList.remove("pronunciation-on");
         elements.pronunciationList.replaceChildren();
-        entry.pronunciations.forEach((item) => {
+        guides.forEach((item) => {
           const chip = document.createElement("span");
           chip.className = "pronunciation-chip";
           chip.innerHTML = `<b>${escapeText(item.word)}</b> <span aria-hidden="true">→</span> ${escapeText(item.guide)}`;
@@ -666,6 +742,7 @@
             const line = document.createElement("button");
             line.type = "button";
             line.className = "lyric-line";
+            line.dataset.rawText = text;
             line.textContent = text;
             line.setAttribute("aria-label", `Focus line: ${text}`);
             line.addEventListener("click", () => scrollLyricLineToCenter(line));
@@ -687,6 +764,9 @@
         $("readerBack").focus({ preventScroll: true });
       }
       function closeReader() {
+        stopAutoScroll();
+        $("keepScreenOnToggle").checked = false;
+        releaseWakeLock();
         elements.reader.classList.remove("open");
         elements.reader.setAttribute("aria-hidden", "true");
         document.body.style.overflow = "";
@@ -799,9 +879,25 @@
       });
       $("pronounceToggle").addEventListener("change", (event) => {
         elements.pronunciation.classList.toggle("visible", event.target.checked);
-        scheduleActiveLyricLine();
+        applyPronunciations(event.target.checked);
+      });
+      $("autoScrollButton").addEventListener("click", () => autoScrollFrame ? stopAutoScroll() : startAutoScroll());
+      $("autoScrollSpeed").addEventListener("click", cycleAutoScrollSpeed);
+      $("keepScreenOnToggle").addEventListener("change", (event) => {
+        if (event.target.checked) requestWakeLock();
+        else releaseWakeLock();
       });
       $("readerScroll").addEventListener("scroll", scheduleActiveLyricLine, { passive: true });
+      const pauseAutoScrollForManualInput = () => { if (autoScrollFrame) stopAutoScroll(); };
+      $("readerScroll").addEventListener("wheel", pauseAutoScrollForManualInput, { passive: true });
+      $("readerScroll").addEventListener("touchmove", pauseAutoScrollForManualInput, { passive: true });
+      $("readerScroll").addEventListener("pointerdown", pauseAutoScrollForManualInput);
+      $("readerScroll").addEventListener("keydown", (event) => {
+        if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(event.key)) pauseAutoScrollForManualInput();
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && $("keepScreenOnToggle").checked && elements.reader.classList.contains("open") && !wakeLockSentinel) requestWakeLock();
+      });
       window.addEventListener("resize", () => {
         if (elements.reader.classList.contains("open")) scheduleActiveLyricLine();
       });
@@ -834,7 +930,7 @@
         try {
           const parsed = JSON.parse(await file.text());
           const incoming = Array.isArray(parsed) ? parsed : parsed?.customEntries;
-          if (!Array.isArray(incoming) || !incoming.every(isValidEntry) || incoming.some((entry) => STARTERS.some((starter) => starter.id === entry.id))) throw new Error("That file does not contain a valid Aarti Book backup.");
+          if (!Array.isArray(incoming) || !incoming.every(isValidEntry)) throw new Error("That file does not contain a valid Aarti Book backup.");
           const merged = new Map(customEntries.map((entry) => [entry.id, entry]));
           incoming.forEach((entry) => merged.set(entry.id, normalizeEntry(entry)));
           const next = Array.from(merged.values());
@@ -934,6 +1030,7 @@
 
       renderFilters();
       renderCards();
+      loadBuiltInPrayers();
       const splash = $("startupSplash");
       if (getSessionFlag(SESSION.splash)) {
         splash.hidden = true;
