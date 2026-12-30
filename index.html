@@ -101,7 +101,7 @@
     .reader-head p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
     .reader-actions { display: flex; gap: 3px; }
     .reader-actions .icon-button { width: 44px; height: 44px; border-color: transparent; box-shadow: none; background: transparent; }
-    .reader-tools { max-width: 760px; margin: 9px auto 0; display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 8px; }
+    .reader-tools { max-width: 760px; margin: 9px auto 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .font-tools { display: flex; align-items: center; gap: 6px; }
     .auto-scroll-tools { display: flex; align-items: center; gap: 5px; }
     .auto-scroll-button, .auto-scroll-speed { min-height: 44px; border: 1px solid rgba(120,100,50,.13); border-radius: 999px; background: var(--surface); cursor: pointer; font-size: 12px; font-weight: 650; }
@@ -110,7 +110,7 @@
     .auto-scroll-speed { min-width: 54px; padding: 0 10px; color: var(--muted); font-variant-numeric: tabular-nums; }
     .font-button { min-width: 44px; height: 44px; border: 1px solid rgba(120,100,50,.13); background: var(--surface); border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; }
     .font-button:disabled { opacity: .4; cursor: default; }
-    .reader-toggles { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+    .reader-toggles { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px 10px; width: 100%; }
     .switch-label { display: flex; align-items: center; justify-content: center; min-height: 44px; gap: 6px; font-size: 12px; color: var(--muted); white-space: nowrap; cursor: pointer; }
     .switch-label input { position: absolute; opacity: 0; width: 1px; height: 1px; }
     .switch { width: 34px; height: 20px; border-radius: 999px; background: #ddd8cb; position: relative; transition: background .2s; }
@@ -132,7 +132,7 @@
     .stanza-label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--honey-dark); font-weight: 700; margin-bottom: 8px; }
     .lyric-line { display: block; width: 100%; padding: 5px 0; margin: 0; border: 0; background: transparent; color: var(--muted); font-size: inherit; line-height: inherit; letter-spacing: inherit; font-weight: 450; text-align: left; opacity: .38; transform: scale(1); transform-origin: left center; transition: opacity .25s ease, transform .25s ease, color .25s ease; cursor: pointer; }
     .lyric-line.active { color: #231B15; font-weight: 650; opacity: 1; transform: scale(1.04); }
-    .lyric-line:focus-visible { outline-offset: -2px; border-radius: 5px; }
+    .lyric-line:focus, .lyric-line:focus-visible { outline: none; }
     .lyric-line ruby { ruby-position: over; ruby-align: center; }
     .lyric-line rt { color: #C96118; font-size: .62em; font-style: italic; font-weight: 500; letter-spacing: 0; line-height: 1.05; }
     .lyric-line.pronouncing { line-height: 2.2; }
@@ -144,6 +144,14 @@
     .pronunciation-chip { border-radius: 999px; padding: 6px 10px; background: var(--soft); color: #633914; font-size: 12px; }
     .pronunciation-chip b { font-weight: 700; }
     .reader-edit { margin-top: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--honey-dark); border-radius: 13px; min-height: 44px; padding: 0 15px; font-weight: 650; cursor: pointer; }
+    .playlist-open { min-height: 44px; border: 1px solid var(--border); border-radius: 999px; padding: 0 13px; background: var(--surface); color: var(--honey-dark); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .playlist-list { display: grid; gap: 8px; margin: 0 0 15px; }
+    .playlist-choice { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 13px; background: #fffaf4; color: var(--ink); font-size: 14px; cursor: pointer; }
+    .playlist-choice input { width: 18px; height: 18px; accent-color: var(--honey-dark); }
+    .playlist-card { min-height: 120px; }
+    .playlist-card .card-open { min-height: 120px; }
+    .playlist-description { color: var(--muted); font-size: 13px; margin: 6px 0 0; line-height: 1.45; }
+    .playlist-back { min-height: 44px; border: 1px solid var(--border); border-radius: 999px; padding: 0 12px; background: var(--surface); color: var(--honey-dark); font-size: 12px; font-weight: 650; cursor: pointer; }
     .overlay { position: fixed; inset: 0; z-index: 20; display: none; align-items: flex-end; justify-content: center; background: rgba(31,29,24,.34); padding-top: 20px; }
     .overlay.open { display: flex; animation: fade-in .16s ease-out; }
     @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
@@ -189,11 +197,7 @@
       .sheet { margin-bottom: 18px; border-radius: 26px; }
       .overlay { align-items: center; padding-bottom: 18px; }
     }
-    @media (max-width: 619px) {
-      .reader-tools { grid-template-columns: auto 1fr; }
-      .auto-scroll-tools { justify-self: end; }
-      .reader-toggles { grid-column: 1 / -1; justify-content: space-between; }
-    }
+    @media (max-width: 619px) { .auto-scroll-tools { margin-left: auto; } }
     @media (max-width: 390px) {
       .reader-toggles { gap: 5px; }
       .switch-label { gap: 4px; font-size: 11px; }
@@ -253,7 +257,7 @@
       <p>Find a prayer, take a breath, and sing along.</p>
     </section>
     <nav class="filters" id="filters" aria-label="Filter prayers"></nav>
-    <div class="section-label"><h2 id="listHeading">Your collection</h2><span class="count" id="resultCount" aria-live="polite"></span></div>
+    <div class="section-label"><h2 id="listHeading">Your collection</h2><button class="playlist-back" id="playlistBack" type="button" hidden>← Playlists</button><span class="count" id="resultCount" aria-live="polite"></span></div>
     <section class="grid" id="cardGrid" aria-label="Prayers"></section>
     <p class="footer-note">Made for moments of devotion · Works offline</p>
   </main>
@@ -266,6 +270,7 @@
         </button>
         <div class="reader-head"><h2 id="readerBarTitle"></h2><p id="readerBarDeity"></p></div>
         <div class="reader-actions">
+          <button class="playlist-open" id="playlistOpen" type="button">+ Playlist</button>
           <button class="icon-button" id="readerFavorite" type="button" aria-label="Toggle favorite" aria-pressed="false"></button>
         </div>
       </div>
@@ -331,6 +336,18 @@
     </section>
   </div>
 
+  <div class="overlay" id="playlistOverlay" role="presentation">
+    <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="playlistSheetTitle">
+      <div class="handle" aria-hidden="true"></div>
+      <div class="sheet-head"><h2 id="playlistSheetTitle">Add to a playlist</h2><button class="close-sheet" type="button" data-close="playlistOverlay" aria-label="Close">×</button></div>
+      <div class="playlist-list" id="playlistChoices"></div>
+      <form id="playlistForm">
+        <label class="field"><span>Create a playlist</span><input id="playlistName" maxlength="80" required placeholder="e.g. Morning prayers"></label>
+        <button class="primary" type="submit">Create playlist</button>
+      </form>
+    </section>
+  </div>
+
   <div class="overlay" id="confirmOverlay" role="presentation">
     <section class="sheet" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMessage">
       <div class="handle" aria-hidden="true"></div>
@@ -353,9 +370,9 @@
   <script>
     (() => {
       "use strict";
-      const STORAGE = { custom: "aartibook.custom.v1", favorites: "aartibook.favorites.v1", font: "aartibook.fontsize.v1", builtin: "aartibook.builtin-prayers.v1" };
+      const STORAGE = { custom: "aartibook.custom.v1", favorites: "aartibook.favorites.v1", font: "aartibook.fontsize.v1", builtin: "aartibook.builtin-prayers.v1", builtinPlaylists: "aartibook.builtin-playlists.v1", customPlaylists: "aartibook.custom-playlists.v1" };
       const SESSION = { splash: "aartibook.splash.seen", install: "aartibook.install.dismissed" };
-      const categories = ["All", "Aarti", "Chalisa", "Mantra & Shloka", "Favorites"];
+      const categories = ["All", "Favorites", "Aarti", "Chalisa", "Mantra & Shloka", "Playlists"];
       const $ = (id) => document.getElementById(id);
       const elements = {
         filters: $("filters"), grid: $("cardGrid"), count: $("resultCount"), heading: $("listHeading"), search: $("search"),
@@ -363,7 +380,7 @@
         readerBarDeity: $("readerBarDeity"), readerDeity: $("readerDeity"), lyrics: $("lyrics"), meaning: $("meaningBox"),
         meaningText: $("meaningText"), pronunciation: $("pronunciationBox"), pronunciationList: $("pronunciationList"),
         readerFavorite: $("readerFavorite"), readerEdit: $("readerEdit"), editOverlay: $("editOverlay"),
-        backupOverlay: $("backupOverlay"), confirmOverlay: $("confirmOverlay"), form: $("prayerForm"), error: $("formError"),
+        backupOverlay: $("backupOverlay"), playlistOverlay: $("playlistOverlay"), confirmOverlay: $("confirmOverlay"), form: $("prayerForm"), error: $("formError"),
         status: $("status")
       };
       let customEntries = readStorage(STORAGE.custom, []);
@@ -371,9 +388,12 @@
       customEntries = customEntries.filter(isValidEntry).map(normalizeEntry);
       let builtInEntries = readStorage(STORAGE.builtin, []);
       builtInEntries = isValidPrayerList(builtInEntries) ? builtInEntries.map(normalizeEntry) : [];
+      let builtInPlaylists = validPlaylistList(readStorage(STORAGE.builtinPlaylists, []));
+      let customPlaylists = validPlaylistList(readStorage(STORAGE.customPlaylists, []));
       const savedFavorites = readStorage(STORAGE.favorites, []);
       let favorites = new Set((Array.isArray(savedFavorites) ? savedFavorites : []).filter((id) => typeof id === "string"));
       let activeFilter = "All";
+      let activePlaylistId = null;
       let currentEntry = null;
       let editingId = null;
       let pendingDelete = null;
@@ -425,6 +445,16 @@
       function isValidPrayerList(entries) {
         return Array.isArray(entries) && entries.length > 0 && entries.every(isValidEntry);
       }
+      function isValidPlaylist(playlist) {
+        return playlist && typeof playlist === "object" && typeof playlist.id === "string" && playlist.id.trim() &&
+          typeof playlist.title === "string" && playlist.title.trim() && typeof playlist.description === "string" &&
+          Array.isArray(playlist.prayerIds) && playlist.prayerIds.every((id) => typeof id === "string");
+      }
+      function validPlaylistList(playlists) {
+        return Array.isArray(playlists) ? playlists.filter(isValidPlaylist).map((playlist) => ({
+          id: playlist.id, title: playlist.title.trim(), description: playlist.description.trim(), prayerIds: [...new Set(playlist.prayerIds)]
+        })) : [];
+      }
       function allEntries() {
         const merged = new Map(builtInEntries.map((entry) => [entry.id, entry]));
         customEntries.forEach((entry) => merged.set(entry.id, entry));
@@ -434,11 +464,16 @@
         try {
           const response = await fetch("./prayers.json");
           if (!response.ok) throw new Error(`Prayer data request failed (${response.status}).`);
-          const prayers = await response.json();
+          const payload = await response.json();
+          const prayers = Array.isArray(payload) ? payload : payload?.prayers;
           if (!isValidPrayerList(prayers)) throw new Error("The built-in prayer data is not valid.");
           const normalized = prayers.map(normalizeEntry);
           builtInEntries = normalized;
           saveStorage(STORAGE.builtin, normalized);
+          if (!Array.isArray(payload) && Array.isArray(payload.playlists)) {
+            builtInPlaylists = validPlaylistList(payload.playlists);
+            saveStorage(STORAGE.builtinPlaylists, builtInPlaylists);
+          }
           renderCards();
         } catch (error) {
           console.warn("Could not load built-in prayers.", error);
@@ -447,7 +482,7 @@
         }
       }
       const EASY_PRONUNCIATION_WORDS = new Set([
-        "tu", "tum", "hum", "jai", "om", "ki", "ka", "ke", "ko", "me", "se", "par", "aur", "hai", "deva", "mata", "pita"
+        "tu", "tum", "hum", "jai", "om", "ki", "ka", "ke", "ko", "me", "se", "par", "aur", "hai", "deva", "mata", "pita", "ek"
       ]);
       function pronunciationGuides(entry) {
         return entry.pronunciations
@@ -505,25 +540,65 @@
           button.className = "filter" + (activeFilter === category ? " active" : "");
           button.textContent = category;
           button.setAttribute("aria-pressed", String(activeFilter === category));
-          button.addEventListener("click", () => { activeFilter = category; renderFilters(); renderCards(); });
+          button.addEventListener("click", () => { activeFilter = category; activePlaylistId = null; renderFilters(); renderCards(); });
           elements.filters.append(button);
+        });
+      }
+      function allPlaylists() {
+        const merged = new Map(builtInPlaylists.map((playlist) => [playlist.id, playlist]));
+        customPlaylists.forEach((playlist) => merged.set(playlist.id, playlist));
+        return Array.from(merged.values());
+      }
+      function renderPlaylistCards(query) {
+        const playlists = allPlaylists().filter((playlist) =>
+          [playlist.title, playlist.description].join(" ").toLocaleLowerCase().includes(query)
+        );
+        elements.count.textContent = `${playlists.length} ${playlists.length === 1 ? "playlist" : "playlists"}`;
+        elements.heading.textContent = "Playlists";
+        if (!playlists.length) {
+          const empty = document.createElement("div");
+          empty.className = "empty";
+          empty.innerHTML = `<strong>${query ? "No playlists found" : "No playlists yet"}</strong>${query ? "Try another word or clear your search." : "Your playlists will appear here."}`;
+          elements.grid.append(empty);
+          return;
+        }
+        playlists.forEach((playlist) => {
+          const card = document.createElement("article");
+          card.className = "card playlist-card";
+          const openButton = document.createElement("button");
+          openButton.type = "button";
+          openButton.className = "card-open";
+          openButton.setAttribute("aria-label", `Open playlist ${playlist.title}, ${playlist.prayerIds.length} prayers`);
+          openButton.innerHTML = `<h3 class="card-title">${escapeText(playlist.title)}</h3><p class="playlist-description">${escapeText(playlist.description || "A collection of prayers.")}</p><div class="card-bottom"><span class="category-badge">${playlist.prayerIds.length} ${playlist.prayerIds.length === 1 ? "prayer" : "prayers"}</span></div>`;
+          openButton.addEventListener("click", () => { activePlaylistId = playlist.id; renderCards(); });
+          card.append(openButton);
+          elements.grid.append(card);
         });
       }
       function renderCards() {
         const query = elements.search.value.trim().toLocaleLowerCase();
+        elements.grid.replaceChildren();
+        elements.clear.classList.toggle("visible", Boolean(elements.search.value));
+        const showingPlaylistCards = activeFilter === "Playlists" && !activePlaylistId;
+        $("playlistBack").hidden = activeFilter !== "Playlists" || !activePlaylistId;
+        if (showingPlaylistCards) {
+          renderPlaylistCards(query);
+          return;
+        }
+        const selectedPlaylist = activePlaylistId && allPlaylists().find((playlist) => playlist.id === activePlaylistId);
         const visible = allEntries().filter((entry) => {
-          const inFilter = activeFilter === "All" || (activeFilter === "Favorites" ? favorites.has(entry.id) : entry.category === activeFilter);
+          const inFilter = selectedPlaylist
+            ? selectedPlaylist.prayerIds.includes(entry.id)
+            : activeFilter === "All" || (activeFilter === "Favorites" ? favorites.has(entry.id) : activeFilter === "Playlists" || entry.category === activeFilter);
           const haystack = [entry.title, entry.deity, entry.category, entry.lyrics.join(" ")].join(" ").toLocaleLowerCase();
           return inFilter && (!query || haystack.includes(query));
         });
-        elements.grid.replaceChildren();
         elements.count.textContent = `${visible.length} ${visible.length === 1 ? "prayer" : "prayers"}`;
-        elements.heading.textContent = activeFilter === "All" ? "Your collection" : activeFilter === "Favorites" ? "Your favorites" : activeFilter;
-        elements.clear.classList.toggle("visible", Boolean(elements.search.value));
+        elements.heading.textContent = selectedPlaylist ? selectedPlaylist.title : activeFilter === "All" ? "Your collection" : activeFilter === "Favorites" ? "Your favorites" : activeFilter;
         if (!visible.length) {
           const empty = document.createElement("div");
           empty.className = "empty";
-          empty.innerHTML = `<strong>${query ? "No prayers found" : activeFilter === "Favorites" ? "No favorites yet" : "Nothing here just yet"}</strong>${query ? "Try another word or clear your search." : activeFilter === "Favorites" ? "Tap the heart on a prayer to keep it close." : "Your prayers will appear here."}`;
+          empty.innerHTML = `<strong>${query ? "No prayers found" : activeFilter === "Favorites" ? "No favorites yet" : "Nothing here just yet"}</strong>${query ? "Try another word or clear your search." : activeFilter === "Favorites" ? "Tap the heart on a prayer to keep it close." : selectedPlaylist ? "Add prayers to this playlist from the reader." : "Your prayers will appear here."}`;
           elements.grid.append(empty);
           return;
         }
@@ -544,6 +619,45 @@
           card.append(heart);
           elements.grid.append(card);
         });
+      }
+      function renderPlaylistChoices() {
+        const container = $("playlistChoices");
+        container.replaceChildren();
+        if (!customPlaylists.length) {
+          const empty = document.createElement("p");
+          empty.className = "backup-copy";
+          empty.textContent = "Create a playlist below, then add or remove this prayer any time.";
+          container.append(empty);
+          return;
+        }
+        customPlaylists.forEach((playlist) => {
+          const label = document.createElement("label");
+          label.className = "playlist-choice";
+          const checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.checked = playlist.prayerIds.includes(currentEntry.id);
+          checkbox.addEventListener("change", () => {
+            const next = customPlaylists.map((item) => item.id === playlist.id
+              ? { ...item, prayerIds: checkbox.checked
+                ? Array.from(new Set([...item.prayerIds, currentEntry.id]))
+                : item.prayerIds.filter((id) => id !== currentEntry.id) }
+              : item);
+            if (!saveStorage(STORAGE.customPlaylists, next)) { checkbox.checked = !checkbox.checked; return; }
+            customPlaylists = next;
+            renderCards();
+            renderPlaylistChoices();
+          });
+          const text = document.createElement("span");
+          text.textContent = `${playlist.title} (${playlist.prayerIds.length})`;
+          label.append(checkbox, text);
+          container.append(label);
+        });
+      }
+      function openPlaylistSheet() {
+        if (!currentEntry) return;
+        $("playlistForm").reset();
+        renderPlaylistChoices();
+        openOverlay(elements.playlistOverlay);
       }
       function showStatus(message) {
         elements.status.textContent = message;
@@ -855,6 +969,11 @@
         const next = customEntries.filter((entry) => entry.id !== id);
         if (!saveStorage(STORAGE.custom, next)) return;
         customEntries = next;
+        const playlistsWithoutPrayer = customPlaylists.map((playlist) => ({
+          ...playlist, prayerIds: playlist.prayerIds.filter((prayerId) => prayerId !== id)
+        }));
+        if (JSON.stringify(playlistsWithoutPrayer) !== JSON.stringify(customPlaylists) &&
+            saveStorage(STORAGE.customPlaylists, playlistsWithoutPrayer)) customPlaylists = playlistsWithoutPrayer;
         favorites.delete(id);
         saveStorage(STORAGE.favorites, Array.from(favorites));
         pendingDelete = null;
@@ -867,6 +986,22 @@
       $("backupOpen").addEventListener("click", () => openOverlay(elements.backupOverlay));
       $("readerBack").addEventListener("click", closeReader);
       $("readerFavorite").addEventListener("click", () => currentEntry && toggleFavorite(currentEntry.id));
+      $("playlistOpen").addEventListener("click", openPlaylistSheet);
+      $("playlistBack").addEventListener("click", () => { activePlaylistId = null; renderCards(); });
+      $("playlistForm").addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!currentEntry) return;
+        const title = $("playlistName").value.trim();
+        if (!title) return;
+        const playlist = { id: makeId().replace("custom-", "playlist-"), title, description: "", prayerIds: [currentEntry.id] };
+        const next = [...customPlaylists, playlist];
+        if (!saveStorage(STORAGE.customPlaylists, next)) return;
+        customPlaylists = next;
+        $("playlistForm").reset();
+        renderPlaylistChoices();
+        renderCards();
+        showStatus(`Added to ${title}`);
+      });
       $("readerEdit").addEventListener("click", () => {
         const entry = currentEntry && customEntries.find((item) => item.id === currentEntry.id);
         if (entry) openForm(entry);
