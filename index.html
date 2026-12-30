@@ -7,7 +7,7 @@
   <meta name="description" content="A calm, offline-friendly collection of aartis, chalisas, mantras, and prayers in Romanized Hindi.">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <title>Aarti Book — A little space for devotion</title>
+  <title>Simply Aarti — A little space for devotion</title>
   <style>
     :root {
       color-scheme: light;
@@ -221,7 +221,7 @@
       <path d="M27 72c12-8 23-12 33-12s21 4 33 12l-8 20H35l-8-20Z" fill="#E87A2B"/>
       <path d="M33 73c7 8 16 12 27 12s20-4 27-12M41 96h38M36 91h48" stroke="#C96118" stroke-width="3" stroke-linecap="round"/>
     </svg>
-    <span class="splash-title">Aarti Book</span>
+    <span class="splash-title">Simply Aarti</span>
   </div>
   <header class="topbar">
     <div class="topline">
@@ -234,7 +234,7 @@
             <path d="M11 28h10M7.4 25.3h17.2M6.3 20.2c2.4 2.6 5.6 4 9.7 4s7.3-1.4 9.7-4" stroke="#C96118" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
         </span>
-        <h1>Aarti Book</h1>
+        <h1>Simply Aarti</h1>
       </div>
       <button class="icon-button" id="backupOpen" type="button" aria-label="Backup and restore" title="Backup and restore">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8.2 8.2 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8.2 8.2 0 0 1-1.7-1l-1.7.7-1.4-2.4 1.4-1.1a7.2 7.2 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8.2 8.2 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8.2 8.2 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a7.2 7.2 0 0 1 0 2Z" transform="translate(-1 -1) scale(.92)"/></svg>
@@ -359,7 +359,7 @@
   <div class="overlay" id="installOverlay" role="presentation">
     <section class="sheet install-sheet" role="dialog" aria-modal="true" aria-labelledby="installTitle">
       <div class="handle" aria-hidden="true"></div>
-      <div class="sheet-head"><h2 id="installTitle">Add Aarti Book to your phone</h2><button class="close-sheet" type="button" data-close="installOverlay" aria-label="Not now">×</button></div>
+      <div class="sheet-head"><h2 id="installTitle">Add Simply Aarti to your phone</h2><button class="close-sheet" type="button" data-close="installOverlay" aria-label="Not now">×</button></div>
       <p class="backup-copy">Open it offline like a real app, full screen with no browser bar.</p>
       <p class="install-tip" id="installTip" hidden></p>
       <div class="form-buttons"><button class="secondary" id="installLater" type="button">Not now</button><button class="primary" id="installNow" type="button">Install App</button></div>
@@ -415,7 +415,7 @@
           const value = localStorage.getItem(key);
           return value === null ? fallback : JSON.parse(value);
         } catch (error) {
-          console.warn("Could not read saved Aarti Book data.", error);
+          console.warn("Could not read saved Simply Aarti data.", error);
           return fallback;
         }
       }
@@ -424,7 +424,7 @@
           localStorage.setItem(key, JSON.stringify(value));
           return true;
         } catch (error) {
-          console.error("Could not save Aarti Book data.", error);
+          console.error("Could not save Simply Aarti data.", error);
           showStatus("Could not save. Your device storage may be full or unavailable.");
           return false;
         }
@@ -1065,7 +1065,7 @@
         try {
           const parsed = JSON.parse(await file.text());
           const incoming = Array.isArray(parsed) ? parsed : parsed?.customEntries;
-          if (!Array.isArray(incoming) || !incoming.every(isValidEntry)) throw new Error("That file does not contain a valid Aarti Book backup.");
+          if (!Array.isArray(incoming) || !incoming.every(isValidEntry)) throw new Error("That file does not contain a valid Simply Aarti backup.");
           const merged = new Map(customEntries.map((entry) => [entry.id, entry]));
           incoming.forEach((entry) => merged.set(entry.id, normalizeEntry(entry)));
           const next = Array.from(merged.values());
@@ -1114,10 +1114,10 @@
             await promptEvent.prompt();
             const choice = await promptEvent.userChoice;
             if (choice?.outcome === "accepted") dismissInstallPrompt();
-            else if (!inSettings) showInstallTip("You can install Aarti Book any time from your browser menu.");
+            else if (!inSettings) showInstallTip("You can install Simply Aarti any time from your browser menu.");
           } catch (error) {
             console.warn("The install prompt could not be opened.", error);
-            showInstallTip("You can install Aarti Book any time from your browser menu.", inSettings);
+            showInstallTip("You can install Simply Aarti any time from your browser menu.", inSettings);
           }
           return;
         }
@@ -1144,7 +1144,7 @@
       });
       $("installInSettings").addEventListener("click", () => {
         closeOverlay(elements.backupOverlay);
-        if (isStandalone()) { showStatus("Aarti Book is already installed"); return; }
+        if (isStandalone()) { showStatus("Simply Aarti is already installed"); return; }
         $("installTip").hidden = true;
         openOverlay($("installOverlay"));
       });
