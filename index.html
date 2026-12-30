@@ -3,22 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#fffdf7">
+  <meta name="theme-color" content="#F7F1E8">
   <meta name="description" content="A calm, offline-friendly collection of aartis, chalisas, mantras, and prayers in Romanized Hindi.">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <title>Aarti Book — A little space for devotion</title>
   <style>
     :root {
       color-scheme: light;
-      --paper: #fffdf7;
-      --surface: #fff;
-      --ink: #1f1d18;
-      --muted: #6e6758;
-      --honey: #f5b700;
-      --honey-dark: #d99b00;
-      --soft: #fff4cc;
-      --border: rgba(245, 183, 0, .16);
-      --shadow: 0 8px 24px rgba(180, 140, 40, .08);
-      --radius: 22px;
+      --paper: #F7F1E8;
+      --surface: #FFFDF9;
+      --ink: #231B15;
+      --muted: #786759;
+      --honey: #E87A2B;
+      --honey-dark: #C96118;
+      --soft: #FDEBD9;
+      --border: rgba(217, 119, 43, .14);
+      --shadow: 0 8px 28px rgba(140, 82, 24, .08);
+      --radius: 24px;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
@@ -27,14 +29,23 @@
       -webkit-font-smoothing: antialiased;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--paper); color: var(--ink); min-width: 320px; }
+    body { margin: 0; background: radial-gradient(ellipse at 50% -18%, rgba(245, 207, 165, .5), transparent 55%), var(--paper); color: var(--ink); min-width: 320px; }
     button, input, select, textarea { font: inherit; }
     button { color: inherit; }
-    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid rgba(217, 155, 0, .55); outline-offset: 3px; }
+    .splash { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 18px; background: radial-gradient(circle at 50% 43%, rgba(232,122,43,.16), transparent 28%), var(--paper); opacity: 1; transition: opacity .45s ease, visibility .45s ease; }
+    .splash[hidden] { display: none; }
+    .splash.leaving { opacity: 0; visibility: hidden; pointer-events: none; }
+    .splash-art { width: 118px; height: 118px; filter: drop-shadow(0 0 25px rgba(232,122,43,.24)); }
+    .splash-title { color: var(--ink); font-size: 25px; font-weight: 680; letter-spacing: -.7px; opacity: 0; animation: title-arrive .55s .16s ease forwards; }
+    .splash-flame { transform-origin: 50% 77%; animation: flame-flicker .65s ease-in-out infinite alternate; }
+    @keyframes flame-flicker { from { transform: rotate(-5deg) scale(.94); opacity: .8; } to { transform: rotate(5deg) scale(1.05); opacity: 1; } }
+    @keyframes title-arrive { to { opacity: 1; transform: translateY(0); } }
+    .splash-title { transform: translateY(5px); }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid rgba(201, 97, 24, .5); outline-offset: 3px; }
     .topbar {
       position: sticky; top: 0; z-index: 5; padding: calc(12px + var(--safe-top)) max(20px, env(safe-area-inset-right, 0px)) 14px max(20px, env(safe-area-inset-left, 0px));
-      background: rgba(255, 253, 247, .84); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid rgba(245, 183, 0, .1);
+      background: rgba(247, 241, 232, .8); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(217, 119, 43, .1);
     }
     .topline { max-width: 1080px; margin: auto; display: flex; align-items: center; gap: 12px; }
     .brand { display: flex; align-items: center; gap: 10px; min-width: 0; margin-right: auto; }
@@ -50,7 +61,7 @@
     .search-wrap svg { position: absolute; top: 50%; left: 16px; transform: translateY(-50%); color: #8e8778; pointer-events: none; }
     .search { height: 48px; width: 100%; padding: 0 48px 0 45px; border: 1px solid rgba(120, 100, 50, .1); background: #fff; border-radius: 999px; box-shadow: inset 0 1px 3px rgba(80, 60, 20, .025); color: var(--ink); }
     .search::placeholder { color: #938b7c; }
-    .clear-search { position: absolute; top: 4px; right: 4px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); font-size: 24px; cursor: pointer; display: none; }
+    .clear-search { position: absolute; top: 2px; right: 2px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); font-size: 24px; cursor: pointer; display: none; }
     .clear-search.visible { display: grid; place-items: center; }
     main { max-width: 1080px; margin: 0 auto; padding: 20px max(20px, env(safe-area-inset-right, 0px)) calc(42px + var(--safe-bottom)) max(20px, env(safe-area-inset-left, 0px)); }
     .intro { padding: 8px 2px 18px; }
@@ -58,8 +69,8 @@
     .intro p:last-child { color: var(--muted); margin: 0; font-size: 15px; line-height: 1.55; }
     .filters { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px 1px 16px; margin: 0 -1px; }
     .filters::-webkit-scrollbar { display: none; }
-    .filter { min-height: 42px; white-space: nowrap; border: 1px solid rgba(120, 100, 50, .12); background: rgba(255,255,255,.82); border-radius: 999px; padding: 0 16px; color: var(--muted); font-weight: 620; font-size: 14px; cursor: pointer; transition: background .18s, color .18s, transform .16s; }
-    .filter.active { background: var(--honey); color: #382800; border-color: var(--honey); }
+    .filter { min-height: 44px; white-space: nowrap; border: 1px solid rgba(120, 100, 50, .12); background: rgba(255,255,255,.82); border-radius: 999px; padding: 0 16px; color: var(--muted); font-weight: 620; font-size: 14px; cursor: pointer; transition: background .18s, color .18s, transform .16s; }
+    .filter.active { background: var(--honey); color: var(--ink); border-color: var(--honey); }
     .filter:active { transform: scale(.98); }
     .section-label { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 4px 2px 12px; }
     .section-label h2 { font-size: 17px; margin: 0; letter-spacing: -.2px; }
@@ -72,66 +83,70 @@
     .card-title { font-size: 19px; line-height: 1.28; letter-spacing: -.35px; font-weight: 700; padding-right: 38px; margin: 0 0 5px; }
     .deity { color: var(--muted); font-size: 14px; margin: 0; }
     .card-bottom { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 16px; }
-    .category-badge { border-radius: 999px; background: #fff7dc; color: #785600; padding: 5px 10px; font-size: 11px; font-weight: 700; }
-    .custom-badge { color: #6d5940; background: #f5f0e5; }
-    .favorite { position: absolute; z-index: 1; right: 12px; top: 12px; width: 42px; height: 42px; display: grid; place-items: center; border: 0; background: transparent; color: #9a9284; border-radius: 50%; cursor: pointer; }
-    .favorite[aria-pressed="true"] { color: #dc8c38; }
-    .favorite:hover { background: #fff8e4; }
+    .category-badge { border-radius: 999px; background: var(--soft); color: #874412; padding: 5px 10px; font-size: 11px; font-weight: 700; }
+    .custom-badge { color: #6d5940; background: #f3e8da; }
+    .favorite { position: absolute; z-index: 1; right: 12px; top: 12px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: transparent; color: #9a9284; border-radius: 50%; cursor: pointer; }
+    .favorite[aria-pressed="true"] { color: var(--honey-dark); }
+    .favorite:hover { background: var(--soft); }
     .empty { grid-column: 1/-1; padding: 44px 20px; text-align: center; color: var(--muted); border: 1px dashed rgba(120,100,50,.2); border-radius: var(--radius); }
     .empty strong { color: var(--ink); display: block; font-size: 17px; margin-bottom: 5px; }
     .footer-note { text-align: center; color: #938b7c; font-size: 12px; margin: 27px 0 4px; }
-    .reader { position: fixed; inset: 0; z-index: 10; background: var(--paper); display: none; flex-direction: column; overflow: hidden; }
+    .reader { position: fixed; inset: 0; z-index: 10; background: radial-gradient(ellipse at 50% -18%, rgba(245, 207, 165, .35), transparent 55%), var(--paper); display: none; flex-direction: column; overflow: hidden; }
     .reader.open { display: flex; }
-    .reader-top { position: sticky; top: 0; z-index: 2; background: rgba(255,253,247,.88); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); padding: calc(10px + var(--safe-top)) max(16px, env(safe-area-inset-right,0px)) 12px max(16px, env(safe-area-inset-left,0px)); border-bottom: 1px solid rgba(245,183,0,.12); }
+    .reader-top { position: sticky; top: 0; z-index: 2; background: rgba(247,241,232,.84); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); padding: calc(10px + var(--safe-top)) max(16px, env(safe-area-inset-right,0px)) 12px max(16px, env(safe-area-inset-left,0px)); border-bottom: 1px solid rgba(217,119,43,.12); }
     .reader-topline { max-width: 760px; margin: auto; display: flex; align-items: center; gap: 9px; }
     .back-button { width: 44px; height: 44px; }
     .reader-head { min-width: 0; flex: 1; }
     .reader-head h2 { font-size: 17px; line-height: 1.2; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
     .reader-head p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
     .reader-actions { display: flex; gap: 3px; }
-    .reader-actions .icon-button { width: 42px; height: 42px; border-color: transparent; box-shadow: none; background: transparent; }
+    .reader-actions .icon-button { width: 44px; height: 44px; border-color: transparent; box-shadow: none; background: transparent; }
     .reader-tools { max-width: 760px; margin: 9px auto 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .font-tools { display: flex; align-items: center; gap: 6px; }
-    .font-button { min-width: 42px; height: 38px; border: 1px solid rgba(120,100,50,.13); background: #fff; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .font-button { min-width: 44px; height: 44px; border: 1px solid rgba(120,100,50,.13); background: var(--surface); border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; }
     .font-button:disabled { opacity: .4; cursor: default; }
     .reader-toggles { display: flex; align-items: center; gap: 12px; }
-    .switch-label { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); white-space: nowrap; cursor: pointer; }
+    .switch-label { display: flex; align-items: center; justify-content: center; min-height: 44px; gap: 6px; font-size: 12px; color: var(--muted); white-space: nowrap; cursor: pointer; }
     .switch-label input { position: absolute; opacity: 0; width: 1px; height: 1px; }
     .switch { width: 34px; height: 20px; border-radius: 999px; background: #ddd8cb; position: relative; transition: background .2s; }
     .switch::after { content: ""; position: absolute; width: 16px; height: 16px; left: 2px; top: 2px; border-radius: 50%; background: white; box-shadow: 0 1px 3px #0002; transition: transform .2s; }
     .switch-label input:checked + .switch { background: var(--honey); }
     .switch-label input:disabled + .switch { opacity: .48; }
     .switch-label input:checked + .switch::after { transform: translateX(14px); }
-    .switch-label input:focus-visible + .switch { outline: 3px solid rgba(217,155,0,.55); outline-offset: 2px; }
+    .switch-label input:focus-visible + .switch { outline: 3px solid rgba(201,97,24,.5); outline-offset: 2px; }
     .reader-scroll { overflow: auto; overscroll-behavior: contain; flex: 1; padding: 23px max(24px, env(safe-area-inset-right,0px)) calc(42px + var(--safe-bottom)) max(24px, env(safe-area-inset-left,0px)); }
     .reader-content { max-width: 700px; margin: 0 auto; }
     .reader-content h1 { font-size: clamp(28px, 7vw, 38px); line-height: 1.15; margin: 0 0 7px; letter-spacing: -1px; }
     .reader-deity { margin: 0 0 21px; color: var(--muted); font-size: 15px; }
-    .meaning-box { display: none; background: #fff6d9; border: 1px solid rgba(245,183,0,.22); border-radius: 18px; padding: 15px 17px; margin: 0 0 23px; color: #514324; line-height: 1.65; }
+    .meaning-box { display: none; background: #FDEBD9; border: 1px solid rgba(217,119,43,.2); border-radius: 18px; padding: 15px 17px; margin: 0 0 23px; color: #51341F; line-height: 1.65; }
     .meaning-box.visible { display: block; }
-    .meaning-box strong { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .8px; color: #876300; margin-bottom: 4px; }
-    .lyrics { font-size: 20px; line-height: 1.8; letter-spacing: .01em; }
+    .meaning-box strong { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .8px; color: #A14E18; margin-bottom: 4px; }
+    .lyrics { font-size: 20px; line-height: 1.8; letter-spacing: .01em; padding-bottom: 50vh; }
     .stanza { margin: 0 0 23px; white-space: pre-line; }
     .stanza-label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--honey-dark); font-weight: 700; margin-bottom: 8px; }
-    .pronunciation-box { display: none; background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 14px; margin: 0 0 20px; }
+    .lyric-line { display: block; width: 100%; padding: 5px 0; margin: 0; border: 0; background: transparent; color: var(--muted); font-size: inherit; line-height: inherit; letter-spacing: inherit; font-weight: 450; text-align: left; opacity: .38; transform: scale(1); transform-origin: left center; transition: opacity .25s ease, transform .25s ease, color .25s ease; cursor: pointer; }
+    .lyric-line.active { color: #231B15; font-weight: 650; opacity: 1; transform: scale(1.04); }
+    .lyric-line:focus-visible { outline-offset: -2px; border-radius: 5px; }
+    .lyric-section { margin: 0 0 20px; }
+    .pronunciation-box { display: none; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 14px; margin: 0 0 20px; }
     .pronunciation-box.visible { display: block; }
     .pronunciation-box strong { font-size: 12px; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); }
     .pronunciation-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
-    .pronunciation-chip { border-radius: 999px; padding: 6px 10px; background: #fff6db; color: #594410; font-size: 12px; }
+    .pronunciation-chip { border-radius: 999px; padding: 6px 10px; background: var(--soft); color: #633914; font-size: 12px; }
     .pronunciation-chip b { font-weight: 700; }
-    .reader-edit { margin-top: 8px; border: 1px solid var(--border); background: #fff; color: #765500; border-radius: 13px; min-height: 43px; padding: 0 15px; font-weight: 650; cursor: pointer; }
+    .reader-edit { margin-top: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--honey-dark); border-radius: 13px; min-height: 44px; padding: 0 15px; font-weight: 650; cursor: pointer; }
     .overlay { position: fixed; inset: 0; z-index: 20; display: none; align-items: flex-end; justify-content: center; background: rgba(31,29,24,.34); padding-top: 20px; }
     .overlay.open { display: flex; animation: fade-in .16s ease-out; }
     @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
-    .sheet { width: min(100%, 560px); max-height: min(92dvh, 850px); overflow: auto; overscroll-behavior: contain; border-radius: 26px 26px 0 0; background: #fff; padding: 10px 22px calc(24px + var(--safe-bottom)); box-shadow: 0 -16px 48px rgba(55,43,14,.18); animation: sheet-up .22s ease-out; }
+    .sheet { width: min(100%, 560px); max-height: min(92dvh, 850px); overflow: auto; overscroll-behavior: contain; border: 1px solid var(--border); border-radius: 26px 26px 0 0; background: var(--surface); padding: 10px 22px calc(24px + var(--safe-bottom)); box-shadow: 0 -16px 48px rgba(55,43,14,.18); animation: sheet-up .22s ease-out; }
     @keyframes sheet-up { from { transform: translateY(28px); opacity: .85; } to { transform: translateY(0); opacity: 1; } }
     .handle { width: 38px; height: 5px; border-radius: 5px; background: #ddd8cc; margin: 2px auto 17px; }
     .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 17px; }
     .sheet-head h2 { font-size: 22px; letter-spacing: -.5px; margin: 0; }
-    .close-sheet { width: 40px; height: 40px; border: 0; border-radius: 50%; background: #f7f5ef; cursor: pointer; display: grid; place-items: center; font-size: 22px; color: var(--muted); }
+    .close-sheet { width: 44px; height: 44px; border: 0; border-radius: 50%; background: #f3e8da; cursor: pointer; display: grid; place-items: center; font-size: 22px; color: var(--muted); }
     .field { display: block; margin: 0 0 14px; }
     .field > span { display: block; margin: 0 0 6px; font-weight: 650; font-size: 13px; color: #403b31; }
-    .field input, .field select, .field textarea { display: block; width: 100%; border: 1px solid rgba(120,100,50,.18); border-radius: 13px; padding: 12px 13px; background: #fffefa; color: var(--ink); }
+    .field input, .field select, .field textarea { display: block; width: 100%; border: 1px solid rgba(120,100,50,.18); border-radius: 13px; padding: 12px 13px; background: #fffaf4; color: var(--ink); }
     .field textarea { min-height: 164px; resize: vertical; line-height: 1.55; }
     .field textarea.notes { min-height: 78px; }
     .field input::placeholder, .field textarea::placeholder { color: #aaa291; }
@@ -140,14 +155,20 @@
     .form-error:empty { display: none; }
     .form-buttons { display: flex; gap: 9px; margin-top: 17px; }
     .primary, .secondary, .danger { min-height: 47px; border-radius: 14px; border: 0; padding: 0 17px; font-weight: 700; cursor: pointer; }
-    .primary { flex: 1; background: var(--honey); color: #382800; }
+    .primary { flex: 1; background: var(--honey); color: var(--ink); }
     .secondary { background: #f5f2e9; color: #4c4639; }
-    .danger { background: #fff0ed; color: #a83220; }
+    .danger { background: #fbe8e2; color: #a83220; }
     .primary:active, .secondary:active, .danger:active { transform: scale(.98); }
     .backup-copy { color: var(--muted); font-size: 14px; line-height: 1.55; margin: -5px 0 18px; }
     .backup-actions { display: grid; gap: 10px; }
-    .backup-actions button { min-height: 52px; border-radius: 15px; border: 1px solid var(--border); background: #fffdf7; display: flex; align-items: center; gap: 11px; padding: 0 15px; font-weight: 650; text-align: left; cursor: pointer; }
-    .backup-actions button:hover { background: #fff9e6; }
+    .backup-actions button { min-height: 52px; border-radius: 15px; border: 1px solid var(--border); background: var(--surface); display: flex; align-items: center; gap: 11px; padding: 0 15px; font-weight: 650; text-align: left; cursor: pointer; }
+    .backup-actions button:hover { background: var(--soft); }
+    .install-tip { margin: 12px 2px 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .install-sheet .sheet-head { margin-bottom: 8px; }
+    .install-sheet .backup-copy { margin: 0 0 18px; }
+    .install-sheet .form-buttons { margin-top: 0; }
+    .install-sheet .primary { flex: 1.2; }
+    .install-sheet .secondary { flex: 1; }
     .status { position: fixed; z-index: 40; bottom: calc(18px + var(--safe-bottom)); left: 50%; transform: translateX(-50%) translateY(15px); max-width: calc(100vw - 32px); padding: 11px 16px; border-radius: 999px; color: #fff; background: #28251e; box-shadow: 0 5px 20px #0003; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; text-align: center; }
     .status.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
@@ -171,15 +192,28 @@
   </style>
 </head>
 <body>
+  <div class="splash" id="startupSplash" aria-hidden="true">
+    <svg class="splash-art" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+      <circle cx="60" cy="58" r="44" fill="url(#diyaGlow)"/>
+      <defs><radialGradient id="diyaGlow"><stop stop-color="#E87A2B" stop-opacity=".25"/><stop offset="1" stop-color="#E87A2B" stop-opacity="0"/></radialGradient></defs>
+      <g class="splash-flame">
+        <path d="M60 14c9 12 12 21 5 31-2 3-4 5-5 9-2-4-4-6-6-9-7-10-4-19 6-31Z" fill="#E87A2B"/>
+        <path d="M60 31c4 6 5 10 2 15-1 2-2 3-2 5-1-2-2-3-3-5-3-5-2-9 3-15Z" fill="#F6C47F"/>
+      </g>
+      <path d="M27 72c12-8 23-12 33-12s21 4 33 12l-8 20H35l-8-20Z" fill="#E87A2B"/>
+      <path d="M33 73c7 8 16 12 27 12s20-4 27-12M41 96h38M36 91h48" stroke="#C96118" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <span class="splash-title">Aarti Book</span>
+  </div>
   <header class="topbar">
     <div class="topline">
       <div class="brand">
         <span class="brand-icon" aria-hidden="true">
           <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
-            <path d="M16 3.2c1.9 4.3 1.9 6.7 0 8.5-2-1.8-2-4.2 0-8.5Z" fill="#F5B700"/>
-            <path d="M16 10.2c.9-2 2.4-3 3.9-3.1-.1 2.5-1.3 4.2-3.9 5.1-2.6-.9-3.8-2.6-3.9-5.1 1.5.1 3 1.1 3.9 3.1Z" fill="#F8CC4E"/>
-            <path d="M4.6 20.1c4.1-2 7.7-3 11.4-3s7.3 1 11.4 3l-2.1 5.2H6.7l-2.1-5.2Z" fill="#F5B700"/>
-            <path d="M11 28h10M7.4 25.3h17.2M6.3 20.2c2.4 2.6 5.6 4 9.7 4s7.3-1.4 9.7-4" stroke="#D99B00" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M16 3.2c1.9 4.3 1.9 6.7 0 8.5-2-1.8-2-4.2 0-8.5Z" fill="#E87A2B"/>
+            <path d="M16 10.2c.9-2 2.4-3 3.9-3.1-.1 2.5-1.3 4.2-3.9 5.1-2.6-.9-3.8-2.6-3.9-5.1 1.5.1 3 1.1 3.9 3.1Z" fill="#F6C47F"/>
+            <path d="M4.6 20.1c4.1-2 7.7-3 11.4-3s7.3 1 11.4 3l-2.1 5.2H6.7l-2.1-5.2Z" fill="#E87A2B"/>
+            <path d="M11 28h10M7.4 25.3h17.2M6.3 20.2c2.4 2.6 5.6 4 9.7 4s7.3-1.4 9.7-4" stroke="#C96118" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
         </span>
         <h1>Aarti Book</h1>
@@ -264,12 +298,14 @@
   <div class="overlay" id="backupOverlay" role="presentation">
     <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="backupTitle">
       <div class="handle" aria-hidden="true"></div>
-      <div class="sheet-head"><h2 id="backupTitle">Your collection</h2><button class="close-sheet" type="button" data-close="backupOverlay" aria-label="Close">×</button></div>
+      <div class="sheet-head"><h2 id="backupTitle">Settings &amp; collection</h2><button class="close-sheet" type="button" data-close="backupOverlay" aria-label="Close">×</button></div>
       <p class="backup-copy">Keep a copy of your custom prayers, or bring them along from another device. Imported prayers merge with your collection by ID.</p>
       <div class="backup-actions">
+        <button id="installInSettings" type="button"><span aria-hidden="true">⌂</span> Install App</button>
         <button id="exportButton" type="button"><span aria-hidden="true">↗</span> Export custom prayers as JSON</button>
         <button id="importButton" type="button"><span aria-hidden="true">↙</span> Import prayers from JSON</button>
       </div>
+      <p class="install-tip" id="settingsInstallTip" hidden></p>
       <input id="importFile" type="file" accept=".json,application/json" hidden>
     </section>
   </div>
@@ -280,6 +316,15 @@
       <div class="sheet-head"><h2 id="confirmTitle">Delete this prayer?</h2><button class="close-sheet" type="button" data-close="confirmOverlay" aria-label="Cancel">×</button></div>
       <p class="backup-copy" id="confirmMessage">This custom prayer will be removed from this device.</p>
       <div class="form-buttons"><button class="secondary" type="button" data-close="confirmOverlay">Keep it</button><button class="danger" id="confirmDelete" type="button">Delete prayer</button></div>
+    </section>
+  </div>
+  <div class="overlay" id="installOverlay" role="presentation">
+    <section class="sheet install-sheet" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+      <div class="handle" aria-hidden="true"></div>
+      <div class="sheet-head"><h2 id="installTitle">Add Aarti Book to your phone</h2><button class="close-sheet" type="button" data-close="installOverlay" aria-label="Not now">×</button></div>
+      <p class="backup-copy">Open it offline like a real app, full screen with no browser bar.</p>
+      <p class="install-tip" id="installTip" hidden></p>
+      <div class="form-buttons"><button class="secondary" id="installLater" type="button">Not now</button><button class="primary" id="installNow" type="button">Install App</button></div>
     </section>
   </div>
   <div class="status" id="status" role="status" aria-live="polite"></div>
@@ -400,6 +445,7 @@
         }
       ];
       const STORAGE = { custom: "aartibook.custom.v1", favorites: "aartibook.favorites.v1", font: "aartibook.fontsize.v1" };
+      const SESSION = { splash: "aartibook.splash.seen", install: "aartibook.install.dismissed" };
       const categories = ["All", "Aarti", "Chalisa", "Mantra & Shloka", "Favorites"];
       const $ = (id) => document.getElementById(id);
       const elements = {
@@ -421,6 +467,9 @@
       let editingId = null;
       let pendingDelete = null;
       let statusTimer;
+      let deferredInstallPrompt = null;
+      let activeLyricLine = null;
+      let focusFrame = 0;
       let fontSize = Number(readStorage(STORAGE.font, 20));
       if (!Number.isFinite(fontSize)) fontSize = 20;
       fontSize = Math.min(30, Math.max(16, fontSize));
@@ -531,6 +580,51 @@
         elements.readerFavorite.setAttribute("aria-pressed", String(saved));
         elements.readerFavorite.setAttribute("aria-label", saved ? "Remove from favorites" : "Add to favorites");
       }
+      function setActiveLyricLine(line) {
+        if (activeLyricLine === line) return;
+        activeLyricLine?.classList.remove("active");
+        activeLyricLine = line;
+        activeLyricLine?.classList.add("active");
+      }
+      function updateActiveLyricLine() {
+        if (!elements.reader.classList.contains("open")) return;
+        const lines = elements.lyrics.querySelectorAll(".lyric-line");
+        if (!lines.length) return;
+        const viewport = $("readerScroll").getBoundingClientRect();
+        const center = viewport.top + viewport.height / 2;
+        let closest = null;
+        let distance = Infinity;
+        lines.forEach((line) => {
+          const rect = line.getBoundingClientRect();
+          const nextDistance = Math.abs(rect.top + rect.height / 2 - center);
+          if (nextDistance < distance) { closest = line; distance = nextDistance; }
+        });
+        setActiveLyricLine(closest);
+      }
+      function scheduleActiveLyricLine() {
+        if (focusFrame) return;
+        focusFrame = requestAnimationFrame(() => { focusFrame = 0; updateActiveLyricLine(); });
+      }
+      function centerFirstLyricLine() {
+        const first = elements.lyrics.querySelector(".lyric-line");
+        const scroller = $("readerScroll");
+        if (!first || !scroller.clientHeight) return;
+        elements.lyrics.style.paddingTop = "0px";
+        elements.lyrics.style.paddingBottom = `${Math.ceil(scroller.clientHeight / 2)}px`;
+        const viewport = scroller.getBoundingClientRect();
+        const line = first.getBoundingClientRect();
+        const gap = viewport.top + viewport.height / 2 - (line.top + line.height / 2);
+        elements.lyrics.style.paddingTop = `${Math.max(0, Math.ceil(gap))}px`;
+        scheduleActiveLyricLine();
+      }
+      function scrollLyricLineToCenter(line) {
+        const scroller = $("readerScroll");
+        const viewport = scroller.getBoundingClientRect();
+        const lineRect = line.getBoundingClientRect();
+        const top = scroller.scrollTop + lineRect.top + lineRect.height / 2 - viewport.top - viewport.height / 2;
+        setActiveLyricLine(line);
+        scroller.scrollTo({ top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      }
       function openReader(entry) {
         currentEntry = entry;
         elements.readerTitle.textContent = entry.title;
@@ -552,19 +646,32 @@
           elements.pronunciationList.append(chip);
         });
         elements.lyrics.replaceChildren();
-        entry.lyrics.forEach((stanza, index) => {
-          const block = document.createElement("p");
-          block.className = "stanza";
+        activeLyricLine = null;
+        entry.lyrics.forEach((stanza) => {
+          const section = document.createElement("div");
+          section.className = "lyric-section";
+          let lines = stanza.split("\n");
           if (entry.id === "hanuman-chalisa") {
             const newline = stanza.indexOf("\n");
             if (newline > -1 && stanza.startsWith("॥")) {
               const label = document.createElement("span");
               label.className = "stanza-label";
               label.textContent = stanza.slice(0, newline);
-              block.append(label, document.createTextNode(stanza.slice(newline + 1)));
-            } else block.textContent = stanza;
-          } else block.textContent = stanza;
-          elements.lyrics.append(block);
+              section.append(label);
+              lines = stanza.slice(newline + 1).split("\n");
+            }
+          }
+          lines.forEach((text) => {
+            if (!text.trim()) return;
+            const line = document.createElement("button");
+            line.type = "button";
+            line.className = "lyric-line";
+            line.textContent = text;
+            line.setAttribute("aria-label", `Focus line: ${text}`);
+            line.addEventListener("click", () => scrollLyricLineToCenter(line));
+            section.append(line);
+          });
+          elements.lyrics.append(section);
         });
         elements.lyrics.style.fontSize = `${fontSize}px`;
         $("fontDown").disabled = fontSize <= 16;
@@ -576,6 +683,7 @@
         elements.reader.setAttribute("aria-hidden", "false");
         document.body.style.overflow = "hidden";
         $("readerScroll").scrollTop = 0;
+        requestAnimationFrame(centerFirstLyricLine);
         $("readerBack").focus({ preventScroll: true });
       }
       function closeReader() {
@@ -592,6 +700,7 @@
           elements.lyrics.style.fontSize = `${fontSize}px`;
           $("fontDown").disabled = fontSize <= 16;
           $("fontUp").disabled = fontSize >= 30;
+          scheduleActiveLyricLine();
         }
       }
       function openOverlay(overlay) {
@@ -684,8 +793,18 @@
       });
       $("fontDown").addEventListener("click", () => setFontSize(fontSize - 1));
       $("fontUp").addEventListener("click", () => setFontSize(fontSize + 1));
-      $("meaningToggle").addEventListener("change", (event) => elements.meaning.classList.toggle("visible", event.target.checked));
-      $("pronounceToggle").addEventListener("change", (event) => elements.pronunciation.classList.toggle("visible", event.target.checked));
+      $("meaningToggle").addEventListener("change", (event) => {
+        elements.meaning.classList.toggle("visible", event.target.checked);
+        scheduleActiveLyricLine();
+      });
+      $("pronounceToggle").addEventListener("change", (event) => {
+        elements.pronunciation.classList.toggle("visible", event.target.checked);
+        scheduleActiveLyricLine();
+      });
+      $("readerScroll").addEventListener("scroll", scheduleActiveLyricLine, { passive: true });
+      window.addEventListener("resize", () => {
+        if (elements.reader.classList.contains("open")) scheduleActiveLyricLine();
+      });
       elements.search.addEventListener("input", renderCards);
       elements.clear.addEventListener("click", () => { elements.search.value = ""; renderCards(); elements.search.focus(); });
       document.querySelectorAll("[data-close]").forEach((button) => button.addEventListener("click", () => closeOverlay($(button.dataset.close))));
@@ -730,8 +849,99 @@
         }
       });
 
+      function getSessionFlag(key) {
+        try { return sessionStorage.getItem(key) === "true"; }
+        catch (error) { console.warn("Session preferences are unavailable.", error); return false; }
+      }
+      function setSessionFlag(key) {
+        try { sessionStorage.setItem(key, "true"); }
+        catch (error) { console.warn("Could not save this session preference.", error); }
+      }
+      function isStandalone() {
+        return window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+      }
+      function showInstallTip(text, inSettings = false) {
+        const tip = $(inSettings ? "settingsInstallTip" : "installTip");
+        tip.textContent = text;
+        tip.hidden = false;
+      }
+      function dismissInstallPrompt() {
+        setSessionFlag(SESSION.install);
+        closeOverlay($("installOverlay"));
+      }
+      function tryFullscreen() {
+        try {
+          const result = document.documentElement.requestFullscreen?.();
+          result?.catch(() => {});
+        } catch { /* Fullscreen is optional and may be blocked by the browser. */ }
+      }
+      async function installApp(inSettings = false) {
+        if (deferredInstallPrompt) {
+          const promptEvent = deferredInstallPrompt;
+          deferredInstallPrompt = null;
+          try {
+            await promptEvent.prompt();
+            const choice = await promptEvent.userChoice;
+            if (choice?.outcome === "accepted") dismissInstallPrompt();
+            else if (!inSettings) showInstallTip("You can install Aarti Book any time from your browser menu.");
+          } catch (error) {
+            console.warn("The install prompt could not be opened.", error);
+            showInstallTip("You can install Aarti Book any time from your browser menu.", inSettings);
+          }
+          return;
+        }
+        const isAppleMobile = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+          (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+        showInstallTip(isAppleMobile ? "Tap Share → Add to Home Screen" : "Use your browser’s menu to install this app.", inSettings);
+      }
+      function afterSplash() {
+        $("startupSplash").classList.add("leaving");
+        setTimeout(() => {
+          $("startupSplash").hidden = true;
+          if (!isStandalone() && !getSessionFlag(SESSION.install)) openOverlay($("installOverlay"));
+        }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 20 : 460);
+      }
+      window.addEventListener("beforeinstallprompt", (event) => {
+        event.preventDefault();
+        deferredInstallPrompt = event;
+      });
+      window.addEventListener("appinstalled", dismissInstallPrompt);
+      $("installNow").addEventListener("click", () => installApp());
+      $("installLater").addEventListener("click", () => {
+        dismissInstallPrompt();
+        tryFullscreen();
+      });
+      $("installInSettings").addEventListener("click", () => {
+        closeOverlay(elements.backupOverlay);
+        if (isStandalone()) { showStatus("Aarti Book is already installed"); return; }
+        $("installTip").hidden = true;
+        openOverlay($("installOverlay"));
+      });
+      document.querySelectorAll("[data-close]").forEach((button) => button.addEventListener("click", () => {
+        if (button.dataset.close === "installOverlay") setSessionFlag(SESSION.install);
+      }));
+      $("installOverlay").addEventListener("click", (event) => {
+        if (event.target === $("installOverlay")) setSessionFlag(SESSION.install);
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && $("installOverlay").classList.contains("open")) setSessionFlag(SESSION.install);
+      });
+      if ("serviceWorker" in navigator && location.protocol !== "file:") {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch((error) => console.warn("Offline support could not be registered.", error));
+        });
+      }
+
       renderFilters();
       renderCards();
+      const splash = $("startupSplash");
+      if (getSessionFlag(SESSION.splash)) {
+        splash.hidden = true;
+        if (!isStandalone() && !getSessionFlag(SESSION.install)) openOverlay($("installOverlay"));
+      } else {
+        setSessionFlag(SESSION.splash);
+        setTimeout(afterSplash, matchMedia("(prefers-reduced-motion: reduce)").matches ? 25 : 1400);
+      }
     })();
   </script>
 </body>
