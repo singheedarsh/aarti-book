@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fffdf7">
+  <meta name="description" content="A calm, offline-friendly collection of aartis, chalisas, mantras, and prayers in Romanized Hindi.">
+  <title>Aarti Book — A little space for devotion</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fffdf7;
+      --surface: #fff;
+      --ink: #1f1d18;
+      --muted: #6e6758;
+      --honey: #f5b700;
+      --honey-dark: #d99b00;
+      --soft: #fff4cc;
+      --border: rgba(245, 183, 0, .16);
+      --shadow: 0 8px 24px rgba(180, 140, 40, .08);
+      --radius: 22px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); min-width: 320px; }
+    button, input, select, textarea { font: inherit; }
+    button { color: inherit; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid rgba(217, 155, 0, .55); outline-offset: 3px; }
+    .topbar {
+      position: sticky; top: 0; z-index: 5; padding: calc(12px + var(--safe-top)) max(20px, env(safe-area-inset-right, 0px)) 14px max(20px, env(safe-area-inset-left, 0px));
+      background: rgba(255, 253, 247, .84); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(245, 183, 0, .1);
+    }
+    .topline { max-width: 1080px; margin: auto; display: flex; align-items: center; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; margin-right: auto; }
+    .brand-icon { display: grid; place-items: center; color: var(--honey-dark); flex: 0 0 auto; }
+    h1 { font-size: clamp(24px, 5vw, 29px); line-height: 1.1; letter-spacing: -.8px; margin: 0; font-weight: 720; }
+    .icon-button, .back-button {
+      display: grid; place-items: center; border: 1px solid var(--border); background: var(--surface); width: 46px; height: 46px; flex: 0 0 auto;
+      border-radius: 50%; cursor: pointer; box-shadow: 0 3px 12px rgba(180, 140, 40, .05); transition: transform .16s, background .16s;
+    }
+    .icon-button:active, .back-button:active, .card:active { transform: scale(.98); }
+    .plus { color: var(--honey-dark); }
+    .search-wrap { max-width: 1080px; margin: 14px auto 0; position: relative; }
+    .search-wrap svg { position: absolute; top: 50%; left: 16px; transform: translateY(-50%); color: #8e8778; pointer-events: none; }
+    .search { height: 48px; width: 100%; padding: 0 48px 0 45px; border: 1px solid rgba(120, 100, 50, .1); background: #fff; border-radius: 999px; box-shadow: inset 0 1px 3px rgba(80, 60, 20, .025); color: var(--ink); }
+    .search::placeholder { color: #938b7c; }
+    .clear-search { position: absolute; top: 4px; right: 4px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); font-size: 24px; cursor: pointer; display: none; }
+    .clear-search.visible { display: grid; place-items: center; }
+    main { max-width: 1080px; margin: 0 auto; padding: 20px max(20px, env(safe-area-inset-right, 0px)) calc(42px + var(--safe-bottom)) max(20px, env(safe-area-inset-left, 0px)); }
+    .intro { padding: 8px 2px 18px; }
+    .eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: 1.35px; font-weight: 700; color: var(--honey-dark); margin: 0 0 6px; }
+    .intro p:last-child { color: var(--muted); margin: 0; font-size: 15px; line-height: 1.55; }
+    .filters { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px 1px 16px; margin: 0 -1px; }
+    .filters::-webkit-scrollbar { display: none; }
+    .filter { min-height: 42px; white-space: nowrap; border: 1px solid rgba(120, 100, 50, .12); background: rgba(255,255,255,.82); border-radius: 999px; padding: 0 16px; color: var(--muted); font-weight: 620; font-size: 14px; cursor: pointer; transition: background .18s, color .18s, transform .16s; }
+    .filter.active { background: var(--honey); color: #382800; border-color: var(--honey); }
+    .filter:active { transform: scale(.98); }
+    .section-label { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 4px 2px 12px; }
+    .section-label h2 { font-size: 17px; margin: 0; letter-spacing: -.2px; }
+    .count { color: var(--muted); font-size: 13px; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 13px; }
+    .card { position: relative; min-height: 155px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); transition: transform .16s, box-shadow .2s; display: flex; flex-direction: column; align-items: stretch; }
+    .card:hover { box-shadow: 0 11px 28px rgba(180, 140, 40, .12); }
+    .card-open { min-height: 155px; width: 100%; padding: 19px 18px 17px; border: 0; border-radius: inherit; background: transparent; display: flex; flex-direction: column; align-items: flex-start; text-align: left; cursor: pointer; }
+    .card-open:focus-visible { outline-offset: -4px; }
+    .card-title { font-size: 19px; line-height: 1.28; letter-spacing: -.35px; font-weight: 700; padding-right: 38px; margin: 0 0 5px; }
+    .deity { color: var(--muted); font-size: 14px; margin: 0; }
+    .card-bottom { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 16px; }
+    .category-badge { border-radius: 999px; background: #fff7dc; color: #785600; padding: 5px 10px; font-size: 11px; font-weight: 700; }
+    .custom-badge { color: #6d5940; background: #f5f0e5; }
+    .favorite { position: absolute; z-index: 1; right: 12px; top: 12px; width: 42px; height: 42px; display: grid; place-items: center; border: 0; background: transparent; color: #9a9284; border-radius: 50%; cursor: pointer; }
+    .favorite[aria-pressed="true"] { color: #dc8c38; }
+    .favorite:hover { background: #fff8e4; }
+    .empty { grid-column: 1/-1; padding: 44px 20px; text-align: center; color: var(--muted); border: 1px dashed rgba(120,100,50,.2); border-radius: var(--radius); }
+    .empty strong { color: var(--ink); display: block; font-size: 17px; margin-bottom: 5px; }
+    .footer-note { text-align: center; color: #938b7c; font-size: 12px; margin: 27px 0 4px; }
+    .reader { position: fixed; inset: 0; z-index: 10; background: var(--paper); display: none; flex-direction: column; overflow: hidden; }
+    .reader.open { display: flex; }
+    .reader-top { position: sticky; top: 0; z-index: 2; background: rgba(255,253,247,.88); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); padding: calc(10px + var(--safe-top)) max(16px, env(safe-area-inset-right,0px)) 12px max(16px, env(safe-area-inset-left,0px)); border-bottom: 1px solid rgba(245,183,0,.12); }
+    .reader-topline { max-width: 760px; margin: auto; display: flex; align-items: center; gap: 9px; }
+    .back-button { width: 44px; height: 44px; }
+    .reader-head { min-width: 0; flex: 1; }
+    .reader-head h2 { font-size: 17px; line-height: 1.2; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .reader-head p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+    .reader-actions { display: flex; gap: 3px; }
+    .reader-actions .icon-button { width: 42px; height: 42px; border-color: transparent; box-shadow: none; background: transparent; }
+    .reader-tools { max-width: 760px; margin: 9px auto 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .font-tools { display: flex; align-items: center; gap: 6px; }
+    .font-button { min-width: 42px; height: 38px; border: 1px solid rgba(120,100,50,.13); background: #fff; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .font-button:disabled { opacity: .4; cursor: default; }
+    .reader-toggles { display: flex; align-items: center; gap: 12px; }
+    .switch-label { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); white-space: nowrap; cursor: pointer; }
+    .switch-label input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .switch { width: 34px; height: 20px; border-radius: 999px; background: #ddd8cb; position: relative; transition: background .2s; }
+    .switch::after { content: ""; position: absolute; width: 16px; height: 16px; left: 2px; top: 2px; border-radius: 50%; background: white; box-shadow: 0 1px 3px #0002; transition: transform .2s; }
+    .switch-label input:checked + .switch { background: var(--honey); }
+    .switch-label input:disabled + .switch { opacity: .48; }
+    .switch-label input:checked + .switch::after { transform: translateX(14px); }
+    .switch-label input:focus-visible + .switch { outline: 3px solid rgba(217,155,0,.55); outline-offset: 2px; }
+    .reader-scroll { overflow: auto; overscroll-behavior: contain; flex: 1; padding: 23px max(24px, env(safe-area-inset-right,0px)) calc(42px + var(--safe-bottom)) max(24px, env(safe-area-inset-left,0px)); }
+    .reader-content { max-width: 700px; margin: 0 auto; }
+    .reader-content h1 { font-size: clamp(28px, 7vw, 38px); line-height: 1.15; margin: 0 0 7px; letter-spacing: -1px; }
+    .reader-deity { margin: 0 0 21px; color: var(--muted); font-size: 15px; }
+    .meaning-box { display: none; background: #fff6d9; border: 1px solid rgba(245,183,0,.22); border-radius: 18px; padding: 15px 17px; margin: 0 0 23px; color: #514324; line-height: 1.65; }
+    .meaning-box.visible { display: block; }
+    .meaning-box strong { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .8px; color: #876300; margin-bottom: 4px; }
+    .lyrics { font-size: 20px; line-height: 1.8; letter-spacing: .01em; }
+    .stanza { margin: 0 0 23px; white-space: pre-line; }
+    .stanza-label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--honey-dark); font-weight: 700; margin-bottom: 8px; }
+    .pronunciation-box { display: none; background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 14px; margin: 0 0 20px; }
+    .pronunciation-box.visible { display: block; }
+    .pronunciation-box strong { font-size: 12px; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); }
+    .pronunciation-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+    .pronunciation-chip { border-radius: 999px; padding: 6px 10px; background: #fff6db; color: #594410; font-size: 12px; }
+    .pronunciation-chip b { font-weight: 700; }
+    .reader-edit { margin-top: 8px; border: 1px solid var(--border); background: #fff; color: #765500; border-radius: 13px; min-height: 43px; padding: 0 15px; font-weight: 650; cursor: pointer; }
+    .overlay { position: fixed; inset: 0; z-index: 20; display: none; align-items: flex-end; justify-content: center; background: rgba(31,29,24,.34); padding-top: 20px; }
+    .overlay.open { display: flex; animation: fade-in .16s ease-out; }
+    @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+    .sheet { width: min(100%, 560px); max-height: min(92dvh, 850px); overflow: auto; overscroll-behavior: contain; border-radius: 26px 26px 0 0; background: #fff; padding: 10px 22px calc(24px + var(--safe-bottom)); box-shadow: 0 -16px 48px rgba(55,43,14,.18); animation: sheet-up .22s ease-out; }
+    @keyframes sheet-up { from { transform: translateY(28px); opacity: .85; } to { transform: translateY(0); opacity: 1; } }
+    .handle { width: 38px; height: 5px; border-radius: 5px; background: #ddd8cc; margin: 2px auto 17px; }
+    .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 17px; }
+    .sheet-head h2 { font-size: 22px; letter-spacing: -.5px; margin: 0; }
+    .close-sheet { width: 40px; height: 40px; border: 0; border-radius: 50%; background: #f7f5ef; cursor: pointer; display: grid; place-items: center; font-size: 22px; color: var(--muted); }
+    .field { display: block; margin: 0 0 14px; }
+    .field > span { display: block; margin: 0 0 6px; font-weight: 650; font-size: 13px; color: #403b31; }
+    .field input, .field select, .field textarea { display: block; width: 100%; border: 1px solid rgba(120,100,50,.18); border-radius: 13px; padding: 12px 13px; background: #fffefa; color: var(--ink); }
+    .field textarea { min-height: 164px; resize: vertical; line-height: 1.55; }
+    .field textarea.notes { min-height: 78px; }
+    .field input::placeholder, .field textarea::placeholder { color: #aaa291; }
+    .helper { font-size: 12px; color: var(--muted); margin: 6px 0 0; line-height: 1.45; }
+    .form-error { color: #a33020; font-size: 13px; margin: -2px 0 12px; min-height: 0; }
+    .form-error:empty { display: none; }
+    .form-buttons { display: flex; gap: 9px; margin-top: 17px; }
+    .primary, .secondary, .danger { min-height: 47px; border-radius: 14px; border: 0; padding: 0 17px; font-weight: 700; cursor: pointer; }
+    .primary { flex: 1; background: var(--honey); color: #382800; }
+    .secondary { background: #f5f2e9; color: #4c4639; }
+    .danger { background: #fff0ed; color: #a83220; }
+    .primary:active, .secondary:active, .danger:active { transform: scale(.98); }
+    .backup-copy { color: var(--muted); font-size: 14px; line-height: 1.55; margin: -5px 0 18px; }
+    .backup-actions { display: grid; gap: 10px; }
+    .backup-actions button { min-height: 52px; border-radius: 15px; border: 1px solid var(--border); background: #fffdf7; display: flex; align-items: center; gap: 11px; padding: 0 15px; font-weight: 650; text-align: left; cursor: pointer; }
+    .backup-actions button:hover { background: #fff9e6; }
+    .status { position: fixed; z-index: 40; bottom: calc(18px + var(--safe-bottom)); left: 50%; transform: translateX(-50%) translateY(15px); max-width: calc(100vw - 32px); padding: 11px 16px; border-radius: 999px; color: #fff; background: #28251e; box-shadow: 0 5px 20px #0003; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; text-align: center; }
+    .status.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (min-width: 620px) {
+      main { padding-top: 27px; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+      .card { min-height: 168px; }
+      .card-open { min-height: 168px; padding: 21px; }
+      .sheet { margin-bottom: 18px; border-radius: 26px; }
+      .overlay { align-items: center; padding-bottom: 18px; }
+    }
+    @media (max-width: 390px) {
+      .reader-toggles { gap: 7px; }
+      .switch-label { gap: 4px; font-size: 11px; }
+      .reader-topline { gap: 5px; }
+      .reader-head h2 { font-size: 15px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topline">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+            <path d="M16 3.2c1.9 4.3 1.9 6.7 0 8.5-2-1.8-2-4.2 0-8.5Z" fill="#F5B700"/>
+            <path d="M16 10.2c.9-2 2.4-3 3.9-3.1-.1 2.5-1.3 4.2-3.9 5.1-2.6-.9-3.8-2.6-3.9-5.1 1.5.1 3 1.1 3.9 3.1Z" fill="#F8CC4E"/>
+            <path d="M4.6 20.1c4.1-2 7.7-3 11.4-3s7.3 1 11.4 3l-2.1 5.2H6.7l-2.1-5.2Z" fill="#F5B700"/>
+            <path d="M11 28h10M7.4 25.3h17.2M6.3 20.2c2.4 2.6 5.6 4 9.7 4s7.3-1.4 9.7-4" stroke="#D99B00" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <h1>Aarti Book</h1>
+      </div>
+      <button class="icon-button" id="backupOpen" type="button" aria-label="Backup and restore" title="Backup and restore">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8.2 8.2 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8.2 8.2 0 0 1-1.7-1l-1.7.7-1.4-2.4 1.4-1.1a7.2 7.2 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8.2 8.2 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8.2 8.2 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a7.2 7.2 0 0 1 0 2Z" transform="translate(-1 -1) scale(.92)"/></svg>
+      </button>
+      <button class="icon-button plus" id="addOpen" type="button" aria-label="Add aarti" title="Add aarti">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+    <div class="search-wrap">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+      <label class="sr-only" for="search">Search prayers</label>
+      <input class="search" id="search" type="search" autocomplete="off" placeholder="Search aarti, deity, or a line…">
+      <button class="clear-search" id="clearSearch" type="button" aria-label="Clear search">×</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro" aria-label="Welcome">
+      <p class="eyebrow">A quiet moment, whenever you need it</p>
+      <p>Find a prayer, take a breath, and sing along.</p>
+    </section>
+    <nav class="filters" id="filters" aria-label="Filter prayers"></nav>
+    <div class="section-label"><h2 id="listHeading">Your collection</h2><span class="count" id="resultCount" aria-live="polite"></span></div>
+    <section class="grid" id="cardGrid" aria-label="Prayers"></section>
+    <p class="footer-note">Made for moments of devotion · Works offline</p>
+  </main>
+
+  <section class="reader" id="reader" aria-label="Prayer reader" aria-hidden="true">
+    <header class="reader-top">
+      <div class="reader-topline">
+        <button class="back-button" id="readerBack" type="button" aria-label="Back to collection">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h11"/></svg>
+        </button>
+        <div class="reader-head"><h2 id="readerBarTitle"></h2><p id="readerBarDeity"></p></div>
+        <div class="reader-actions">
+          <button class="icon-button" id="readerFavorite" type="button" aria-label="Toggle favorite" aria-pressed="false"></button>
+        </div>
+      </div>
+      <div class="reader-tools">
+        <div class="font-tools" aria-label="Text size">
+          <button class="font-button" id="fontDown" type="button" aria-label="Decrease text size">A−</button>
+          <button class="font-button" id="fontUp" type="button" aria-label="Increase text size">A+</button>
+        </div>
+        <div class="reader-toggles">
+          <label class="switch-label"><span>Pronounce</span><input id="pronounceToggle" type="checkbox"><span class="switch" aria-hidden="true"></span></label>
+          <label class="switch-label"><span>Meaning</span><input id="meaningToggle" type="checkbox"><span class="switch" aria-hidden="true"></span></label>
+        </div>
+      </div>
+    </header>
+    <div class="reader-scroll" id="readerScroll">
+      <article class="reader-content">
+        <h1 id="readerTitle"></h1>
+        <p class="reader-deity" id="readerDeity"></p>
+        <div class="meaning-box" id="meaningBox"><strong>In a few words</strong><span id="meaningText"></span></div>
+        <div class="pronunciation-box" id="pronunciationBox"><strong>A little help with pronunciation</strong><div class="pronunciation-list" id="pronunciationList"></div></div>
+        <div class="lyrics" id="lyrics"></div>
+        <button class="reader-edit" id="readerEdit" type="button" hidden>Edit this prayer</button>
+      </article>
+    </div>
+  </section>
+
+  <div class="overlay" id="editOverlay" role="presentation">
+    <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+      <div class="handle" aria-hidden="true"></div>
+      <div class="sheet-head"><h2 id="formTitle">Add a prayer</h2><button class="close-sheet" type="button" data-close="editOverlay" aria-label="Close">×</button></div>
+      <form id="prayerForm" novalidate>
+        <label class="field"><span>Title</span><input name="title" maxlength="100" required placeholder="e.g. Shiv Aarti"></label>
+        <label class="field"><span>Deity</span><input name="deity" maxlength="80" required placeholder="e.g. Lord Shiva"></label>
+        <label class="field"><span>Category</span><select name="category" required><option>Aarti</option><option>Chalisa</option><option>Mantra &amp; Shloka</option></select></label>
+        <label class="field"><span>Hinglish lyrics</span><textarea name="lyrics" required placeholder="Write each stanza on a new line. Leave a blank line between stanzas."></textarea></label>
+        <label class="field"><span>Pronunciation notes <span style="font-weight:400;color:#817969">(optional)</span></span><textarea class="notes" name="pronunciations" placeholder="Suryakoti = Soor-yuh-ko-tee&#10;Mahakaya = Muh-haa-kaa-yuh"></textarea><p class="helper">One per line, in the format word = sound.</p></label>
+        <label class="field"><span>English meaning <span style="font-weight:400;color:#817969">(optional)</span></span><textarea class="notes" name="meaning" placeholder="A short, plain-English explanation."></textarea></label>
+        <p class="form-error" id="formError" role="alert"></p>
+        <div class="form-buttons"><button class="secondary" id="deletePrayer" type="button" hidden>Delete</button><button class="primary" type="submit">Save prayer</button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="overlay" id="backupOverlay" role="presentation">
+    <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="backupTitle">
+      <div class="handle" aria-hidden="true"></div>
+      <div class="sheet-head"><h2 id="backupTitle">Your collection</h2><button class="close-sheet" type="button" data-close="backupOverlay" aria-label="Close">×</button></div>
+      <p class="backup-copy">Keep a copy of your custom prayers, or bring them along from another device. Imported prayers merge with your collection by ID.</p>
+      <div class="backup-actions">
+        <button id="exportButton" type="button"><span aria-hidden="true">↗</span> Export custom prayers as JSON</button>
+        <button id="importButton" type="button"><span aria-hidden="true">↙</span> Import prayers from JSON</button>
+      </div>
+      <input id="importFile" type="file" accept=".json,application/json" hidden>
+    </section>
+  </div>
+
+  <div class="overlay" id="confirmOverlay" role="presentation">
+    <section class="sheet" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMessage">
+      <div class="handle" aria-hidden="true"></div>
+      <div class="sheet-head"><h2 id="confirmTitle">Delete this prayer?</h2><button class="close-sheet" type="button" data-close="confirmOverlay" aria-label="Cancel">×</button></div>
+      <p class="backup-copy" id="confirmMessage">This custom prayer will be removed from this device.</p>
+      <div class="form-buttons"><button class="secondary" type="button" data-close="confirmOverlay">Keep it</button><button class="danger" id="confirmDelete" type="button">Delete prayer</button></div>
+    </section>
+  </div>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+      const STARTERS = [
+        {
+          id: "jai-ganesh-deva", title: "Jai Ganesh Deva", deity: "Lord Ganesha", category: "Aarti",
+          lyrics: [
+            "Jai Ganesh, jai Ganesh, jai Ganesh deva\nMata jaki Parvati, pita Mahadeva",
+            "Ek dant dayavant, char bhuja dhari\nMathe par tilak sohe, muse ki savari",
+            "Andhan ko aankh det, kodhin ko kaya\nBanjhan ko putra det, nirdhan ko maya",
+            "Pan chadhe, phool chadhe, aur chadhe meva\nLadduan ka bhog lage, sant kare seva",
+            "Jai Ganesh, jai Ganesh, jai Ganesh deva\nMata jaki Parvati, pita Mahadeva"
+          ],
+          pronunciations: [{ word: "Dayavant", guide: "Duh-yuh-vunt" }, { word: "Banjhan", guide: "Bun-jhun" }, { word: "Mahadeva", guide: "Muh-haa-day-vuh" }],
+          meaning: "A joyful praise of Ganesha, asking the remover of obstacles to bless all people and accepting the loving offerings of devotees."
+        },
+        {
+          id: "om-jai-jagdish-hare", title: "Om Jai Jagdish Hare", deity: "Lord Vishnu", category: "Aarti",
+          lyrics: [
+            "Om jai Jagdish hare, swami jai Jagdish hare\nBhakt janon ke sankat, kshan mein door kare",
+            "Jo dhyave phal pave, dukh binse man ka\nSukh sampatti ghar aave, kasht mite tan ka",
+            "Mat pita tum mere, sharan gahoon kiski\nTum bin aur na dooja, aas karoon jiski",
+            "Tum poorn Paramatma, tum Antaryami\nParabrahma Parameshwar, tum sabke swami",
+            "Tum karuna ke sagar, tum palankarta\nMain moorakh khal kami, kripa karo bharta",
+            "Tum ho ek agochar, sabke pranpati\nKis vidhi miloon dayamay, tumko main kumati",
+            "Deen bandhu dukh harta, tum rakshak mere\nApne hast uthao, dwaar pada tere",
+            "Vishay vikar mitao, paap haro deva\nShraddha bhakti badhao, santan ki seva",
+            "Om jai Jagdish hare, swami jai Jagdish hare\nBhakt janon ke sankat, kshan mein door kare"
+          ],
+          pronunciations: [{ word: "Jagdish", guide: "Jug-deesh" }, { word: "Antaryami", guide: "Un-tur-yaa-mee" }, { word: "Agochar", guide: "Uh-go-chur" }, { word: "Dayamay", guide: "Duh-yuh-muy" }],
+          meaning: "A prayer to the all-pervading Lord for relief from suffering, compassion, inner strength, and steadfast devotion."
+        },
+        {
+          id: "hanuman-chalisa", title: "Hanuman Chalisa", deity: "Lord Hanuman", category: "Chalisa",
+          lyrics: [
+            "॥ Doha ॥\nShri Guru charan saroj raj, nij manu mukuru sudhari\nBarnau Raghubar bimal jasu, jo dayaku phal chari\n\nBuddhiheen tanu janike, sumirau Pavan-Kumar\nBal buddhi vidya dehu mohi, harahu kalesh vikaar",
+            "॥ Chaupai 1 ॥\nJai Hanuman gyan gun sagar\nJai Kapis tihun lok ujagar",
+            "॥ Chaupai 2 ॥\nRam doot atulit bal dhama\nAnjani-putra Pavan sut nama",
+            "॥ Chaupai 3 ॥\nMahabir Bikram Bajrangi\nKumati nivar sumati ke sangi",
+            "॥ Chaupai 4 ॥\nKanchan varan viraj subesa\nKanan kundal kunchit kesa",
+            "॥ Chaupai 5 ॥\nHath vajra aur dhwaja biraje\nKandhe moonj janeu saje",
+            "॥ Chaupai 6 ॥\nShankar suvan Kesari nandan\nTej pratap maha jag vandan",
+            "॥ Chaupai 7 ॥\nVidyavan guni ati chatur\nRam kaj karibe ko aatur",
+            "॥ Chaupai 8 ॥\nPrabhu charitra sunibe ko rasiya\nRam Lakhan Sita man basiya",
+            "॥ Chaupai 9 ॥\nSukshma roop dhari Siyahin dikhava\nVikat roop dhari Lank jarava",
+            "॥ Chaupai 10 ॥\nBhim roop dhari asur sanhare\nRamchandra ke kaj sanvare",
+            "॥ Chaupai 11 ॥\nLaye Sanjivan Lakhan jiyaye\nShri Raghubir harashi ur laye",
+            "॥ Chaupai 12 ॥\nRaghupati kinhi bahut badai\nTum mama priya Bharat-hi-sam bhai",
+            "॥ Chaupai 13 ॥\nSahas badan tumharo jas gaave\nAs kahi Shripati kanth lagaave",
+            "॥ Chaupai 14 ॥\nSankadik Brahmadi Muneesa\nNarad Sarad sahit Aheesa",
+            "॥ Chaupai 15 ॥\nJam Kuber Digpal jahan te\nKabi kobid kahi sake kahan te",
+            "॥ Chaupai 16 ॥\nTum upkar Sugreevahin keenha\nRam milaye rajpad deenha",
+            "॥ Chaupai 17 ॥\nTumharo mantra Vibhishan maana\nLankeshwar bhaye sab jag jaana",
+            "॥ Chaupai 18 ॥\nYug sahasra yojan par Bhanu\nLeelyo tahi madhur phal janu",
+            "॥ Chaupai 19 ॥\nPrabhu mudrika meli mukh mahee\nJaladhi langhi gaye achraj nahee",
+            "॥ Chaupai 20 ॥\nDurgam kaj jagat ke jete\nSugam anugrah tumhare tete",
+            "॥ Chaupai 21 ॥\nRam duware tum rakhvare\nHot na agya binu paisare",
+            "॥ Chaupai 22 ॥\nSab sukh lahai tumhari sarna\nTum rakshak kahu ko darna",
+            "॥ Chaupai 23 ॥\nAapan tej samharo aapai\nTeenon lok hank te kanpai",
+            "॥ Chaupai 24 ॥\nBhoot pisaach nikat nahin aavai\nMahabir jab naam sunavai",
+            "॥ Chaupai 25 ॥\nNase rog hare sab peera\nJapat nirantar Hanumat beera",
+            "॥ Chaupai 26 ॥\nSankat te Hanuman chhudavai\nMan kram vachan dhyan jo lavai",
+            "॥ Chaupai 27 ॥\nSab par Ram tapasvee raja\nTin ke kaj sakal tum saja",
+            "॥ Chaupai 28 ॥\nAur manorath jo koi lavai\nSoi amit jeevan phal pavai",
+            "॥ Chaupai 29 ॥\nCharon yug partap tumhara\nHai parsiddh jagat ujiyara",
+            "॥ Chaupai 30 ॥\nSadhu sant ke tum rakhvare\nAsur nikandan Ram dulare",
+            "॥ Chaupai 31 ॥\nAshta siddhi nav nidhi ke data\nAs var deen Janaki mata",
+            "॥ Chaupai 32 ॥\nRam rasayan tumhare pasa\nSada raho Raghupati ke dasa",
+            "॥ Chaupai 33 ॥\nTumhare bhajan Ram ko pavai\nJanam janam ke dukh bisravai",
+            "॥ Chaupai 34 ॥\nAnt kaal Raghubar pur jai\nJahan janma Hari-bhakt kahai",
+            "॥ Chaupai 35 ॥\nAur devta chit na dharai\nHanumat sei sarva sukh karai",
+            "॥ Chaupai 36 ॥\nSankat kate mite sab peera\nJo sumirai Hanumat balbeera",
+            "॥ Chaupai 37 ॥\nJai jai jai Hanuman Gosai\nKripa karahu Gurudev ki nai",
+            "॥ Chaupai 38 ॥\nJo sat bar path kar koi\nChhootahi bandi maha sukh hoi",
+            "॥ Chaupai 39 ॥\nJo yah padhe Hanuman Chalisa\nHoye siddhi sakhi Gaurisa",
+            "॥ Chaupai 40 ॥\nTulsidas sada Hari chera\nKeejai Nath hriday mah dera",
+            "॥ Doha ॥\nPavan tanay sankat haran, mangal murti roop\nRam Lakhan Sita sahit, hriday basahu sur bhoop"
+          ],
+          pronunciations: [{ word: "Raghubar", guide: "Ruh-ghu-bur" }, { word: "Buddhiheen", guide: "Bud-dhee-heen" }, { word: "Kapis", guide: "Kuh-pees" }, { word: "Sanjivan", guide: "Sun-jee-vun" }, { word: "Anugrah", guide: "Uh-noo-gruh" }, { word: "Siddhi", guide: "Sid-dhee" }, { word: "Pavan tanay", guide: "Puh-vun tuh-nay" }],
+          meaning: "Tulsidas's forty-verse hymn celebrates Hanuman's strength, wisdom, courage, humility, and unwavering service to Rama, and seeks his protection and grace."
+        },
+        {
+          id: "twameva-mata", title: "Twameva Mata", deity: "The Divine", category: "Mantra & Shloka",
+          lyrics: [
+            "Twameva mata cha pita twameva\nTwameva bandhush cha sakha twameva",
+            "Twameva vidya dravinam twameva\nTwameva sarvam mama deva deva"
+          ],
+          pronunciations: [{ word: "Twameva", guide: "Twa-may-vuh" }, { word: "Dravinam", guide: "Druh-vi-num" }, { word: "Bandhush", guide: "Bun-dhoosh" }],
+          meaning: "A loving surrender: the Divine is seen as one's mother, father, friend, teacher, wealth, and everything."
+        },
+        {
+          id: "vakratunda-mahakaya", title: "Vakratunda Mahakaya", deity: "Lord Ganesha", category: "Mantra & Shloka",
+          lyrics: [
+            "Vakratunda mahakaya, suryakoti samaprabha\nNirvighnam kuru me deva, sarva karyeshu sarvada"
+          ],
+          pronunciations: [{ word: "Vakratunda", guide: "Vuk-ruh-toon-duh" }, { word: "Mahakaya", guide: "Muh-haa-kaa-yuh" }, { word: "Suryakoti", guide: "Soor-yuh-ko-tee" }, { word: "Nirvighnam", guide: "Neer-vig-nuhm" }],
+          meaning: "A prayer to Ganesha, radiant as millions of suns, asking that every undertaking be free of obstacles."
+        },
+        {
+          id: "guru-brahma", title: "Guru Brahma", deity: "The Guru", category: "Mantra & Shloka",
+          lyrics: [
+            "Gurur Brahma, Gurur Vishnu, Gurur Devo Maheshwarah\nGuruh sakshat Parabrahma, tasmai Shri Gurave namah"
+          ],
+          pronunciations: [{ word: "Maheshwarah", guide: "Muh-haysh-wuh-ruh" }, { word: "Sakshat", guide: "Suk-shaat" }, { word: "Parabrahma", guide: "Puh-ruh-bruh-muh" }, { word: "Tasmai", guide: "Tus-muy" }],
+          meaning: "A reverence to the teacher as a guide who embodies creation, preservation, transformation, and the highest truth."
+        },
+        {
+          id: "gayatri-mantra", title: "Gayatri Mantra", deity: "Savitr (the Divine Sun)", category: "Mantra & Shloka",
+          lyrics: [
+            "Om bhur bhuvah swah\nTat savitur varenyam\nBhargo devasya dheemahi\nDhiyo yo nah prachodayat"
+          ],
+          pronunciations: [{ word: "Savitur", guide: "Suh-vi-toor" }, { word: "Varenyam", guide: "Vuh-ray-nyum" }, { word: "Dheemahi", guide: "Dhee-muh-hee" }, { word: "Prachodayat", guide: "Pruh-cho-duh-yaat" }],
+          meaning: "A Vedic prayer meditating on the radiant divine light and asking it to inspire and illuminate our understanding."
+        }
+      ];
+      const STORAGE = { custom: "aartibook.custom.v1", favorites: "aartibook.favorites.v1", font: "aartibook.fontsize.v1" };
+      const categories = ["All", "Aarti", "Chalisa", "Mantra & Shloka", "Favorites"];
+      const $ = (id) => document.getElementById(id);
+      const elements = {
+        filters: $("filters"), grid: $("cardGrid"), count: $("resultCount"), heading: $("listHeading"), search: $("search"),
+        clear: $("clearSearch"), reader: $("reader"), readerTitle: $("readerTitle"), readerBarTitle: $("readerBarTitle"),
+        readerBarDeity: $("readerBarDeity"), readerDeity: $("readerDeity"), lyrics: $("lyrics"), meaning: $("meaningBox"),
+        meaningText: $("meaningText"), pronunciation: $("pronunciationBox"), pronunciationList: $("pronunciationList"),
+        readerFavorite: $("readerFavorite"), readerEdit: $("readerEdit"), editOverlay: $("editOverlay"),
+        backupOverlay: $("backupOverlay"), confirmOverlay: $("confirmOverlay"), form: $("prayerForm"), error: $("formError"),
+        status: $("status")
+      };
+      let customEntries = readStorage(STORAGE.custom, []);
+      if (!Array.isArray(customEntries)) customEntries = [];
+      customEntries = customEntries.filter(isValidEntry).map(normalizeEntry);
+      const savedFavorites = readStorage(STORAGE.favorites, []);
+      let favorites = new Set((Array.isArray(savedFavorites) ? savedFavorites : []).filter((id) => typeof id === "string"));
+      let activeFilter = "All";
+      let currentEntry = null;
+      let editingId = null;
+      let pendingDelete = null;
+      let statusTimer;
+      let fontSize = Number(readStorage(STORAGE.font, 20));
+      if (!Number.isFinite(fontSize)) fontSize = 20;
+      fontSize = Math.min(30, Math.max(16, fontSize));
+
+      function readStorage(key, fallback) {
+        try {
+          const value = localStorage.getItem(key);
+          return value === null ? fallback : JSON.parse(value);
+        } catch (error) {
+          console.warn("Could not read saved Aarti Book data.", error);
+          return fallback;
+        }
+      }
+      function saveStorage(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+          return true;
+        } catch (error) {
+          console.error("Could not save Aarti Book data.", error);
+          showStatus("Could not save. Your device storage may be full or unavailable.");
+          return false;
+        }
+      }
+      function isValidEntry(entry) {
+        return entry && typeof entry === "object" && typeof entry.id === "string" && entry.id.trim().length > 0 &&
+          typeof entry.title === "string" && entry.title.trim().length > 0 && typeof entry.deity === "string" && entry.deity.trim().length > 0 &&
+          ["Aarti", "Chalisa", "Mantra & Shloka"].includes(entry.category) &&
+          Array.isArray(entry.lyrics) && entry.lyrics.some((line) => typeof line === "string" && line.trim().length > 0) && entry.lyrics.every((line) => typeof line === "string") &&
+          Array.isArray(entry.pronunciations) && entry.pronunciations.every((item) => item && typeof item.word === "string" && item.word.trim() && typeof item.guide === "string" && item.guide.trim()) &&
+          typeof entry.meaning === "string";
+      }
+      function normalizeEntry(entry) {
+        return { id: entry.id, title: entry.title.trim(), deity: entry.deity.trim(), category: entry.category,
+          lyrics: entry.lyrics.map((line) => line.trim()).filter(Boolean), pronunciations: entry.pronunciations,
+          meaning: entry.meaning.trim() };
+      }
+      function allEntries() { return STARTERS.concat(customEntries); }
+      function escapeText(text) {
+        return String(text).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+      }
+      function iconHeart(filled) {
+        return `<svg width="21" height="21" viewBox="0 0 24 24" fill="${filled ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.8c0 4.2-8.8 10-8.8 10s-8.8-5.8-8.8-10a4.7 4.7 0 0 1 8.8-2.3 4.7 4.7 0 0 1 8.8 2.3Z"/></svg>`;
+      }
+      function renderFilters() {
+        elements.filters.replaceChildren();
+        categories.forEach((category) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "filter" + (activeFilter === category ? " active" : "");
+          button.textContent = category;
+          button.setAttribute("aria-pressed", String(activeFilter === category));
+          button.addEventListener("click", () => { activeFilter = category; renderFilters(); renderCards(); });
+          elements.filters.append(button);
+        });
+      }
+      function renderCards() {
+        const query = elements.search.value.trim().toLocaleLowerCase();
+        const visible = allEntries().filter((entry) => {
+          const inFilter = activeFilter === "All" || (activeFilter === "Favorites" ? favorites.has(entry.id) : entry.category === activeFilter);
+          const haystack = [entry.title, entry.deity, entry.category, entry.lyrics.join(" ")].join(" ").toLocaleLowerCase();
+          return inFilter && (!query || haystack.includes(query));
+        });
+        elements.grid.replaceChildren();
+        elements.count.textContent = `${visible.length} ${visible.length === 1 ? "prayer" : "prayers"}`;
+        elements.heading.textContent = activeFilter === "All" ? "Your collection" : activeFilter === "Favorites" ? "Your favorites" : activeFilter;
+        elements.clear.classList.toggle("visible", Boolean(elements.search.value));
+        if (!visible.length) {
+          const empty = document.createElement("div");
+          empty.className = "empty";
+          empty.innerHTML = `<strong>${query ? "No prayers found" : activeFilter === "Favorites" ? "No favorites yet" : "Nothing here just yet"}</strong>${query ? "Try another word or clear your search." : activeFilter === "Favorites" ? "Tap the heart on a prayer to keep it close." : "Your prayers will appear here."}`;
+          elements.grid.append(empty);
+          return;
+        }
+        visible.forEach((entry) => {
+          const card = document.createElement("article");
+          card.className = "card";
+          const openButton = document.createElement("button");
+          openButton.type = "button";
+          openButton.className = "card-open";
+          openButton.setAttribute("aria-label", `Read ${entry.title}, ${entry.deity}`);
+          openButton.innerHTML = `<h3 class="card-title">${escapeText(entry.title)}</h3><p class="deity">${escapeText(entry.deity)}</p><div class="card-bottom"><span class="category-badge">${escapeText(entry.category)}</span>${customEntries.some((item) => item.id === entry.id) ? '<span class="category-badge custom-badge">Your prayer</span>' : ""}</div>`;
+          openButton.addEventListener("click", () => openReader(entry));
+          card.append(openButton);
+          const heart = document.createElement("button");
+          heart.type = "button"; heart.className = "favorite"; heart.setAttribute("aria-label", favorites.has(entry.id) ? `Remove ${entry.title} from favorites` : `Add ${entry.title} to favorites`);
+          heart.setAttribute("aria-pressed", String(favorites.has(entry.id))); heart.innerHTML = iconHeart(favorites.has(entry.id));
+          heart.addEventListener("click", (event) => { event.stopPropagation(); toggleFavorite(entry.id); });
+          card.append(heart);
+          elements.grid.append(card);
+        });
+      }
+      function showStatus(message) {
+        elements.status.textContent = message;
+        elements.status.classList.add("show");
+        clearTimeout(statusTimer);
+        statusTimer = setTimeout(() => elements.status.classList.remove("show"), 2800);
+      }
+      function toggleFavorite(id) {
+        const next = new Set(favorites);
+        if (next.has(id)) next.delete(id); else next.add(id);
+        if (saveStorage(STORAGE.favorites, Array.from(next))) favorites = next;
+        renderCards();
+        if (currentEntry?.id === id) updateReaderFavorite();
+      }
+      function updateReaderFavorite() {
+        const saved = favorites.has(currentEntry?.id);
+        elements.readerFavorite.innerHTML = iconHeart(saved);
+        elements.readerFavorite.setAttribute("aria-pressed", String(saved));
+        elements.readerFavorite.setAttribute("aria-label", saved ? "Remove from favorites" : "Add to favorites");
+      }
+      function openReader(entry) {
+        currentEntry = entry;
+        elements.readerTitle.textContent = entry.title;
+        elements.readerBarTitle.textContent = entry.title;
+        elements.readerBarDeity.textContent = entry.deity;
+        elements.readerDeity.textContent = `${entry.deity} · ${entry.category}`;
+        elements.meaningText.textContent = entry.meaning;
+        elements.meaning.classList.remove("visible");
+        $("meaningToggle").checked = false;
+        $("meaningToggle").disabled = !entry.meaning;
+        elements.pronunciation.classList.remove("visible");
+        $("pronounceToggle").checked = false;
+        $("pronounceToggle").disabled = entry.pronunciations.length === 0;
+        elements.pronunciationList.replaceChildren();
+        entry.pronunciations.forEach((item) => {
+          const chip = document.createElement("span");
+          chip.className = "pronunciation-chip";
+          chip.innerHTML = `<b>${escapeText(item.word)}</b> <span aria-hidden="true">→</span> ${escapeText(item.guide)}`;
+          elements.pronunciationList.append(chip);
+        });
+        elements.lyrics.replaceChildren();
+        entry.lyrics.forEach((stanza, index) => {
+          const block = document.createElement("p");
+          block.className = "stanza";
+          if (entry.id === "hanuman-chalisa") {
+            const newline = stanza.indexOf("\n");
+            if (newline > -1 && stanza.startsWith("॥")) {
+              const label = document.createElement("span");
+              label.className = "stanza-label";
+              label.textContent = stanza.slice(0, newline);
+              block.append(label, document.createTextNode(stanza.slice(newline + 1)));
+            } else block.textContent = stanza;
+          } else block.textContent = stanza;
+          elements.lyrics.append(block);
+        });
+        elements.lyrics.style.fontSize = `${fontSize}px`;
+        $("fontDown").disabled = fontSize <= 16;
+        $("fontUp").disabled = fontSize >= 30;
+        updateReaderFavorite();
+        const isCustom = customEntries.some((item) => item.id === entry.id);
+        elements.readerEdit.hidden = !isCustom;
+        elements.reader.classList.add("open");
+        elements.reader.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        $("readerScroll").scrollTop = 0;
+        $("readerBack").focus({ preventScroll: true });
+      }
+      function closeReader() {
+        elements.reader.classList.remove("open");
+        elements.reader.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        currentEntry = null;
+        $("addOpen").focus({ preventScroll: true });
+      }
+      function setFontSize(next) {
+        fontSize = Math.min(30, Math.max(16, next));
+        saveStorage(STORAGE.font, fontSize);
+        if (elements.reader.classList.contains("open")) {
+          elements.lyrics.style.fontSize = `${fontSize}px`;
+          $("fontDown").disabled = fontSize <= 16;
+          $("fontUp").disabled = fontSize >= 30;
+        }
+      }
+      function openOverlay(overlay) {
+        overlay.classList.add("open");
+        document.body.style.overflow = "hidden";
+        const focusable = overlay.querySelector("input:not([type=file]), select, textarea, button:not([hidden])");
+        focusable?.focus({ preventScroll: true });
+      }
+      function closeOverlay(overlay) {
+        overlay.classList.remove("open");
+        if (!document.querySelector(".overlay.open") && !elements.reader.classList.contains("open")) document.body.style.overflow = "";
+      }
+      function openForm(entry) {
+        editingId = entry?.id || null;
+        elements.form.reset();
+        elements.error.textContent = "";
+        $("formTitle").textContent = editingId ? "Edit your prayer" : "Add a prayer";
+        $("deletePrayer").hidden = !editingId;
+        if (entry) {
+          elements.form.elements.title.value = entry.title;
+          elements.form.elements.deity.value = entry.deity;
+          elements.form.elements.category.value = entry.category;
+          elements.form.elements.lyrics.value = entry.lyrics.join("\n\n");
+          elements.form.elements.pronunciations.value = entry.pronunciations.map((item) => `${item.word} = ${item.guide}`).join("\n");
+          elements.form.elements.meaning.value = entry.meaning;
+        }
+        openOverlay(elements.editOverlay);
+      }
+      function makeId() {
+        return `custom-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+      }
+      elements.form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const data = new FormData(elements.form);
+        const title = String(data.get("title") || "").trim();
+        const deity = String(data.get("deity") || "").trim();
+        const category = String(data.get("category") || "");
+        const lyrics = String(data.get("lyrics") || "").split(/\n\s*\n|\n(?=॥)/).map((part) => part.trim()).filter(Boolean);
+        const notes = String(data.get("pronunciations") || "").split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+        const pronunciations = [];
+        for (const note of notes) {
+          const divider = note.indexOf("=");
+          if (divider < 1 || !note.slice(divider + 1).trim()) {
+            elements.error.textContent = `Please format “${note}” as word = sound.`;
+            return;
+          }
+          pronunciations.push({ word: note.slice(0, divider).trim(), guide: note.slice(divider + 1).trim() });
+        }
+        if (!title || !deity || !lyrics.length) {
+          elements.error.textContent = "Please add a title, deity, and at least one stanza of lyrics.";
+          return;
+        }
+        const entry = normalizeEntry({ id: editingId || makeId(), title, deity, category, lyrics, pronunciations, meaning: String(data.get("meaning") || "") });
+        const next = editingId ? customEntries.map((item) => item.id === editingId ? entry : item) : customEntries.concat(entry);
+        if (!saveStorage(STORAGE.custom, next)) return;
+        customEntries = next;
+        closeOverlay(elements.editOverlay);
+        renderCards();
+        if (currentEntry && currentEntry.id === entry.id) openReader(entry);
+        showStatus(editingId ? "Prayer updated" : "Prayer saved");
+      });
+      $("deletePrayer").addEventListener("click", () => {
+        if (!editingId) return;
+        pendingDelete = editingId;
+        closeOverlay(elements.editOverlay);
+        $("confirmMessage").textContent = "This custom prayer will be removed from this device.";
+        openOverlay(elements.confirmOverlay);
+      });
+      $("confirmDelete").addEventListener("click", () => {
+        if (!pendingDelete) return;
+        const id = pendingDelete;
+        const next = customEntries.filter((entry) => entry.id !== id);
+        if (!saveStorage(STORAGE.custom, next)) return;
+        customEntries = next;
+        favorites.delete(id);
+        saveStorage(STORAGE.favorites, Array.from(favorites));
+        pendingDelete = null;
+        closeOverlay(elements.confirmOverlay);
+        if (currentEntry?.id === id) closeReader();
+        renderCards();
+        showStatus("Prayer deleted");
+      });
+      $("addOpen").addEventListener("click", () => openForm());
+      $("backupOpen").addEventListener("click", () => openOverlay(elements.backupOverlay));
+      $("readerBack").addEventListener("click", closeReader);
+      $("readerFavorite").addEventListener("click", () => currentEntry && toggleFavorite(currentEntry.id));
+      $("readerEdit").addEventListener("click", () => {
+        const entry = currentEntry && customEntries.find((item) => item.id === currentEntry.id);
+        if (entry) openForm(entry);
+      });
+      $("fontDown").addEventListener("click", () => setFontSize(fontSize - 1));
+      $("fontUp").addEventListener("click", () => setFontSize(fontSize + 1));
+      $("meaningToggle").addEventListener("change", (event) => elements.meaning.classList.toggle("visible", event.target.checked));
+      $("pronounceToggle").addEventListener("change", (event) => elements.pronunciation.classList.toggle("visible", event.target.checked));
+      elements.search.addEventListener("input", renderCards);
+      elements.clear.addEventListener("click", () => { elements.search.value = ""; renderCards(); elements.search.focus(); });
+      document.querySelectorAll("[data-close]").forEach((button) => button.addEventListener("click", () => closeOverlay($(button.dataset.close))));
+      document.querySelectorAll(".overlay").forEach((overlay) => overlay.addEventListener("click", (event) => {
+        if (event.target === overlay) closeOverlay(overlay);
+      }));
+      document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape") return;
+        const overlay = document.querySelector(".overlay.open");
+        if (overlay) closeOverlay(overlay);
+        else if (elements.reader.classList.contains("open")) closeReader();
+      });
+      $("exportButton").addEventListener("click", () => {
+        const backup = { format: "aarti-book", version: 1, exportedAt: new Date().toISOString(), customEntries };
+        const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url; link.download = "aarti-book-backup.json"; document.body.append(link); link.click(); link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showStatus("Backup downloaded");
+      });
+      $("importButton").addEventListener("click", () => $("importFile").click());
+      $("importFile").addEventListener("change", async (event) => {
+        const file = event.target.files?.[0];
+        event.target.value = "";
+        if (!file) return;
+        try {
+          const parsed = JSON.parse(await file.text());
+          const incoming = Array.isArray(parsed) ? parsed : parsed?.customEntries;
+          if (!Array.isArray(incoming) || !incoming.every(isValidEntry) || incoming.some((entry) => STARTERS.some((starter) => starter.id === entry.id))) throw new Error("That file does not contain a valid Aarti Book backup.");
+          const merged = new Map(customEntries.map((entry) => [entry.id, entry]));
+          incoming.forEach((entry) => merged.set(entry.id, normalizeEntry(entry)));
+          const next = Array.from(merged.values());
+          if (!saveStorage(STORAGE.custom, next)) return;
+          customEntries = next;
+          renderCards();
+          closeOverlay(elements.backupOverlay);
+          showStatus(`Imported ${incoming.length} ${incoming.length === 1 ? "prayer" : "prayers"}`);
+        } catch (error) {
+          console.error("Could not import prayer backup.", error);
+          showStatus(error instanceof SyntaxError ? "That file is not valid JSON." : (error.message || "Could not import this backup."));
+        }
+      });
+
+      renderFilters();
+      renderCards();
+    })();
+  </script>
+</body>
+</html>
